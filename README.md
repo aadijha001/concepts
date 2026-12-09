@@ -35,6 +35,7 @@ Then open http://localhost:5173.
 
 - `index.html`, `css/style.css`
 - `js/core.js` — step player, renderers (arrays, bars, graphs, trees, grids), quiz, tabs, architecture diagrams
+- `js/glossary.js` — one-line description + "use it for" of every concept (194 terms)
 - `js/sound.js`, `js/voice.js`, `js/audio-ui.js` — sound effects, speech, and their controls
 - `js/app.js` — router, sidebar, search (press `/`), progress tracking (localStorage), theme
 - `js/topics/*.js` — one file per area; each topic is a plain object (`html`, `mount`, `quiz`, `code`…)

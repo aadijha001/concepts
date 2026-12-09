@@ -6,7 +6,7 @@ import { $, $$, el, esc } from './core.js';
 import { sfx, isMuted, setMuted, getVolume, setVolume } from './sound.js';
 import * as voice from './voice.js';
 
-const READABLE = 'p, li, .tldr, .callout, .mini-card, .q-title, .explain, h1, h2, h3, h4, .msg-text, .viz-msg, .tbl tr, .tc-sum, .group-title';
+const READABLE = '.kc, p, li, .tldr, .callout, .mini-card, .q-title, .explain, h1, h2, h3, h4, .msg-text, .viz-msg, .tbl tr, .tc-sum, .group-title';
 const IGNORE = 'button, input, select, textarea, a, label, svg, .pg-grid, .bits, .board, .opt, .controls, .speak-btn';
 const CLICKY = '.btn, .tab, .sb-item, .card-choice, .bit:not(.ro), .node.click, .srv, .sec-card, .topic-card, .path-step, .nav-card, .sb-head';
 let readMode = localStorage.getItem('concepts.readmode') === '1';
