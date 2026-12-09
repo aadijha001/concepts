@@ -10,6 +10,8 @@ import algo2 from './topics/algo2.js';
 import design from './topics/design.js';
 import systems from './topics/systems.js';
 import cases from './topics/cases.js';
+import { initAudioUI, enhanceTopic, stopVoice } from './audio-ui.js';
+import { sfx } from './sound.js';
 
 export const SECTIONS = [
   { id: 'basics', title: 'Foundations', icon: '🧱', color: '#a78bfa', desc: 'Big-O, OOP, recursion, memory and bits — the bedrock everything else stands on.' },
@@ -144,6 +146,7 @@ function renderTopic(id) {
       ${next ? `<a class="nav-card" href="#/t/${next.id}" style="text-align:right"><small>Next →</small>${next.icon} ${next.title}</a>` : '<span></span>'}
     </div></article>`;
   try { t.mount?.(main); } catch (e) { console.error(e); }
+  enhanceTopic(main);
   if (t.quiz) mountQuiz($('#quiz'), t.quiz, (c, n) => { if (c === n && !store.done.has(id)) markDone(id, true); });
   $('#doneBtn').addEventListener('click', () => markDone(id, !store.done.has(id)));
   void list;
@@ -151,13 +154,16 @@ function renderTopic(id) {
 function markDone(id, v) {
   store.setDone(id, v);
   const b = $('#doneBtn'); if (b) { b.classList.toggle('is-done', v); b.textContent = v ? '✓ Learned' : 'Mark as learned'; }
-  if (v) { confetti(); toast('Nice! Concept learned 🎉', 'good'); }
+  if (v) { confetti(); sfx.fanfare(); toast('Nice! Concept learned 🎉', 'good'); }
   updateXP(); renderSidebar(id);
 }
 
 // ---------- router
+let firstRoute = true;
 function route() {
   runCleanups();
+  stopVoice();
+  if (!firstRoute) sfx.whoosh(); firstRoute = false;
   const h = location.hash.replace(/^#\/?/, '');
   const [kind, id] = h.split('/');
   if (kind === 't') { renderTopic(id); renderSidebar(id); }
@@ -206,4 +212,5 @@ $('#themeBtn').addEventListener('click', () => {
 });
 $('#randomBtn').addEventListener('click', () => { const t = TOPICS[Math.floor(Math.random() * TOPICS.length)]; location.hash = `#/t/${t.id}`; });
 
+initAudioUI();
 route();

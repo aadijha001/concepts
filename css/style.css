@@ -432,3 +432,27 @@ canvas.plot { width: 100%; height: 320px; background: var(--bg2); border: 1px so
 }
 .arch-wrap { grid-template-columns: 1fr; }
 .arch-info { min-height: 0; }
+/* ---------- audio & voice */
+.audio-wrap { position: relative; }
+.audio-panel { position: absolute; right: 0; top: 46px; width: 300px; background: var(--panel); border: 1px solid var(--border2); border-radius: 14px; box-shadow: var(--shadow); padding: 14px; display: none; z-index: 60; }
+.audio-panel.show { display: block; animation: fadeUp .2s; }
+.ap-title { font-weight: 800; margin-bottom: 8px; }
+.ap-row { display: flex; align-items: center; gap: 8px; margin: 8px 0; color: var(--text); font-size: .86rem; }
+.ap-row input[type=range] { flex: 1; }
+.ap-sep { border-top: 1px solid var(--border); margin: 10px 0; }
+.speak-btn { font-size: .85rem; background: var(--panel2); border: 1px solid var(--border2); border-radius: 8px; padding: 1px 7px; cursor: pointer; margin-left: 8px; vertical-align: middle; opacity: .65; transition: .15s; color: var(--text); }
+.speak-btn:hover { opacity: 1; border-color: var(--accent); transform: scale(1.08); }
+.tldr .speak-btn { float: right; margin: -2px -6px 0 8px; }
+.listen-btn { margin-top: 10px; }
+.listen-btn.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.reading { outline: 2px solid var(--accent2) !important; outline-offset: 4px; border-radius: 8px; background-color: rgba(34, 211, 238, .08) !important; transition: outline .15s, background-color .15s; }
+body.read-mode #main :is(p, li, .tldr, .callout, .mini-card, .q-title, .explain, h1, h3, h4, .msg-text, .viz-msg, .tbl tr, .tc-sum) { cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26'><text y='20' font-size='20'>🔊</text></svg>") 4 4, pointer; }
+body.read-mode #main :is(p, li, .tldr, .callout, .mini-card, .q-title, .explain, h1, h3, h4, .msg-text, .viz-msg, .tc-sum):hover { outline: 1.5px dashed var(--border2); outline-offset: 4px; border-radius: 8px; }
+#readBtn.on { box-shadow: 0 0 0 3px var(--accent-soft); }
+.speak-pill { position: fixed; bottom: 22px; right: 22px; z-index: 90; display: flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--accent); border-radius: 99px; padding: 6px 8px 6px 16px; box-shadow: var(--shadow); font-size: .85rem; font-weight: 600; transform: translateY(80px); opacity: 0; transition: .25s; pointer-events: none; }
+.speak-pill.show { transform: none; opacity: 1; pointer-events: auto; }
+.eq { display: inline-flex; gap: 2px; align-items: flex-end; height: 14px; }
+.eq i { width: 3px; background: var(--accent2); border-radius: 2px; animation: eq .8s infinite ease-in-out; }
+.eq i:nth-child(2) { animation-delay: .2s; } .eq i:nth-child(3) { animation-delay: .4s; }
+@keyframes eq { 0%, 100% { height: 4px; } 50% { height: 14px; } }
+.controls .narr.on { background: var(--accent-soft); border-color: var(--accent); }

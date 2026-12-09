@@ -11,6 +11,16 @@ An interactive, visual playground for computer-science fundamentals: 53 concepts
 | 🌐 System Concepts | CAP partition simulator & PACELC, ACID & isolation levels, Amdahl/Little/Two Generals/FLP, load balancer sim, cache hit-rate sim, consistent hashing ring, sharding, Docker layer cache & Kubernetes reconciler, URL lifecycle, microservices failure sim, message queues, token bucket, Bloom filter |
 | 🏗️ System Design Cases | framework + estimation calculator, URL shortener, notification service, chat app, news feed |
 
+## Sound & voice-over (free, built into the browser)
+
+- **Sound effects** are synthesized live with the Web Audio API — clicks, pushes/pops, swaps, right/wrong answers, a fanfare when you finish a topic. No audio files.
+- **Voice-over** uses the browser's Speech Synthesis API — no keys, no cost:
+  - 🎧 **Listen to this lesson** reads the whole page, highlighting each paragraph as it goes.
+  - 🔊 next to the summary and each section heading reads just that part.
+  - 🗣️ **Read-aloud mode** (topbar): click any paragraph, card, quiz question or step message to hear it.
+  - 🗣️ in any animation player **narrates each step**; playback waits for the narration to finish.
+- The 🔊 topbar menu toggles effects, volume, voice and speed. Press `Esc` to stop speaking.
+
 ## Run locally
 
 No build step — it's plain HTML/CSS/ES modules.
@@ -25,6 +35,7 @@ Then open http://localhost:5173.
 
 - `index.html`, `css/style.css`
 - `js/core.js` — step player, renderers (arrays, bars, graphs, trees, grids), quiz, tabs, architecture diagrams
+- `js/sound.js`, `js/voice.js`, `js/audio-ui.js` — sound effects, speech, and their controls
 - `js/app.js` — router, sidebar, search (press `/`), progress tracking (localStorage), theme
 - `js/topics/*.js` — one file per area; each topic is a plain object (`html`, `mount`, `quiz`, `code`…)
 

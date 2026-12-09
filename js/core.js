@@ -20,6 +20,9 @@ export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export const parseNums = (s) => String(s).split(/[\s,]+/).filter(Boolean).map(Number).filter((x) => Number.isFinite(x));
 export const clone = (x) => JSON.parse(JSON.stringify(x));
 
+import { sfx, frameSound } from './sound.js';
+import * as voice from './voice.js';
+
 // ---------- lifecycle: everything registered here is torn down on navigation
 const cleanups = [];
 export function onCleanup(fn) { cleanups.push(fn); }
@@ -85,6 +88,7 @@ export class Player {
         <button class="btn icon" data-a="next" title="Step forward">›</button>
         <input type="range" class="scrub" min="0" max="0" value="0" aria-label="timeline">
         <span class="count mono">0/0</span>
+        ${voice.voiceSupported ? `<button class="btn icon narr" data-a="narr" title="Narrate each step out loud">🗣️</button>` : ''}
         <label class="speed" title="Speed">🐢<input type="range" min="1" max="10" value="${speed}">🐇</label>
       </div></div>`);
     host.appendChild(this.root);
@@ -100,8 +104,11 @@ export class Player {
       if (a === 'next') { this.pause(); this.show(this.i + 1); }
       if (a === 'prev') { this.pause(); this.show(this.i - 1); }
       if (a === 'reset') { this.pause(); this.show(0); }
+      if (a === 'narr') { voice.setNarrate(!voice.getNarrate()); if (voice.getNarrate()) voice.speak(this.frames[this.i]?.msg ?? '', { el: this.msgEl }); }
     });
-    this.scrub.addEventListener('input', () => { this.pause(); this.show(+this.scrub.value); });
+    this.scrub.addEventListener('input', () => { this.pause(); this.show(+this.scrub.value, true); });
+    const syncNarr = () => $('.narr', this.root)?.classList.toggle('on', voice.getNarrate());
+    voice.onNarrateChange(syncNarr); syncNarr();
     $('.speed input', this.root).addEventListener('input', (e) => { this.speed = +e.target.value; });
     onCleanup(() => this.pause());
   }
@@ -109,11 +116,12 @@ export class Player {
     this.pause();
     this.frames = frames.length ? frames : [{ msg: 'Nothing to show' }];
     this.scrub.max = this.frames.length - 1;
-    this.show(0);
+    this.show(0, true);
     return this;
   }
-  show(i) {
+  show(i, quiet = false) {
     if (!this.frames.length) return;
+    const prev = this.i;
     this.i = clamp(i, 0, this.frames.length - 1);
     const f = this.frames[this.i];
     this.render(this.stage, f, this.i);
@@ -124,6 +132,11 @@ export class Player {
     this.codeLines.forEach((l) => l.classList.toggle('on', lines.includes(+l.dataset.l)));
     this.root.classList.toggle('done', this.i === this.frames.length - 1);
     this.onFrame?.(f, this.i);
+    if (!quiet && prev !== this.i) {
+      const n = this.frames.length;
+      frameSound(f.msg, this.i / Math.max(1, n - 1), this.i === n - 1 && n > 1);
+      if (voice.getNarrate() && !this.playing) voice.speak(f.msg ?? '', { el: this.msgEl });
+    }
   }
   delay() { return 2000 * Math.pow(0.68, this.speed); }
   play() {
@@ -133,11 +146,12 @@ export class Player {
       if (!this.root.isConnected) return this.pause();
       if (this.i >= this.frames.length - 1) return this.pause();
       this.show(this.i + 1);
-      this.timer = setTimeout(tick, this.delay());
+      if (voice.getNarrate()) voice.speak(this.frames[this.i].msg ?? '', { el: this.msgEl, onend: () => { if (this.playing) this.timer = setTimeout(tick, 150); } });
+      else this.timer = setTimeout(tick, this.delay());
     };
     this.timer = setTimeout(tick, this.delay());
   }
-  pause() { clearTimeout(this.timer); this.playing = false; if (this.playBtn) this.playBtn.innerHTML = '▶ Play'; }
+  pause() { clearTimeout(this.timer); if (this.playing && voice.getNarrate()) voice.stop(); this.playing = false; if (this.playBtn) this.playBtn.innerHTML = '▶ Play'; }
 }
 
 /** Fire-and-forget animation of frames into a stage (used for quick op animations). */
@@ -262,7 +276,7 @@ export function mountQuiz(host, qs, onDone) {
     const q = qs[+qEl.dataset.q], o = +b.dataset.o;
     qEl.classList.add('answered');
     $$('.opt', qEl).forEach((x, i) => x.classList.add(i === q.a ? 'right' : i === o ? 'wrong' : 'off'));
-    answered++; if (o === q.a) correct++;
+    answered++; if (o === q.a) { correct++; sfx.success(); } else sfx.bad();
     $('.explain', qEl).innerHTML = `<b>${o === q.a ? '✅ Correct!' : '❌ Not quite.'}</b> ${q.e || ''}`;
     const sc = $('.quiz-score', host);
     sc.innerHTML = `Score: <b>${correct}/${answered}</b>${answered === qs.length ? (correct === qs.length ? ' — perfect! 🎉' : ' — <button class="btn small retry">Retry</button>') : ''}`;
