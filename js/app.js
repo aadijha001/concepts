@@ -10,6 +10,10 @@ import algo2 from './topics/algo2.js';
 import design from './topics/design.js';
 import systems from './topics/systems.js';
 import cases from './topics/cases.js';
+import toc from './topics/toc.js';
+import net from './topics/net.js';
+import dbms from './topics/dbms.js';
+import dld from './topics/dld.js';
 import { initAudioUI, enhanceTopic, stopVoice } from './audio-ui.js';
 import { sfx } from './sound.js';
 import { GLOSSARY, TERMS, slug } from './glossary.js';
@@ -21,8 +25,13 @@ export const SECTIONS = [
   { id: 'design', title: 'Design Principles', icon: '📐', color: '#fbbf24', desc: 'SOLID, clean-code principles and the classic design patterns — with real-life use cases.' },
   { id: 'systems', title: 'System Concepts', icon: '🌐', color: '#34d399', desc: 'CAP, load balancing, caching, containers, microservices, queues and the laws of distributed systems.' },
   { id: 'cases', title: 'System Design Cases', icon: '🏗️', color: '#fb923c', desc: 'Design a URL shortener, notification service, chat, news feed — step by step.' },
+  { id: 'toc', subject: true, title: 'Theory of Computation', icon: '🤖', color: '#c084fc', desc: 'Automata, regular expressions, grammars, pushdown automata, Turing machines, decidability and P vs NP.' },
+  { id: 'net', subject: true, title: 'Computer Networks', icon: '📡', color: '#38bdf8', desc: 'OSI/TCP-IP, error control, sliding windows, MAC, IP subnetting, routing, TCP congestion control and security.' },
+  { id: 'dbms', subject: true, title: 'Database Management Systems', icon: '🗄️', color: '#4ade80', desc: 'ER modelling, keys, relational algebra, SQL, normalisation, transactions, concurrency, recovery and indexing.' },
+  { id: 'dld', subject: true, title: 'Digital Logic & Design', icon: '🔌', color: '#facc15', desc: 'Number systems, Boolean algebra, K-maps, adders, MUX/decoders, flip-flops, counters, FSMs, memory and logic families.' },
 ];
-export const TOPICS = [...basics, ...ds, ...ds2, ...algo, ...algo2, ...design, ...systems, ...cases];
+export const TOPICS = [...basics, ...ds, ...ds2, ...algo, ...algo2, ...design, ...systems, ...cases, ...toc, ...net, ...dbms, ...dld];
+for (const t of TOPICS) if (t.terms && !GLOSSARY[t.id]) { GLOSSARY[t.id] = t.terms; TERMS.push(...t.terms.map(([term, desc, when]) => ({ term, desc, when, topic: t.id }))); }
 const byId = Object.fromEntries(TOPICS.map((t) => [t.id, t]));
 const secById = Object.fromEntries(SECTIONS.map((s) => [s.id, s]));
 
@@ -59,14 +68,14 @@ function renderSidebar(activeId) {
   const activeSec = activeId ? byId[activeId]?.section : null;
   const openSecs = new Set(JSON.parse(sessionStorage.getItem('sb.open') || '[]'));
   if (activeSec) openSecs.add(activeSec);
-  $('#sidebar').innerHTML = `<a class="sb-glossary ${activeId === '__glossary' ? 'active' : ''}" href="#/glossary"><span class="ico">📖</span><span>Glossary</span><span class="cnt">${TERMS.length} terms</span></a>` + SECTIONS.map((s) => {
+  $('#sidebar').innerHTML = `<a class="sb-glossary ${activeId === '__glossary' ? 'active' : ''}" href="#/glossary"><span class="ico">📖</span><span>Glossary</span><span class="cnt">${TERMS.length} terms</span></a>` + SECTIONS.map((s, si) => {
     const ts = TOPICS.filter((t) => t.section === s.id), d = ts.filter((t) => done.has(t.id)).length;
     let list = '';
     for (const [g, items] of groupsOf(s.id)) {
       if (g) list += `<div class="sb-group">${g}</div>`;
       list += items.map((t) => `<a class="sb-item ${t.id === activeId ? 'active' : ''}" href="#/t/${t.id}" title="${esc(t.summary || '')}"><span>${t.icon || '•'}</span><span>${t.title}</span>${done.has(t.id) ? '<span class="chk">✓</span>' : ''}</a>`).join('');
     }
-    return `<div class="sb-sec ${openSecs.has(s.id) ? 'open' : ''}" data-s="${s.id}">
+    return `${s.subject && !SECTIONS[si - 1]?.subject ? '<div class="sb-divider">🎓 Engineering subjects</div>' : ''}<div class="sb-sec ${openSecs.has(s.id) ? 'open' : ''}" data-s="${s.id}">
       <div class="sb-head"><span class="ico" style="color:${s.color}">${s.icon}</span><span>${s.title}</span><span class="cnt">${d}/${ts.length}</span><span class="chev">▶</span></div>
       <div class="sb-list"><a class="sb-item" href="#/s/${s.id}"><span>◎</span><span>Overview</span></a>${list}</div></div>`;
   }).join('');
@@ -92,7 +101,7 @@ function renderHome() {
   main.innerHTML = `<div class="fade-in">
     <section class="hero">
       <h1>See how <span class="grad-text">computer science</span><br/>actually works.</h1>
-      <p>Interactive, visual explanations of data structures, algorithms, design principles and system design. Press play, poke the data, break things — and build intuition that sticks.</p>
+      <p>Interactive, visual explanations of data structures, algorithms, design principles, system design — and full engineering subjects: Theory of Computation, Networks, DBMS and Digital Logic. Press play, poke the data, break things — and build intuition that sticks.</p>
       <div class="hero-stats">
         <div><b>${TOPICS.length}</b><span>concepts</span></div>
         <div><b>${TOPICS.filter((t) => t.mount).length}</b><span>interactive labs</span></div>
@@ -105,13 +114,17 @@ function renderHome() {
     <h3 class="group-title">Suggested path for CS grads</h3>
     <div class="path-strip">${path.map((id, i) => `<a class="path-step" href="#/t/${id}"><b>${i + 1}</b>${byId[id].icon} ${byId[id].title} ${done.has(id) ? '✓' : ''}</a>`).join('')}</div>
     <h3 class="group-title">Explore by section</h3>
-    <div class="sec-grid">${SECTIONS.map((s) => {
-      const ts = TOPICS.filter((t) => t.section === s.id), d = ts.filter((t) => done.has(t.id)).length;
-      return `<a class="sec-card" href="#/s/${s.id}" style="--c:${s.color}"><div class="sc-ico">${s.icon}</div><h3>${s.title}</h3><p>${s.desc}</p>
-        <div class="chips">${ts.slice(0, 6).map((t) => `<span class="chip">${t.title}</span>`).join('')}${ts.length > 6 ? `<span class="chip">+${ts.length - 6}</span>` : ''}</div>
-        <div class="prog"><div class="bar"><i style="width:${ts.length ? (d / ts.length) * 100 : 0}%"></i></div>${d}/${ts.length}</div></a>`;
-    }).join('')}</div>
+    <div class="sec-grid">${SECTIONS.filter((s) => !s.subject).map(secCard).join('')}</div>
+    <h3 class="group-title">🎓 Engineering subjects</h3>
+    <p class="muted" style="margin-top:-6px">Full university courses — from first principles to exam-level depth, each with labs you can play with.</p>
+    <div class="sec-grid">${SECTIONS.filter((s) => s.subject).map(secCard).join('')}</div>
   </div>`;
+}
+function secCard(s) {
+  const done = store.done, ts = TOPICS.filter((t) => t.section === s.id), d = ts.filter((t) => done.has(t.id)).length;
+  return `<a class="sec-card" href="#/s/${s.id}" style="--c:${s.color}"><div class="sc-ico">${s.icon}</div><h3>${s.title}</h3><p>${s.desc}</p>
+    <div class="chips">${ts.slice(0, 6).map((t) => `<span class="chip">${t.title}</span>`).join('')}${ts.length > 6 ? `<span class="chip">+${ts.length - 6}</span>` : ''}</div>
+    <div class="prog"><div class="bar"><i style="width:${ts.length ? (d / ts.length) * 100 : 0}%"></i></div>${d}/${ts.length}</div></a>`;
 }
 
 function renderSection(id) {
@@ -185,7 +198,7 @@ function renderTopic(id, focus) {
       <button class="btn done-btn ${isDone ? 'is-done' : ''}" id="doneBtn">${isDone ? '✓ Learned' : 'Mark as learned'}</button>
       ${next ? `<a class="nav-card" href="#/t/${next.id}" style="text-align:right"><small>Next →</small>${next.icon} ${next.title}</a>` : '<span></span>'}
     </div></article>`;
-  try { t.mount?.(main); } catch (e) { console.error(e); }
+  try { t.mount?.($('article', main) || main); } catch (e) { console.error(e); }
   enhanceTopic(main);
   if (focus) {
     const k = document.getElementById(`kc-${focus}`);

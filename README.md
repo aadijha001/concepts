@@ -11,6 +11,15 @@ An interactive, visual playground for computer-science fundamentals: 53 concepts
 | 🌐 System Concepts | CAP partition simulator & PACELC, ACID & isolation levels, Amdahl/Little/Two Generals/FLP, load balancer sim, cache hit-rate sim, consistent hashing ring, sharding, Docker layer cache & Kubernetes reconciler, URL lifecycle, microservices failure sim, message queues, token bucket, Bloom filter |
 | 🏗️ System Design Cases | framework + estimation calculator, URL shortener, notification service, chat app, news feed |
 
+## Engineering subjects
+
+Four full university courses, basics to advanced, each topic with an interactive lab, quiz and glossary terms:
+
+- **Theory of Computation** — alphabets & languages, DFA (editable), NFA & subset construction, regex playground, DFA minimisation, pumping-lemma game, CFGs with parse trees & ambiguity detection, PDAs, Turing machines, Chomsky hierarchy / halting problem / PCP puzzle, P vs NP with a 3-SAT playground.
+- **Computer Networks** — OSI/TCP-IP encapsulation, line encoding & delay calculator, CRC & Hamming codes, Stop-and-Wait / Go-Back-N / Selective Repeat simulator, ALOHA & CSMA, subnet calculator, distance-vector routing & count-to-infinity, TCP handshake, congestion control (Tahoe/Reno), DNS/DHCP/HTTP, RSA & Diffie-Hellman by hand.
+- **DBMS** — three-schema architecture, ER → tables, keys & ON DELETE, relational algebra evaluator, SQL joins & GROUP BY, FD closure / candidate keys / normal forms / BCNF decomposition, schedule serializability checker, 2PL lock manager with deadlock detection, crash recovery, B+ tree builder, join cost calculator.
+- **Digital Logic & Design** — base converter, complements, codes & IEEE 754, gate playground & Boolean expression checker, K-map minimiser (Quine–McCluskey), 4-bit adder/subtractor, MUX/decoder/encoder, flip-flops with timing diagrams, counters & shift registers, Mealy/Moore sequence detectors, ROM & memory expansion, noise margins & SAR ADC.
+
 ## Sound & voice-over (free, built into the browser)
 
 - **Sound effects** are synthesized live with the Web Audio API — clicks, pushes/pops, swaps, right/wrong answers, a fanfare when you finish a topic. No audio files.
@@ -35,8 +44,9 @@ Then open http://localhost:5173.
 
 - `index.html`, `css/style.css`
 - `js/core.js` — step player, renderers (arrays, bars, graphs, trees, grids), quiz, tabs, architecture diagrams
-- `js/glossary.js` — one-line description + "use it for" of every concept (194 terms)
+- `js/glossary.js` — one-line description + "use it for" of every concept (merged with each topic's `terms`)
 - `js/sound.js`, `js/voice.js`, `js/audio-ui.js` — sound effects, speech, and their controls
+- `js/kit.js` — state diagrams, tapes, truth tables, timing diagrams, relation tables for the subjects
 - `js/app.js` — router, sidebar, search (press `/`), progress tracking (localStorage), theme
 - `js/topics/*.js` — one file per area; each topic is a plain object (`html`, `mount`, `quiz`, `code`…)
 
