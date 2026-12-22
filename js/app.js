@@ -10,6 +10,7 @@ import algo2 from './topics/algo2.js';
 import design from './topics/design.js';
 import systems from './topics/systems.js';
 import cases from './topics/cases.js';
+import { introHTML, detailHTML, jumpHTML, mountDeep } from './deep.js';
 import toc from './topics/toc.js';
 import net from './topics/net.js';
 import dbms from './topics/dbms.js';
@@ -188,17 +189,21 @@ function renderTopic(id, focus) {
     <div class="crumbs"><a href="#/">Home</a> / <a href="#/s/${s.id}">${s.title}</a>${t.group ? ` / ${t.group}` : ''}</div>
     <div class="t-head"><div class="t-ico">${t.icon}</div><div><h1>${t.title}</h1><div class="t-meta">${chips(t)}</div></div></div>
     ${t.tldr ? `<div class="tldr"><b class="lbl">In a nutshell:</b> ${t.tldr}</div>` : ''}
+    ${jumpHTML(t.id, t.quiz)}
+    ${introHTML(t.id)}
     ${keyConcepts(t.id)}
-    <div class="t-body">${typeof t.html === 'function' ? t.html() : t.html || ''}</div>
+    <div class="t-body" id="sec-lab">${typeof t.html === 'function' ? t.html() : t.html || ''}</div>
+    ${detailHTML(t.id)}
     ${t.complexity ? `<h3>Complexity cheat-sheet</h3>${table(t.complexity[0], t.complexity.slice(1))}` : ''}
     ${t.code ? `<h3>Reference implementation</h3>${codeBlock(t.code, t.lang || 'python')}` : ''}
-    ${t.quiz ? `<h3>Check yourself</h3><div id="quiz"></div>` : ''}
+    ${t.quiz ? `<h3 id="sec-quiz">Check yourself</h3><div id="quiz"></div>` : ''}
     <div class="t-foot">
       ${prev ? `<a class="nav-card" href="#/t/${prev.id}"><small>← Previous</small>${prev.icon} ${prev.title}</a>` : '<span></span>'}
       <button class="btn done-btn ${isDone ? 'is-done' : ''}" id="doneBtn">${isDone ? '✓ Learned' : 'Mark as learned'}</button>
       ${next ? `<a class="nav-card" href="#/t/${next.id}" style="text-align:right"><small>Next →</small>${next.icon} ${next.title}</a>` : '<span></span>'}
     </div></article>`;
-  try { t.mount?.($('article', main) || main); } catch (e) { console.error(e); }
+  try { t.mount?.($('.t-body', main) || main); } catch (e) { console.error(e); }
+  mountDeep($('article', main), t.id);
   enhanceTopic(main);
   if (focus) {
     const k = document.getElementById(`kc-${focus}`);
