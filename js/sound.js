@@ -58,8 +58,8 @@ export const sfx = {
 export function frameSound(msg = '', progress = 0, last = false) {
   if (last) return sfx.success();
   const m = String(msg);
-  if (/❌|✘|fail|collision|429|dead end|backtrack|attacked|not found|overflow|underflow|skip/i.test(m)) return sfx.bad();
-  if (/🎉|✅|🎯|found|new best|in place|done|sorted|valid/i.test(m)) return sfx.good();
+  if (/✗|fail|collision|429|dead end|backtrack|attacked|not found|overflow|underflow|skip/i.test(m)) return sfx.bad();
+  if (/✓|found|new best|in place|done|sorted|valid/i.test(m)) return sfx.good();
   if (/swap/i.test(m)) return sfx.swap();
   if (/\bpush|enqueue|insert|add /i.test(m)) return sfx.pop();
   if (/\bpop|dequeue|remove|evict/i.test(m)) return sfx.drop();

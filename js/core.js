@@ -21,6 +21,7 @@ export const parseNums = (s) => String(s).split(/[\s,]+/).filter(Boolean).map(Nu
 export const clone = (x) => JSON.parse(JSON.stringify(x));
 
 import { sfx, frameSound } from './sound.js';
+import { ICONS } from './icons.js';
 import * as voice from './voice.js';
 
 // ---------- lifecycle: everything registered here is torn down on navigation
@@ -80,16 +81,16 @@ export class Player {
         <div class="stage" ${height ? `style="min-height:${height}px"` : ''}></div>
         ${code ? `<pre class="pcode">${code.trim().split('\n').map((l, i) => `<div class="pl" data-l="${i + 1}"><span class="ln">${i + 1}</span>${hl(l) || ' '}</div>`).join('')}</pre>` : ''}
       </div>
-      <div class="msg"><span class="msg-dot"></span><span class="msg-text">Press play ▶ or step through →</span></div>
+      <div class="msg"><span class="msg-dot"></span><span class="msg-text">Press Play or step through →</span></div>
       <div class="controls">
         <button class="btn icon" data-a="reset" title="Restart">⟲</button>
         <button class="btn icon" data-a="prev" title="Step back">‹</button>
-        <button class="btn primary play" data-a="play">▶ Play</button>
+        <button class="btn primary play" data-a="play">Play</button>
         <button class="btn icon" data-a="next" title="Step forward">›</button>
         <input type="range" class="scrub" min="0" max="0" value="0" aria-label="timeline">
         <span class="count mono">0/0</span>
-        ${voice.voiceSupported ? `<button class="btn icon narr" data-a="narr" title="Narrate each step out loud">🗣️</button>` : ''}
-        <label class="speed" title="Speed">🐢<input type="range" min="1" max="10" value="${speed}">🐇</label>
+        ${voice.voiceSupported ? `<button class="btn icon narr" data-a="narr" title="Narrate each step out loud">${ICONS.read}</button>` : ''}
+        <label class="speed" title="Speed">Slow<input type="range" min="1" max="10" value="${speed}">Fast</label>
       </div></div>`);
     host.appendChild(this.root);
     this.stage = $('.stage', this.root);
@@ -141,7 +142,7 @@ export class Player {
   delay() { return 2000 * Math.pow(0.68, this.speed); }
   play() {
     if (this.i >= this.frames.length - 1) this.show(0);
-    this.playing = true; this.playBtn.innerHTML = '❚❚ Pause';
+    this.playing = true; this.playBtn.innerHTML = 'Pause';
     const tick = () => {
       if (!this.root.isConnected) return this.pause();
       if (this.i >= this.frames.length - 1) return this.pause();
@@ -151,7 +152,7 @@ export class Player {
     };
     this.timer = setTimeout(tick, this.delay());
   }
-  pause() { clearTimeout(this.timer); if (this.playing && voice.getNarrate()) voice.stop(); this.playing = false; if (this.playBtn) this.playBtn.innerHTML = '▶ Play'; }
+  pause() { clearTimeout(this.timer); if (this.playing && voice.getNarrate()) voice.stop(); this.playing = false; if (this.playBtn) this.playBtn.innerHTML = 'Play'; }
 }
 
 /** Fire-and-forget animation of frames into a stage (used for quick op animations). */
@@ -277,9 +278,9 @@ export function mountQuiz(host, qs, onDone) {
     qEl.classList.add('answered');
     $$('.opt', qEl).forEach((x, i) => x.classList.add(i === q.a ? 'right' : i === o ? 'wrong' : 'off'));
     answered++; if (o === q.a) { correct++; sfx.success(); } else sfx.bad();
-    $('.explain', qEl).innerHTML = `<b>${o === q.a ? '✅ Correct!' : '❌ Not quite.'}</b> ${q.e || ''}`;
+    $('.explain', qEl).innerHTML = `<b>${o === q.a ? '✓ Correct.' : '✗ Not quite.'}</b> ${q.e || ''}`;
     const sc = $('.quiz-score', host);
-    sc.innerHTML = `Score: <b>${correct}/${answered}</b>${answered === qs.length ? (correct === qs.length ? ' — perfect! 🎉' : ' — <button class="btn small retry">Retry</button>') : ''}`;
+    sc.innerHTML = `Score: <b>${correct}/${answered}</b>${answered === qs.length ? (correct === qs.length ? ' — all correct' : ' — <button class="btn small retry">Retry</button>') : ''}`;
     if (answered === qs.length) { onDone?.(correct, qs.length); $('.retry', sc)?.addEventListener('click', () => mountQuiz(host, qs, onDone)); }
   });
 }
@@ -320,7 +321,7 @@ export function arch(host, { nodes, edges, w = 820, h = 380, info = true, intro 
   }
   for (const n of nodes) {
     s += `<g class="anode ${n.kind || ''}" data-id="${n.id}" transform="translate(${n.x - BW / 2},${n.y - BH / 2})">
-      <rect width="${BW}" height="${BH}" rx="12"/><text x="${BW / 2}" y="${n.sub ? 21 : 26}" dy="0.35em">${n.icon ? n.icon + ' ' : ''}${n.label}</text>
+      <rect width="${BW}" height="${BH}" rx="12"/><text x="${BW / 2}" y="${n.sub ? 21 : 26}" dy="0.35em">${n.label}</text>
       ${n.sub ? `<text class="asub" x="${BW / 2}" y="37" dy="0.35em">${n.sub}</text>` : ''}</g>`;
   }
   s += `<g class="packets"></g></svg>`;
@@ -330,7 +331,7 @@ export function arch(host, { nodes, edges, w = 820, h = 380, info = true, intro 
     const g = e.target.closest('.anode'); if (!g) return;
     $$('.anode', svg).forEach((x) => x.classList.toggle('sel', x === g));
     const n = N[g.dataset.id];
-    infoEl.innerHTML = `<h4>${n.icon || ''} ${n.label}</h4><div>${n.info || ''}</div>`;
+    infoEl.innerHTML = `<h4>${n.label}</h4><div>${n.info || ''}</div>`;
   });
   const api = {
     svg,
@@ -366,5 +367,5 @@ export function arch(host, { nodes, edges, w = 820, h = 380, info = true, intro 
 // ---------- small UI helpers
 export const callout = (html, kind = 'info') => `<div class="callout ${kind}">${html}</div>`;
 export const steps = (arr) => `<ol class="steps">${arr.map((s) => `<li>${s}</li>`).join('')}</ol>`;
-export const cards = (arr) => `<div class="mini-cards">${arr.map(([t, d, ic = '']) => `<div class="mini-card"><div class="mc-t">${ic} ${t}</div><div class="mc-d">${d}</div></div>`).join('')}</div>`;
+export const cards = (arr) => `<div class="mini-cards">${arr.map(([t, d]) => `<div class="mini-card"><div class="mc-t">${t}</div><div class="mc-d">${d}</div></div>`).join('')}</div>`;
 export const table = (head, rows) => `<div class="tbl-wrap"><table class="tbl"><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;

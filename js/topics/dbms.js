@@ -21,7 +21,7 @@ const ENROLL = rel(['sid', 'cid', 'grade'], [[1, 'C1', 'A'], [1, 'C2', 'B'], [1,
 
 // ============================================================ 1. Intro & architecture
 const intro = {
-  id: 'dbms-intro', section: S, group: 'Foundations', title: 'DBMS Basics & Three-Schema Architecture', icon: '🗄️', level: 'Beginner',
+  id: 'dbms-intro', section: S, group: 'Foundations', title: 'DBMS Basics & Three-Schema Architecture', level: 'Beginner',
   tags: ['schema', 'data independence', 'views', 'DBMS vs files'],
   summary: 'Why databases beat plain files, the three-level architecture, schemas vs instances and data independence.',
   tldr: 'A <b>DBMS</b> stores data once and lets many users and programs share it safely. The <b>three-schema architecture</b> separates how users see data (external), what is stored (conceptual) and how it is stored (internal), which gives <b>data independence</b>: you can change one level without breaking the others.',
@@ -29,7 +29,7 @@ const intro = {
   <p>One conceptual table, three user groups. Each sees only what it needs — that is the <b>external level</b>.</p>
   <div class="panel"><div class="row" id="vw-btn"><button class="btn primary" data-v="all">Conceptual (DBA)</button><button class="btn" data-v="stu">Student portal view</button><button class="btn" data-v="acc">Accounts view</button><button class="btn" data-v="lib">Library view</button></div><div id="vw-out"></div><div class="arch3"><div class="a3 ext">External level · views</div><div class="a3-arrow">↕ logical data independence</div><div class="a3 con">Conceptual level · tables, constraints</div><div class="a3-arrow">↕ physical data independence</div><div class="a3 int">Internal level · files, indexes, pages</div></div></div>
   ${table(['Problem with plain files', 'How a DBMS fixes it'], [['Redundancy & inconsistency (address stored in 3 files)', 'one copy, normalised tables'], ['Hard to query (write a program for each question)', 'declarative SQL'], ['Integrity rules buried in code', 'constraints in the schema'], ['Concurrent updates clobber each other', 'transactions & locking'], ['Crash leaves half-written data', 'logging & recovery'], ['All-or-nothing access', 'users, roles, GRANT/REVOKE']])}
-  ${cards([['Schema vs instance', 'Schema = the structure (changes rarely). Instance = the data at a moment (changes constantly).', '📐'], ['Logical independence', 'Change the conceptual schema (add a column) without rewriting views/apps.', '🧩'], ['Physical independence', 'Change storage (add an index, move files) without changing the conceptual schema.', '💽'], ['Data models', 'Relational, ER, hierarchical, network, document, key-value, graph.', '🗺️'], ['DDL / DML / DCL / TCL', 'Define schema · manipulate data · control access · control transactions.', '🗣️'], ['DBMS users', 'DBA, designers, application programmers, end users.', '👥'], ['Architectures', '1-tier, 2-tier client-server, 3-tier (app server in between).', '🏗️'], ['Data dictionary', 'Metadata about tables, columns, constraints, users (the catalog).', '📖']])}`,
+  ${cards([['Schema vs instance', 'Schema = the structure (changes rarely). Instance = the data at a moment (changes constantly).'], ['Logical independence', 'Change the conceptual schema (add a column) without rewriting views/apps.'], ['Physical independence', 'Change storage (add an index, move files) without changing the conceptual schema.'], ['Data models', 'Relational, ER, hierarchical, network, document, key-value, graph.'], ['DDL / DML / DCL / TCL', 'Define schema · manipulate data · control access · control transactions.'], ['DBMS users', 'DBA, designers, application programmers, end users.'], ['Architectures', '1-tier, 2-tier client-server, 3-tier (app server in between).'], ['Data dictionary', 'Metadata about tables, columns, constraints, users (the catalog).']])}`,
   mount(root) {
     const T = rel(['roll', 'name', 'dept', 'fee_due', 'books_issued', 'phone'], [[101, 'Asha', 'CS', 0, 2, '98xxx'], [102, 'Ben', 'EE', 15000, 0, '97xxx'], [103, 'Chen', 'CS', 5000, 1, '99xxx']]);
     const V = { all: T.cols, stu: ['roll', 'name', 'dept'], acc: ['roll', 'name', 'fee_due'], lib: ['roll', 'name', 'books_issued'] };
@@ -74,13 +74,13 @@ function erSVG(e) {
   return s + '</svg>';
 }
 const er = {
-  id: 'er-model', section: S, group: 'Foundations', title: 'ER Model & Mapping to Tables', icon: '🔷', level: 'Beginner',
+  id: 'er-model', section: S, group: 'Foundations', title: 'ER Model & Mapping to Tables', level: 'Beginner',
   tags: ['entity', 'relationship', 'cardinality', 'weak entity'],
   summary: 'Entities, attributes, relationships, cardinality and participation, and the rules to turn an ER diagram into tables.',
   tldr: 'An <b>ER diagram</b> models the world as <b>entities</b> (rectangles) with <b>attributes</b> (ovals) connected by <b>relationships</b> (diamonds). <b>Cardinality</b> (1:1, 1:N, M:N) and <b>participation</b> (total = double line) decide how the diagram maps to tables.',
   html: `<h3>From diagram to tables</h3>
   <div class="panel"><div class="row"><select id="er-pre">${Object.entries(ERS).map(([k, e]) => `<option value="${k}">${e.name}</option>`).join('')}</select></div><div id="er-out"></div></div>
-  ${cards([['Entity / entity set', 'A distinguishable thing (a student) / the set of all of them.', '🟦'], ['Simple vs composite attribute', 'age vs address (street, city, pin).', '🧱'], ['Single vs multivalued', 'name vs phone numbers (double oval) → own table.', '📞'], ['Derived attribute', 'age computed from date of birth (dashed oval).', '🧮'], ['Key attribute', 'Underlined; uniquely identifies an entity.', '🔑'], ['Weak entity', 'Depends on an owner for identity (double rectangle).', '🪶'], ['Participation', 'Total (every entity takes part, double line) vs partial.', '➖'], ['Degree', 'Unary (recursive), binary, ternary relationships.', '🔺'], ['Generalisation / specialisation', 'Pull common attributes up into a superclass (ISA), or split a class into subclasses.', '🔼'], ['Aggregation', 'Treat a relationship as an entity so it can join another relationship.', '📦']])}
+  ${cards([['Entity / entity set', 'A distinguishable thing (a student) / the set of all of them.'], ['Simple vs composite attribute', 'age vs address (street, city, pin).'], ['Single vs multivalued', 'name vs phone numbers (double oval) → own table.'], ['Derived attribute', 'age computed from date of birth (dashed oval).'], ['Key attribute', 'Underlined; uniquely identifies an entity.'], ['Weak entity', 'Depends on an owner for identity (double rectangle).'], ['Participation', 'Total (every entity takes part, double line) vs partial.'], ['Degree', 'Unary (recursive), binary, ternary relationships.'], ['Generalisation / specialisation', 'Pull common attributes up into a superclass (ISA), or split a class into subclasses.'], ['Aggregation', 'Treat a relationship as an entity so it can join another relationship.']])}
   ${table(['ER construct', 'Becomes'], [['Strong entity', 'table with its attributes; key → primary key'], ['Composite attribute', 'one column per component'], ['Multivalued attribute', 'separate table (entity key, value)'], ['1:1 relationship', 'FK on either side (prefer the total-participation side), UNIQUE'], ['1:N relationship', 'FK on the N side'], ['M:N relationship', 'new table with both keys as composite PK'], ['Weak entity', 'table with owner key + partial key as PK'], ['ISA hierarchy', 'one table per class, or one table for all, or tables for leaves only']])}`,
   mount(root) {
     const draw = () => { const e = ERS[$('#er-pre', root).value]; $('#er-out', root).innerHTML = `${erSVG(e)}<div class="er-map">${e.map.map(([t, c]) => `<div class="er-tbl"><b>${t}</b>(${c})</div>`).join('')}</div>${callout(e.note, 'tip')}`; };
@@ -102,13 +102,13 @@ const er = {
 
 // ============================================================ 3. Keys & constraints
 const keys = {
-  id: 'keys', section: S, group: 'Foundations', title: 'Relational Model, Keys & Integrity Constraints', icon: '🔑', level: 'Beginner',
+  id: 'keys', section: S, group: 'Foundations', title: 'Relational Model, Keys & Integrity Constraints', level: 'Beginner',
   tags: ['super key', 'candidate key', 'foreign key', 'referential integrity'],
   summary: 'Tables as relations, super/candidate/primary/foreign keys, and the constraints that keep data valid.',
   tldr: 'A <b>relation</b> is a table: a set of tuples (rows) over attributes (columns). A <b>super key</b> uniquely identifies rows; a <b>candidate key</b> is a minimal super key; the chosen one is the <b>primary key</b>. A <b>foreign key</b> must match a key in another table — <b>referential integrity</b>.',
   html: `<div id="k-tabs"></div>
   ${table(['Key', 'Definition', 'Example in STUDENT'], [['Super key', 'any set of attributes that is unique for every row', '{roll}, {roll, name}, {email, phone}'], ['Candidate key', 'a minimal super key — remove any attribute and it stops being unique', '{roll}, {email}, {phone}'], ['Primary key', 'the candidate key chosen as the main identifier; NOT NULL', '{roll}'], ['Alternate key', 'candidate keys not chosen as primary', '{email}, {phone}'], ['Composite key', 'a key with more than one attribute', '{roll, cid} in ENROLLED'], ['Foreign key', 'attributes referencing a key in another (or the same) table', 'ENROLLED.roll → STUDENT.roll'], ['Surrogate key', 'an artificial id (auto-increment, UUID)', 'student_id']])}
-  ${cards([['Domain constraint', 'Values come from the attribute\'s domain (type, CHECK age > 0).', '🎯'], ['Entity integrity', 'Primary key attributes can never be NULL.', '🆔'], ['Referential integrity', 'Every non-null foreign key value must exist in the referenced table.', '🔗'], ['Key constraint', 'No two rows share a candidate key value (UNIQUE).', '1️⃣'], ['Relation properties', 'No duplicate rows, row order and column order don\'t matter, values are atomic (1NF).', '📏'], ['Degree & cardinality', 'Degree = number of columns; cardinality = number of rows.', '🔢']])}
+  ${cards([['Domain constraint', 'Values come from the attribute\'s domain (type, CHECK age > 0).'], ['Entity integrity', 'Primary key attributes can never be NULL.'], ['Referential integrity', 'Every non-null foreign key value must exist in the referenced table.'], ['Key constraint', 'No two rows share a candidate key value (UNIQUE).'], ['Relation properties', 'No duplicate rows, row order and column order don\'t matter, values are atomic (1NF).'], ['Degree & cardinality', 'Degree = number of columns; cardinality = number of rows.']])}
   ${callout('<b>Careful:</b> real keys come from the <i>meaning</i> of the data (functional dependencies), not from today\'s rows. The lab below checks uniqueness on sample data — a set that happens to be unique now might not stay unique.', 'warn')}`,
   mount(root) {
     const T = rel(['roll', 'name', 'email', 'dept', 'phone'], [[1, 'Asha', 'asha@u.in', 'CS', '9000001'], [2, 'Ben', 'ben@u.in', 'EE', '9000002'], [3, 'Asha', 'asha2@u.in', 'ME', '9000003'], [4, 'Dina', 'dina@u.in', 'CS', '9000004'], [5, 'Ben', 'benk@u.in', 'CS', '9000005']]);
@@ -140,11 +140,11 @@ const keys = {
         };
         const del = (i) => {
           const did = D.rows[i][0], kids = E.rows.filter((r) => r[2] === did);
-          if (mode === 'RESTRICT' && kids.length) { msg = `❌ Rejected: ${kids.length} employee(s) still reference did=${did}.`; return draw(); }
+          if (mode === 'RESTRICT' && kids.length) { msg = `✗ Rejected: ${kids.length} employee(s) still reference did=${did}.`; return draw(); }
           D = rel(D.cols, D.rows.filter((_, j) => j !== i));
           if (mode === 'CASCADE') E = rel(E.cols, E.rows.filter((r) => r[2] !== did));
           if (mode === 'SET NULL') E = rel(E.cols, E.rows.map((r) => (r[2] === did ? [r[0], r[1], null] : r)));
-          msg = `✅ Deleted did=${did}. ${kids.length ? (mode === 'CASCADE' ? `Also deleted ${kids.length} employee(s).` : mode === 'SET NULL' ? `${kids.length} employee(s) now have did = NULL.` : '') : 'No children referenced it.'}`; draw();
+          msg = `✓ Deleted did=${did}. ${kids.length ? (mode === 'CASCADE' ? `Also deleted ${kids.length} employee(s).` : mode === 'SET NULL' ? `${kids.length} employee(s) now have did = NULL.` : '') : 'No children referenced it.'}`; draw();
         };
         el.addEventListener('click', (e) => { const m = e.target.closest('[data-m]'); if (m) { mode = m.dataset.m; reset(); draw(); } if (e.target.closest('[data-reset]')) { reset(); draw(); } });
         reset(); draw();
@@ -180,7 +180,7 @@ const RA = [
   { e: 'Student × Course', sql: 'SELECT * FROM Student CROSS JOIN Course;', st: () => [['Student (5 rows)', STUDENT], ['Course (3 rows)', COURSE], ['× every pairing: 5 × 3 = 15 rows', prod(STUDENT, COURSE)]] },
 ];
 const relAlg = {
-  id: 'rel-algebra', section: S, group: 'Query Languages', title: 'Relational Algebra', icon: 'σ', level: 'Intermediate',
+  id: 'rel-algebra', section: S, group: 'Query Languages', title: 'Relational Algebra', level: 'Intermediate',
   tags: ['select', 'project', 'join', 'division'],
   summary: 'The six basic operators (σ π ∪ − × ρ) plus join, intersection and division, evaluated step by step.',
   tldr: 'Relational algebra is the maths behind SQL: operators take relations and return relations. Basic: <b>σ</b> select rows, <b>π</b> project columns, <b>∪</b>, <b>−</b>, <b>×</b> cartesian product, <b>ρ</b> rename. Derived: <b>⋈</b> join, <b>∩</b>, <b>÷</b> division ("for all").',
@@ -230,13 +230,13 @@ function sqlJoin(kind) {
   return rel(['name', 'e.dept_id', 'd.dept_id', 'dname'], out);
 }
 const sql = {
-  id: 'sql', section: S, group: 'Query Languages', title: 'SQL: Joins, Grouping & Execution Order', icon: '🧾', level: 'Beginner',
+  id: 'sql', section: S, group: 'Query Languages', title: 'SQL: Joins, Grouping & Execution Order', level: 'Beginner',
   tags: ['JOIN', 'GROUP BY', 'HAVING', 'subquery'],
   summary: 'Every kind of JOIN side by side, how GROUP BY/HAVING work, and the order SQL really runs in.',
   tldr: 'SQL is declarative: you say <i>what</i> you want. <b>JOINs</b> combine tables (INNER keeps matches, OUTER keeps unmatched rows with NULLs). <b>GROUP BY</b> collapses rows into groups for aggregates; <b>HAVING</b> filters groups. Logically SQL runs <b>FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT</b>.',
   html: `<div id="sql-tabs"></div>
   ${table(['Category', 'Statements'], [['DDL', 'CREATE, ALTER, DROP, TRUNCATE, RENAME'], ['DML', 'SELECT, INSERT, UPDATE, DELETE, MERGE'], ['DCL', 'GRANT, REVOKE'], ['TCL', 'COMMIT, ROLLBACK, SAVEPOINT']])}
-  ${cards([['Subquery', 'A query inside another: WHERE salary > (SELECT AVG(salary) FROM Emp).', '🪆'], ['Correlated subquery', 'Inner query refers to the outer row; re-evaluated per row (EXISTS).', '🔁'], ['View', 'A saved query that acts like a table; can restrict access.', '🪟'], ['Index', 'CREATE INDEX speeds lookups at the cost of slower writes.', '📇'], ['Trigger', 'Code that runs automatically on INSERT/UPDATE/DELETE.', '⚡'], ['Stored procedure', 'Named SQL program stored in the database.', '📦'], ['NULL logic', 'Three-valued: NULL = NULL is UNKNOWN; use IS NULL. COUNT(col) skips NULLs.', '❓'], ['Window functions', 'RANK() OVER (PARTITION BY dept ORDER BY salary) — aggregates without collapsing rows.', '🪟']])}
+  ${cards([['Subquery', 'A query inside another: WHERE salary > (SELECT AVG(salary) FROM Emp).'], ['Correlated subquery', 'Inner query refers to the outer row; re-evaluated per row (EXISTS).'], ['View', 'A saved query that acts like a table; can restrict access.'], ['Index', 'CREATE INDEX speeds lookups at the cost of slower writes.'], ['Trigger', 'Code that runs automatically on INSERT/UPDATE/DELETE.'], ['Stored procedure', 'Named SQL program stored in the database.'], ['NULL logic', 'Three-valued: NULL = NULL is UNKNOWN; use IS NULL. COUNT(col) skips NULLs.'], ['Window functions', 'RANK() OVER (PARTITION BY dept ORDER BY salary) — aggregates without collapsing rows.']])}
   ${codeBlock(`-- departments whose average salary is above 60, highest first
 SELECT d.dname, COUNT(*) AS staff, AVG(e.salary) AS avg_sal
 FROM   Emp e
@@ -328,7 +328,7 @@ const NFP = [
   ['ABCDEF', 'AB->C, C->D, D->E, E->F', 'Long chain'],
 ];
 const norm = {
-  id: 'normalization', section: S, group: 'Design', title: 'Functional Dependencies & Normalisation', icon: '🧹', level: 'Advanced',
+  id: 'normalization', section: S, group: 'Design', title: 'Functional Dependencies & Normalisation', level: 'Advanced',
   tags: ['FD', 'closure', '3NF', 'BCNF'],
   summary: 'Attribute closure, candidate keys, 1NF→BCNF checks and lossless BCNF decomposition — computed live.',
   tldr: 'A <b>functional dependency</b> X → Y means rows that agree on X agree on Y. <b>Normal forms</b> remove redundancy: <b>2NF</b> no partial dependency on a key, <b>3NF</b> no transitive dependency of non-prime attributes, <b>BCNF</b> every determinant is a super key. Fix violations by <b>decomposing</b> the table.',
@@ -337,9 +337,9 @@ const norm = {
     <div class="row"><label>closure of <input id="nf-x" class="mono" value="A" style="width:70px"></label><span id="nf-cl" class="mono"></span></div><div id="nf-out"></div></div>
   <h3>Why bother? Anomalies</h3>
   ${relHTML(['roll', 'name', 'cid', 'course', 'instructor'], [[1, 'Asha', 'C1', 'DBMS', 'Rao'], [1, 'Asha', 'C2', 'Networks', 'Iyer'], [2, 'Ben', 'C1', 'DBMS', 'Rao']], { title: 'One big table' })}
-  ${cards([['Update anomaly', 'Rao is stored twice; change one copy and the data disagrees.', '✏️'], ['Insertion anomaly', 'Can\'t record a new course until a student enrols in it.', '➕'], ['Deletion anomaly', 'Delete Ben and we lose nothing; delete the last DBMS student and lose who teaches it.', '🗑️']])}
+  ${cards([['Update anomaly', 'Rao is stored twice; change one copy and the data disagrees.'], ['Insertion anomaly', 'Can\'t record a new course until a student enrols in it.'], ['Deletion anomaly', 'Delete Ben and we lose nothing; delete the last DBMS student and lose who teaches it.']])}
   ${table(['Normal form', 'Rule'], [['1NF', 'atomic values; no repeating groups'], ['2NF', '1NF + no non-prime attribute depends on part of a candidate key'], ['3NF', 'for every X → A: X is a super key or A is prime'], ['BCNF', 'for every non-trivial X → A: X is a super key'], ['4NF', 'BCNF + no non-trivial multivalued dependencies (X ↠ Y)'], ['5NF', 'no non-trivial join dependencies']])}
-  ${cards([['Armstrong\'s axioms', 'Reflexivity (Y ⊆ X ⇒ X → Y), augmentation (X → Y ⇒ XZ → YZ), transitivity. Sound and complete.', '📐'], ['Minimal (canonical) cover', 'Single-attribute right sides, no extraneous left attributes, no redundant FDs.', '🪒'], ['Lossless join', 'Decomposition R1, R2 is lossless if R1 ∩ R2 → R1 or R1 ∩ R2 → R2.', '🧩'], ['Dependency preservation', 'Every FD can be checked within one table. 3NF synthesis always preserves; BCNF may not.', '🔒']])}`,
+  ${cards([['Armstrong\'s axioms', 'Reflexivity (Y ⊆ X ⇒ X → Y), augmentation (X → Y ⇒ XZ → YZ), transitivity. Sound and complete.'], ['Minimal (canonical) cover', 'Single-attribute right sides, no extraneous left attributes, no redundant FDs.'], ['Lossless join', 'Decomposition R1, R2 is lossless if R1 ∩ R2 → R1 or R1 ∩ R2 → R2.'], ['Dependency preservation', 'Every FD can be checked within one table. 3NF synthesis always preserves; BCNF may not.']])}`,
   mount(root) {
     const draw = () => {
       const R = [...new Set($('#nf-r', root).value.toUpperCase().replace(/[^A-Z]/g, ''))], F = parseFDs($('#nf-f', root).value);
@@ -404,7 +404,7 @@ function analyse(str) {
   return { ops, txs, edges: [...edges], why, ser, order, recov, cascadeless, strict, rnotes };
 }
 const txn = {
-  id: 'transactions', section: S, group: 'Transactions', title: 'Transactions, Schedules & Serializability', icon: '🔄', level: 'Intermediate',
+  id: 'transactions', section: S, group: 'Transactions', title: 'Transactions, Schedules & Serializability', level: 'Intermediate',
   tags: ['ACID', 'schedule', 'precedence graph', 'recoverable'],
   summary: 'Transaction states, interleaved schedules, conflict serializability via precedence graphs, and recoverability.',
   tldr: 'A <b>transaction</b> is a unit of work that must be ACID. A <b>schedule</b> interleaves operations of many transactions. It is <b>conflict serializable</b> if its <b>precedence graph</b> (edge Ti → Tj when Ti\'s op conflicts with a later op of Tj) has <b>no cycle</b>. It is <b>recoverable</b> if no transaction commits before those it read from.',
@@ -414,7 +414,7 @@ const txn = {
   <h3>Transaction states</h3>
   <div class="center">${fsmSVG({ states: [{ id: 'Active', x: 80, y: 110 }, { id: 'Partially committed', label: 'Partial', x: 260, y: 50 }, { id: 'Committed', x: 470, y: 50, accept: true }, { id: 'Failed', x: 260, y: 180 }, { id: 'Aborted', x: 470, y: 180, accept: true }], trans: [{ from: 'Active', to: 'Partially committed', label: 'last op' }, { from: 'Partially committed', to: 'Committed', label: 'flushed' }, { from: 'Active', to: 'Failed', label: 'error' }, { from: 'Partially committed', to: 'Failed', label: 'fail' }, { from: 'Failed', to: 'Aborted', label: 'rollback' }], start: 'Active', w: 580, h: 230, r: 30 })}</div>
   ${table(['Problem', 'What happens'], [['Lost update', 'T1 and T2 both read A, both write — one write is lost'], ['Dirty read', 'T2 reads a value T1 later rolls back'], ['Unrepeatable read', 'T1 reads A twice and gets different values because T2 updated it'], ['Phantom', 'T1 re-runs a range query and new rows appear']])}
-  ${cards([['Conflicting operations', 'Same item, different transactions, at least one write: RW, WR, WW.', '⚔️'], ['View serializability', 'Weaker than conflict; allows blind writes. Testing it is NP-complete.', '👁️'], ['Recoverable', 'Tj commits only after every Ti it read from commits.', '♻️'], ['Cascadeless', 'Read only committed data — no cascading rollbacks.', '🌊'], ['Strict', 'No read or overwrite of X until its last writer finishes. Strict 2PL guarantees this.', '🧷'], ['ACID', 'See the ACID & isolation levels topic for the full story.', '🧪']])}`,
+  ${cards([['Conflicting operations', 'Same item, different transactions, at least one write: RW, WR, WW.'], ['View serializability', 'Weaker than conflict; allows blind writes. Testing it is NP-complete.'], ['Recoverable', 'Tj commits only after every Ti it read from commits.'], ['Cascadeless', 'Read only committed data — no cascading rollbacks.'], ['Strict', 'No read or overwrite of X until its last writer finishes. Strict 2PL guarantees this.'], ['ACID', 'See the ACID & isolation levels topic for the full story.']])}`,
   mount(root) {
     const draw = () => {
       const a = analyse($('#sc-in', root).value);
@@ -425,7 +425,7 @@ const txn = {
       const g = graphSVG({ nodes, edges: a.edges.map((e) => { const [u, v] = e.split('-'); return { u: `T${u}`, v: `T${v}` }; }), directed: true, nodeCls: Object.fromEntries([...cyc].map((x) => [x, 'bad'])), w: 540, h: 210 });
       $('#sc-out', root).innerHTML = `<div class="sched-wrap">${grid}<div><div class="center muted small">precedence graph</div>${g}</div></div>
         <ul class="small">${a.why.map((w) => `<li>${w}</li>`).join('') || '<li>No conflicting pairs.</li>'}</ul>
-        <div class="stat-row"><div class="stat"><b>${a.ser ? '✅' : '❌'}</b><span>${a.ser ? `conflict serializable ≡ ${a.order.map((t) => `T${t}`).join(' → ')}` : 'cycle → not conflict serializable'}</span></div><div class="stat"><b>${a.recov ? '✅' : '❌'}</b><span>recoverable</span></div><div class="stat"><b>${a.cascadeless ? '✅' : '❌'}</b><span>cascadeless</span></div><div class="stat"><b>${a.strict ? '✅' : '❌'}</b><span>strict</span></div></div>
+        <div class="stat-row"><div class="stat"><b>${a.ser ? '✓' : '✗'}</b><span>${a.ser ? `conflict serializable ≡ ${a.order.map((t) => `T${t}`).join(' → ')}` : 'cycle → not conflict serializable'}</span></div><div class="stat"><b>${a.recov ? '✓' : '✗'}</b><span>recoverable</span></div><div class="stat"><b>${a.cascadeless ? '✓' : '✗'}</b><span>cascadeless</span></div><div class="stat"><b>${a.strict ? '✓' : '✗'}</b><span>strict</span></div></div>
         ${a.rnotes.length ? `<ul class="small">${a.rnotes.map((n) => `<li>${n}</li>`).join('')}</ul>` : ''}`;
     };
     const load = () => { $('#sc-in', root).value = SCHED[+$('#sc-pre', root).value][1]; draw(); };
@@ -479,7 +479,7 @@ function lockSim(str) {
       snap(`${op.t}${op.tx}(${op.x}): ${op.x} is ${L.mode}-locked by T${others.join(', T')} → T${op.tx} <b>waits</b>.`, op);
       if (cyc) {
         const victim = Math.max(...cyc); aborted.add(victim);
-        snap(`💀 <b>Deadlock</b>: waits-for cycle ${cyc.map((t) => `T${t}`).join(' → ')} → T${cyc[0]}. Abort the youngest, T${victim}.`, op);
+        snap(`<b>Deadlock</b>: waits-for cycle ${cyc.map((t) => `T${t}`).join(' → ')} → T${cyc[0]}. Abort the youngest, T${victim}.`, op);
         ops = ops.filter((o) => o.tx !== victim); release(victim); delete blocked[victim];
         snap(`T${victim} rolled back and its locks released; others continue (T${victim} would be restarted later).`);
       }
@@ -489,16 +489,16 @@ function lockSim(str) {
   return F;
 }
 const conc = {
-  id: 'concurrency', section: S, group: 'Transactions', title: 'Concurrency Control: Locks, 2PL, Timestamps, Deadlocks', icon: '🔒', level: 'Advanced',
+  id: 'concurrency', section: S, group: 'Transactions', title: 'Concurrency Control: Locks, 2PL, Timestamps, Deadlocks', level: 'Advanced',
   tags: ['2PL', 'deadlock', 'timestamp', 'MVCC'],
   summary: 'Shared and exclusive locks, two-phase locking, deadlock detection, wait-die/wound-wait and timestamp ordering.',
   tldr: '<b>Two-phase locking (2PL)</b> — a growing phase where locks are acquired, then a shrinking phase where they are released — guarantees conflict serializability. <b>Strict 2PL</b> holds X-locks until commit (no cascading aborts). Locking can <b>deadlock</b>, so DBMSs detect cycles in a <b>waits-for graph</b> or prevent them with timestamps.',
   html: `<h3>Lock manager simulation (strict 2PL)</h3>
   <div class="panel"><div class="row"><select id="lk-pre">${LOCKP.map((s, i) => `<option value="${i}">${s[0]}</option>`).join('')}</select><input id="lk-in" class="mono" style="flex:1;min-width:220px"><button class="btn primary" id="lk-go">Run</button></div><div id="lk-p"></div></div>
-  ${table(['Requested ↓ / Held →', 'S', 'X'], [['S', '✅ compatible', '❌ wait'], ['X', '❌ wait', '❌ wait']])}
+  ${table(['Requested ↓ / Held →', 'S', 'X'], [['S', '✓ compatible', '✗ wait'], ['X', '✗ wait', '✗ wait']])}
   ${table(['Variant', 'Rule', 'Property'], [['Basic 2PL', 'no lock after the first unlock', 'conflict serializable; cascading aborts possible'], ['Strict 2PL', 'hold X-locks until commit', 'strict schedules, no cascading aborts'], ['Rigorous 2PL', 'hold all locks until commit', 'serialisation order = commit order'], ['Conservative 2PL', 'take all locks up front', 'deadlock-free, less concurrency']])}
   ${table(['Deadlock prevention', 'Older Ti wants lock held by younger Tj', 'Younger Ti wants lock held by older Tj'], [['Wait-die (non-preemptive)', 'Ti waits', 'Ti dies (restarts with same timestamp)'], ['Wound-wait (preemptive)', 'Ti wounds Tj (Tj aborts)', 'Ti waits']])}
-  ${cards([['Timestamp ordering', 'Each item keeps read-TS and write-TS; an operation arriving "too late" aborts its transaction. No locks, no deadlock.', '⏱️'], ['Thomas write rule', 'An obsolete write (older than the item\'s write-TS) is simply ignored instead of aborting.', '✍️'], ['Validation (optimistic)', 'Read → validate → write phases; great when conflicts are rare.', '🤞'], ['MVCC', 'Keep multiple versions; readers see a snapshot and never block writers (PostgreSQL, Oracle).', '📚'], ['Lock granularity', 'Database → table → page → row; intention locks (IS, IX, SIX) make hierarchies work.', '🔍'], ['Starvation', 'A transaction repeatedly loses; fix with fair queues or keeping the original timestamp.', '🥀']])}`,
+  ${cards([['Timestamp ordering', 'Each item keeps read-TS and write-TS; an operation arriving "too late" aborts its transaction. No locks, no deadlock.'], ['Thomas write rule', 'An obsolete write (older than the item\'s write-TS) is simply ignored instead of aborting.'], ['Validation (optimistic)', 'Read → validate → write phases; great when conflicts are rare.'], ['MVCC', 'Keep multiple versions; readers see a snapshot and never block writers (PostgreSQL, Oracle).'], ['Lock granularity', 'Database → table → page → row; intention locks (IS, IX, SIX) make hierarchies work.'], ['Starvation', 'A transaction repeatedly loses; fix with fair queues or keeping the original timestamp.']])}`,
   mount(root) {
     const p = new Player($('#lk-p', root), {
       render: (s, f) => {
@@ -534,7 +534,7 @@ const LOG = [
   ['start', 1], ['w', 1, 'A', 100, 50], ['start', 2], ['w', 2, 'B', 200, 250], ['commit', 1], ['ckpt', [2]], ['start', 3], ['w', 3, 'C', 300, 330], ['w', 2, 'A', 50, 40], ['commit', 2], ['w', 3, 'B', 250, 260], ['start', 4], ['w', 4, 'D', 400, 420], ['commit', 4], ['w', 3, 'C', 330, 340],
 ];
 const recovery = {
-  id: 'recovery', section: S, group: 'Transactions', title: 'Recovery: Logs, Checkpoints & ARIES', icon: '🩹', level: 'Advanced',
+  id: 'recovery', section: S, group: 'Transactions', title: 'Recovery: Logs, Checkpoints & ARIES', level: 'Advanced',
   tags: ['WAL', 'undo/redo', 'checkpoint', 'ARIES'],
   summary: 'Write-ahead logging, undo and redo after a crash, checkpoints, and how ARIES does it.',
   tldr: 'Every change is first written to a <b>log</b> (<b>write-ahead logging</b>). After a crash, the DBMS <b>redoes</b> committed transactions and <b>undoes</b> uncommitted ones, so atomicity and durability hold. <b>Checkpoints</b> bound how far back it has to look.',
@@ -544,7 +544,7 @@ const recovery = {
   ${table(['Policy', 'Meaning', 'Needs'], [['Steal', 'uncommitted changes may be written to disk', 'UNDO'], ['No-force', 'committed changes need not be on disk at commit', 'REDO'], ['Deferred update', 'write to DB only after commit (no-steal)', 'REDO only'], ['Immediate update', 'write to DB any time (steal)', 'UNDO and REDO'], ['Shadow paging', 'copy-on-write page table; switch pointer at commit', 'no log, but fragmentation']])}
   <h3>ARIES in three passes</h3>
   ${steps(['<b>Analysis</b>: from the last checkpoint, rebuild the transaction table and dirty page table.', '<b>Redo</b>: "repeat history" — reapply every logged update (even of losers) from the oldest dirty page\'s LSN, skipping pages already up to date (page LSN ≥ record LSN).', '<b>Undo</b>: roll back losers in reverse LSN order, writing compensation log records (CLRs) so a crash during recovery is safe.'])}
-  ${cards([['WAL rule', 'Log record hits stable storage before the data page; all log records before the commit record are flushed at commit.', '📝'], ['LSN', 'Log sequence number; each page remembers the LSN of its last update.', '🔢'], ['Checkpoint', 'Flush (or note) state so recovery starts near the end of the log, not the beginning.', '📍'], ['Failure types', 'Transaction failure, system crash (lose RAM), media failure (lose disk → restore backup + replay log).', '💥']])}`,
+  ${cards([['WAL rule', 'Log record hits stable storage before the data page; all log records before the commit record are flushed at commit.'], ['LSN', 'Log sequence number; each page remembers the LSN of its last update.'], ['Checkpoint', 'Flush (or note) state so recovery starts near the end of the log, not the beginning.'], ['Failure types', 'Transaction failure, system crash (lose RAM), media failure (lose disk → restore backup + replay log).']])}`,
   mount(root) {
     const draw = () => {
       const c = +$('#rc-c', root).value; $('#rc-cv', root).textContent = c;
@@ -555,7 +555,7 @@ const recovery = {
       const db = { A: 100, B: 200, C: 300, D: 400 }; for (const r of L) if (r[0] === 'w' && committed.has(r[1])) db[r[2]] = r[4];
       const redo = L.map((r, i) => [r, i]).filter(([r, i]) => r[0] === 'w' && committed.has(r[1]) && (i > ck || committedAfterCk.has(r[1])));
       const undo = L.map((r, i) => [r, i]).filter(([r]) => r[0] === 'w' && losers.includes(r[1])).reverse();
-      $('#rc-out', root).innerHTML = `<div class="sched-wrap"><ol class="log mono">${LOG.map((r, i) => `<li class="${i >= c ? 'gone' : ''} ${i === ck ? 'ck' : ''} ${r[0] === 'w' && i < c ? (committed.has(r[1]) ? 'redo' : 'undo') : ''}">${fmt(r)}${i === c - 1 ? ' <b class="crash">💥 CRASH</b>' : ''}</li>`).join('')}</ol>
+      $('#rc-out', root).innerHTML = `<div class="sched-wrap"><ol class="log mono">${LOG.map((r, i) => `<li class="${i >= c ? 'gone' : ''} ${i === ck ? 'ck' : ''} ${r[0] === 'w' && i < c ? (committed.has(r[1]) ? 'redo' : 'undo') : ''}">${fmt(r)}${i === c - 1 ? ' <b class="crash">CRASH</b>' : ''}</li>`).join('')}</ol>
         <div><p><b>Winners</b> (committed): ${[...committed].map((t) => `T${t}`).join(', ') || '—'}<br><b>Losers</b> (no commit): ${losers.map((t) => `T${t}`).join(', ') || '—'}</p>
         <p><b>UNDO</b> (backwards, restore old): ${undo.map(([r]) => `T${r[1]}: ${r[2]} ← ${r[3]}`).join('; ') || '—'}</p>
         <p><b>REDO</b> (forwards, reapply new${ck >= 0 ? '; work committed before the checkpoint is already on disk' : ''}): ${redo.map(([r]) => `T${r[1]}: ${r[2]} ← ${r[4]}`).join('; ') || '—'}</p>
@@ -614,7 +614,7 @@ function bpSVG(root, hiKey) {
   return s + '</svg>';
 }
 const indexing = {
-  id: 'indexing', section: S, group: 'Storage & Query Processing', title: 'Indexing, Hashing & B+ Trees', icon: '🌴', level: 'Advanced',
+  id: 'indexing', section: S, group: 'Storage & Query Processing', title: 'Indexing, Hashing & B+ Trees', level: 'Advanced',
   tags: ['B+ tree', 'clustered index', 'extendible hashing', 'dense/sparse'],
   summary: 'Primary, clustered and secondary indexes, B+ tree insertion with splits, and hash-based indexes.',
   tldr: 'An <b>index</b> is a side structure that finds rows without scanning the whole table. Databases use <b>B+ trees</b>: balanced, high fan-out trees whose leaves hold all keys in order and are linked for range scans. Lookups touch only a few disk pages: O(log<sub>fanout</sub> n). <b>Hash indexes</b> are faster for equality but cannot do ranges.',
@@ -623,7 +623,7 @@ const indexing = {
   <h3>How many disk reads?</h3>
   <div class="panel"><div class="row"><label>records <input type="number" id="ix-n" value="1000000"></label><label>block <input type="number" id="ix-b" value="4096"> B</label><label>record <input type="number" id="ix-r" value="200"> B</label><label>key+pointer <input type="number" id="ix-k" value="16"> B</label></div><div class="stat-row" id="ix-out"></div></div>
   ${table(['Index type', 'Description'], [['Primary (clustering on key)', 'file sorted on the key; one entry per block (sparse)'], ['Clustering', 'file sorted on a non-key field; one entry per distinct value'], ['Secondary', 'on a non-ordering field; must be dense (one entry per record)'], ['Dense vs sparse', 'every key vs one key per block'], ['Multilevel', 'an index on the index — a B+ tree is the dynamic version']])}
-  ${cards([['B tree vs B+ tree', 'B trees store data in internal nodes too; B+ trees keep all data in leaves, so internal nodes hold more keys and leaves form a linked list for range scans.', '🌳'], ['Static hashing', 'h(key) mod buckets; overflow chains grow when buckets fill.', '#️⃣'], ['Extendible hashing', 'A directory of 2ᵈ pointers; split only the full bucket and double the directory when needed.', '📂'], ['Linear hashing', 'Split buckets in round-robin order — no directory.', '➡️'], ['File organisation', 'Heap (unordered), sequential (sorted), hashed, clustered.', '🗃️'], ['Cost of an index', 'Faster reads, slower INSERT/UPDATE/DELETE, extra space.', '⚖️']])}`,
+  ${cards([['B tree vs B+ tree', 'B trees store data in internal nodes too; B+ trees keep all data in leaves, so internal nodes hold more keys and leaves form a linked list for range scans.'], ['Static hashing', 'h(key) mod buckets; overflow chains grow when buckets fill.'], ['Extendible hashing', 'A directory of 2ᵈ pointers; split only the full bucket and double the directory when needed.'], ['Linear hashing', 'Split buckets in round-robin order — no directory.'], ['File organisation', 'Heap (unordered), sequential (sorted), hashed, clustered.'], ['Cost of an index', 'Faster reads, slower INSERT/UPDATE/DELETE, extra space.']])}`,
   mount(root) {
     const p = new Player($('#bp-p', root), { render: (s, f) => { s.innerHTML = f.svg; }, height: 260 });
     const build = () => {
@@ -658,7 +658,7 @@ const indexing = {
 
 // ============================================================ 11. Query processing & optimisation
 const queryOpt = {
-  id: 'query-opt', section: S, group: 'Storage & Query Processing', title: 'Query Processing & Optimisation', icon: '🧠', level: 'Advanced',
+  id: 'query-opt', section: S, group: 'Storage & Query Processing', title: 'Query Processing & Optimisation', level: 'Advanced',
   tags: ['query plan', 'join algorithms', 'cost', 'heuristics'],
   summary: 'From SQL to an execution plan: equivalence rules, pushing selections down, and the cost of join algorithms.',
   tldr: 'The DBMS <b>parses</b> SQL, translates it to relational algebra, <b>optimises</b> it into an equivalent but cheaper plan, then executes it. Heuristics (push σ and π down, join small results first) plus cost estimates (block I/Os) choose between <b>nested-loop, sort-merge and hash joins</b>.',
@@ -667,7 +667,7 @@ const queryOpt = {
   <h3>Heuristic optimisation</h3><div id="qo-tabs"></div>
   ${steps(['<b>Parse & validate</b> the SQL against the catalog.', '<b>Translate</b> to a relational algebra tree.', '<b>Rewrite</b> with equivalence rules (heuristics).', '<b>Choose access paths and join algorithms</b> by estimated cost.', '<b>Execute</b> the plan (pipelined or materialised).'])}
   ${table(['Equivalence rule', 'Use'], [['σ<sub>p∧q</sub>(R) = σ<sub>p</sub>(σ<sub>q</sub>(R))', 'split conditions to push each down'], ['σ<sub>p</sub>(R ⋈ S) = σ<sub>p</sub>(R) ⋈ S, if p uses only R', 'filter before joining'], ['π<sub>L</sub>(R ⋈ S) = π<sub>L</sub>(π<sub>L1</sub>(R) ⋈ π<sub>L2</sub>(S))', 'drop unused columns early'], ['R ⋈ S = S ⋈ R; (R ⋈ S) ⋈ T = R ⋈ (S ⋈ T)', 'reorder joins'], ['σ<sub>θ</sub>(R × S) = R ⋈<sub>θ</sub> S', 'never compute a raw product']])}
-  ${cards([['Selectivity', 'Fraction of rows a predicate keeps; estimated from histograms in the catalog.', '📊'], ['Pipelining', 'Pass rows to the next operator as soon as they are produced, without temporary tables.', '🚰'], ['External merge sort', 'Sort data bigger than memory: sorted runs then multi-way merges, ≈ 2b(1 + ⌈log<sub>M−1</sub>(b/M)⌉) I/Os.', '🗂️'], ['EXPLAIN', 'Ask the database which plan it chose: EXPLAIN ANALYZE SELECT …', '🔎']])}`,
+  ${cards([['Selectivity', 'Fraction of rows a predicate keeps; estimated from histograms in the catalog.'], ['Pipelining', 'Pass rows to the next operator as soon as they are produced, without temporary tables.'], ['External merge sort', 'Sort data bigger than memory: sorted runs then multi-way merges, ≈ 2b(1 + ⌈log<sub>M−1</sub>(b/M)⌉) I/Os.'], ['EXPLAIN', 'Ask the database which plan it chose: EXPLAIN ANALYZE SELECT …']])}`,
   mount(root) {
     const calc = () => {
       const br = +$('#jc-br', root).value, nr = +$('#jc-nr', root).value, bs = +$('#jc-bs', root).value, M = Math.max(3, +$('#jc-m', root).value);

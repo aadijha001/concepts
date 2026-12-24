@@ -17,12 +17,12 @@ const fsmOf = (d, layout, extra = {}) => fsmSVG({
 
 // ============================================================ 1. Alphabets, strings, languages
 const intro = {
-  id: 'toc-intro', section: S, group: 'Finite Automata', title: 'Alphabets, Strings & Languages', icon: '🔤', level: 'Beginner',
+  id: 'toc-intro', section: S, group: 'Finite Automata', title: 'Alphabets, Strings & Languages', level: 'Beginner',
   tags: ['Σ', 'Kleene star', 'language', 'ε'],
   summary: 'The vocabulary of computation theory: symbols, strings, Σ*, and what a "language" is.',
   tldr: 'An <b>alphabet</b> Σ is a finite set of symbols. A <b>string</b> is a finite sequence of them (ε is the empty string). A <b>language</b> is any set of strings over Σ. Every computational question can be phrased as "is this string in the language?"',
   html: `<h3>The building blocks</h3>
-  ${cards([['Alphabet Σ', 'A finite, non-empty set of symbols. Σ = {0, 1} or {a, b}.', '🔣'], ['String w', 'A finite sequence of symbols. |w| is its length.', '🧵'], ['Empty string ε', 'The string of length 0. Not the same as the empty set ∅.', '⭕'], ['Σᵏ', 'All strings of length exactly k. |Σᵏ| = |Σ|ᵏ.', '📏'], ['Σ* (Kleene star)', 'All strings of any length, including ε. Infinite.', '✳️'], ['Σ⁺', 'Σ* without ε: strings of length ≥ 1.', '➕'], ['Language L', 'Any subset of Σ*. Can be finite or infinite.', '📚'], ['Concatenation', 'xy joins two strings; LM = {xy | x ∈ L, y ∈ M}.', '🔗']])}
+  ${cards([['Alphabet Σ', 'A finite, non-empty set of symbols. Σ = {0, 1} or {a, b}.'], ['String w', 'A finite sequence of symbols. |w| is its length.'], ['Empty string ε', 'The string of length 0. Not the same as the empty set ∅.'], ['Σᵏ', 'All strings of length exactly k. |Σᵏ| = |Σ|ᵏ.'], ['Σ* (Kleene star)', 'All strings of any length, including ε. Infinite.'], ['Σ⁺', 'Σ* without ε: strings of length ≥ 1.'], ['Language L', 'Any subset of Σ*. Can be finite or infinite.'], ['Concatenation', 'xy joins two strings; LM = {xy | x ∈ L, y ∈ M}.']])}
   <h3>Explore Σ* and a language inside it</h3>
   <p>Pick an alphabet and a rule. Every string up to length n is listed; strings in the language light up.</p>
   <div class="panel"><div class="row"><label>Σ = <input id="ti-sig" value="a,b" style="width:90px"></label>
@@ -82,7 +82,7 @@ const DFAS = {
   aba: { name: 'Contains substring "aba"', sigma: ['a', 'b'], states: ['q0', 'q1', 'q2', 'q3'], start: 'q0', accept: new Set(['q3']), delta: { q0: { a: 'q1', b: 'q0' }, q1: { a: 'q1', b: 'q2' }, q2: { a: 'q3', b: 'q0' }, q3: { a: 'q3', b: 'q3' } }, input: 'bbabab' },
 };
 const dfa = {
-  id: 'dfa', section: S, group: 'Finite Automata', title: 'Deterministic Finite Automata (DFA)', icon: '🤖', level: 'Beginner',
+  id: 'dfa', section: S, group: 'Finite Automata', title: 'Deterministic Finite Automata (DFA)', level: 'Beginner',
   tags: ['DFA', 'regular', 'state machine', 'δ'],
   summary: 'A machine with finite memory that reads a string one symbol at a time and says accept or reject.',
   tldr: 'A <b>DFA</b> is a 5-tuple (Q, Σ, δ, q₀, F). From each state, each input symbol leads to <b>exactly one</b> next state. After the last symbol, accept if you are in a final state. DFAs recognise exactly the <b>regular languages</b>.',
@@ -96,7 +96,7 @@ const dfa = {
   <h3>The formal definition</h3>
   ${table(['Part', 'Meaning', 'In "ends in 01"'], [['Q', 'finite set of states', '{q0, q1, q2}'], ['Σ', 'input alphabet', '{0, 1}'], ['δ : Q × Σ → Q', 'transition function, total and single-valued', 'δ(q1, 1) = q2'], ['q₀ ∈ Q', 'start state', 'q0'], ['F ⊆ Q', 'accepting (final) states', '{q2}']])}
   ${callout('<b>Design tip:</b> ask "what must I remember about the prefix read so far?" Each distinct answer is a state. For "divisible by 3" you only need the remainder: 3 states, no matter how long the number.', 'tip')}
-  ${cards([['Dead (trap) state', 'A non-accepting state that loops to itself on every symbol. Once in, you can never accept.', '🕳️'], ['Extended δ̂', 'δ̂(q, wa) = δ(δ̂(q, w), a): run a whole string.', '🔁'], ['Complement', 'Swap accepting and non-accepting states → DFA for L̄.', '🔄'], ['Product construction', 'Run two DFAs in parallel (pairs of states) → union or intersection.', '✖️'], ['Mealy / Moore machines', 'Finite automata that produce output: on transitions (Mealy) or in states (Moore).', '📤']])}`,
+  ${cards([['Dead (trap) state', 'A non-accepting state that loops to itself on every symbol. Once in, you can never accept.'], ['Extended δ̂', 'δ̂(q, wa) = δ(δ̂(q, w), a): run a whole string.'], ['Complement', 'Swap accepting and non-accepting states → DFA for L̄.'], ['Product construction', 'Run two DFAs in parallel (pairs of states) → union or intersection.'], ['Mealy / Moore machines', 'Finite automata that produce output: on transitions (Mealy) or in states (Moore).']])}`,
   mount(root) {
     let d;
     const p = new Player($('#dfa-p', root), { render: (s, f) => { s.innerHTML = `${tapeHTML([...f.inp], f.pos, { cls: Object.fromEntries([...f.inp].map((_, i) => [i, i < f.pos ? 'used' : ''])) })}${fsmOf(d, f.lay, { active: f.q, activeEdges: f.edge ? [f.edge] : [], bad: f.dead ? [f.q] : [], w: 640, h: 250 })}`; }, height: 330 });
@@ -107,7 +107,7 @@ const dfa = {
       let q = d.start;
       [...inp].forEach((c, i) => { const t = d.delta[q][c]; F.push({ inp, pos: i + 1, q: t, edge: `${q}>${t}`, lay, msg: `Read <b>${c}</b>: δ(${q}, ${c}) = <b>${t}</b>` }); q = t; });
       const ok = d.accept.has(q);
-      F.push({ inp, pos: inp.length, q, lay, dead: !ok, msg: ok ? `Input finished in <b>${q}</b> ∈ F → <b>ACCEPT</b> ✅` : `Input finished in <b>${q}</b> ∉ F → <b>REJECT</b> ❌` });
+      F.push({ inp, pos: inp.length, q, lay, dead: !ok, msg: ok ? `Input finished in <b>${q}</b> ∈ F → <b>ACCEPT</b> ✓` : `Input finished in <b>${q}</b> ∉ F → <b>REJECT</b> ✗` });
       p.load(F);
     };
     const batch = () => {
@@ -170,7 +170,7 @@ function subset(n) {
   return { D, trans, frames };
 }
 const nfa = {
-  id: 'nfa', section: S, group: 'Finite Automata', title: 'NFA, ε-NFA & Subset Construction', icon: '🌳', level: 'Intermediate',
+  id: 'nfa', section: S, group: 'Finite Automata', title: 'NFA, ε-NFA & Subset Construction', level: 'Intermediate',
   tags: ['NFA', 'ε-closure', 'powerset', 'nondeterminism'],
   summary: 'Machines that can be in many states at once, and the subset construction that turns them back into DFAs.',
   tldr: 'An <b>NFA</b> may have zero, one or many moves on a symbol, plus <b>ε-moves</b> that use no input. It accepts if <b>any</b> path ends in a final state. Every NFA can be converted to an equivalent DFA by the <b>subset (powerset) construction</b>, so NFAs are not more powerful, just more compact.',
@@ -196,7 +196,7 @@ const nfa = {
         F.push({ inp, pos: i + 1, set: cl, edges, msg: `Read <b>${c}</b> → ${cl.size ? setName(cl) : '∅ — every path died'}${cl.size > nx.size ? ' (after ε-closure)' : ''}` });
       });
       const ok = [...cur].some((q) => n.accept.has(q));
-      F.push({ inp, pos: inp.length, set: cur, edges: [], msg: ok ? `Some active state is accepting → <b>ACCEPT</b> ✅` : `No active state is accepting → <b>REJECT</b> ❌` });
+      F.push({ inp, pos: inp.length, set: cur, edges: [], msg: ok ? `Some active state is accepting → <b>ACCEPT</b> ✓` : `No active state is accepting → <b>REJECT</b> ✗` });
       p.load(F);
     };
     const sc = () => {
@@ -232,7 +232,7 @@ const nfa = {
 
 // ============================================================ 4. Regular expressions
 const regex = {
-  id: 'regex', section: S, group: 'Finite Automata', title: 'Regular Expressions & Regular Languages', icon: '🧩', level: 'Intermediate',
+  id: 'regex', section: S, group: 'Finite Automata', title: 'Regular Expressions & Regular Languages', level: 'Intermediate',
   tags: ['regex', 'Kleene', 'Arden', 'closure'],
   summary: 'Union, concatenation and star: the algebra that describes exactly the regular languages.',
   tldr: 'A <b>regular expression</b> is built from symbols, ε and ∅ using <b>union (+)</b>, <b>concatenation</b> and <b>Kleene star (*)</b>. <b>Kleene\'s theorem</b>: regex, DFA and NFA all describe exactly the same class, the regular languages.',
@@ -245,7 +245,7 @@ const regex = {
   ${table(['Identity', 'Why'], [['∅ + R = R', '∅ adds nothing to a union'], ['∅R = R∅ = ∅', 'no string to concatenate with'], ['εR = Rε = R', 'ε is the identity of concatenation'], ['ε* = ε, ∅* = ε', 'zero repetitions gives ε'], ['(R*)* = R*', 'starring twice adds nothing'], ['R*R* = R*', ''], ['(R + S)* = (R*S*)*', 'any mix of R and S pieces'], ['R(SR)* = (RS)*R', 'shifting brackets']])}
   ${callout('<b>Arden\'s theorem:</b> if P does not contain ε, then R = Q + RP has the unique solution <b>R = QP*</b>. Used to turn a DFA into a regex by solving one equation per state.', 'info')}
   <h3>Closure properties of regular languages</h3>
-  ${cards([['Union, concatenation, star', 'By definition of regex.', '✅'], ['Intersection', 'Product construction on two DFAs.', '✅'], ['Complement', 'Swap final states of a complete DFA.', '✅'], ['Difference, reversal', 'L − M = L ∩ M̄; reverse all arrows for Lᴿ.', '✅'], ['Homomorphism, inverse homomorphism', 'Replacing symbols by strings keeps it regular.', '✅'], ['Infinite union', 'NOT closed: every language is a union of single strings.', '❌']])}
+  ${cards([['Union, concatenation, star', 'By definition of regex.', '✓'], ['Intersection', 'Product construction on two DFAs.', '✓'], ['Complement', 'Swap final states of a complete DFA.', '✓'], ['Difference, reversal', 'L − M = L ∩ M̄; reverse all arrows for Lᴿ.', '✓'], ['Homomorphism, inverse homomorphism', 'Replacing symbols by strings keeps it regular.', '✓'], ['Infinite union', 'NOT closed: every language is a union of single strings.', '✗']])}
   <h3>Regex → NFA (Thompson's construction)</h3>
   ${steps(['A single symbol <b>a</b> becomes two states joined by an <b>a</b> edge.', '<b>R + S</b>: a new start with ε-edges into both machines, and ε-edges from both ends to a new accept.', '<b>RS</b>: ε-edge from R\'s accept to S\'s start.', '<b>R*</b>: new start/accept, with ε-edges to skip R entirely or loop back for another round.'])}`,
   mount(root) {
@@ -294,7 +294,7 @@ const regex = {
 // ============================================================ 5. DFA minimisation
 const MIN = { states: ['A', 'B', 'C', 'D', 'E', 'F'], sigma: ['0', '1'], start: 'A', accept: new Set(['C', 'D', 'E']), delta: { A: { 0: 'B', 1: 'C' }, B: { 0: 'A', 1: 'D' }, C: { 0: 'E', 1: 'F' }, D: { 0: 'E', 1: 'F' }, E: { 0: 'E', 1: 'F' }, F: { 0: 'F', 1: 'F' } } };
 const dfaMin = {
-  id: 'dfa-min', section: S, group: 'Finite Automata', title: 'DFA Minimisation & Myhill–Nerode', icon: '✂️', level: 'Advanced',
+  id: 'dfa-min', section: S, group: 'Finite Automata', title: 'DFA Minimisation & Myhill–Nerode', level: 'Advanced',
   tags: ['table filling', 'equivalent states', 'Myhill-Nerode', 'Hopcroft'],
   summary: 'Merge states that behave identically to get the unique smallest DFA, using the table-filling algorithm.',
   tldr: 'Two states are <b>equivalent</b> if no input string can tell them apart (one accepts, the other rejects). The <b>table-filling algorithm</b> marks distinguishable pairs until nothing changes; unmarked pairs merge. The result is the <b>unique minimal DFA</b> (Myhill–Nerode theorem).',
@@ -302,7 +302,7 @@ const dfaMin = {
   <div class="panel"><div id="min-dfa"></div><div id="min-p"></div></div>
   ${steps(['Remove states unreachable from the start.', 'Mark every pair (p, q) where exactly one is accepting — the empty string distinguishes them.', 'Repeat: mark (p, q) if for some symbol a, the pair (δ(p,a), δ(q,a)) is already marked.', 'Stop when a full pass marks nothing new. Unmarked pairs are equivalent: merge them.'])}
   ${callout('<b>Myhill–Nerode theorem:</b> L is regular ⇔ the relation "x ≡ y iff for all z, xz ∈ L ⇔ yz ∈ L" has finitely many classes. The number of classes equals the number of states in the minimal DFA. It is also a way to prove languages are <i>not</i> regular: show infinitely many distinguishable prefixes.', 'info')}
-  ${cards([['Equivalence-partition method', 'Start with {F, Q−F} and keep splitting groups whose members go to different groups. Same result.', '🧱'], ['Hopcroft\'s algorithm', 'A smarter partition refinement that runs in O(n log n).', '⚡'], ['Uniqueness', 'The minimal DFA is unique up to renaming states.', '🎯']])}`,
+  ${cards([['Equivalence-partition method', 'Start with {F, Q−F} and keep splitting groups whose members go to different groups. Same result.'], ['Hopcroft\'s algorithm', 'A smarter partition refinement that runs in O(n log n).'], ['Uniqueness', 'The minimal DFA is unique up to renaming states.']])}`,
   mount(root) {
     const d = MIN, Q = d.states, pairs = [];
     for (let i = 1; i < Q.length; i++) for (let j = 0; j < i; j++) pairs.push([Q[i], Q[j]]);
@@ -366,7 +366,7 @@ const PL = {
   evena: { name: 'Even number of a\'s (regular!)', in: (w) => /^[ab]*$/.test(w) && (w.split('a').length - 1) % 2 === 0, hint: (p) => 'a'.repeat(p + (p % 2)), regular: true },
 };
 const pumping = {
-  id: 'pumping', section: S, group: 'Finite Automata', title: 'Pumping Lemma (play against the adversary)', icon: '🎈', level: 'Advanced',
+  id: 'pumping', section: S, group: 'Finite Automata', title: 'Pumping Lemma (play against the adversary)', level: 'Advanced',
   tags: ['non-regular', 'proof', 'game', 'xyz'],
   summary: 'Prove a language is not regular by beating an adversary in the pumping game.',
   tldr: 'If L is regular, there is a <b>pumping length p</b> such that every s ∈ L with |s| ≥ p splits as <b>s = xyz</b> with |xy| ≤ p, |y| ≥ 1, and <b>xyⁱz ∈ L for all i ≥ 0</b>. To prove L is <i>not</i> regular, show some s where <b>every</b> split fails for some i.',
@@ -406,7 +406,7 @@ const pumping = {
     const pump = (i) => {
       const [x, y, z] = split, w = x + y.repeat(i) + z, ok = L.in(w);
       $('#pl-res', st).innerHTML = `${seg(x, y.repeat(i) || '', z).replace('<div class="muted small center">', '<div class="muted small center" hidden>')}
-        <p class="center">xy<sup>${i}</sup>z = <b class="mono">${w || 'ε'}</b> (length ${w.length}) → ${ok ? '<span class="badge-pill warn">still in L</span>' : '<span class="badge-pill good">NOT in L — you win! 🎉</span>'}</p>
+        <p class="center">xy<sup>${i}</sup>z = <b class="mono">${w || 'ε'}</b> (length ${w.length}) → ${ok ? '<span class="badge-pill warn">still in L</span>' : '<span class="badge-pill good">NOT in L — you win!</span>'}</p>
         <p class="center muted small">${ok ? (L.regular ? 'This language really is regular — the adversary can always find a split that pumps. Try another language.' : 'Try another i — or a different s that gives the adversary less room.') : 'The adversary cannot win with any split for this s (try "New game" to see it pick differently). So L is not regular.'}</p>`;
     };
     $('#pl-new', root).addEventListener('click', newGame);
@@ -463,7 +463,7 @@ function treeFrames(G, steps_) {
   return forms;
 }
 const cfg = {
-  id: 'cfg', section: S, group: 'Grammars & Pushdown Automata', title: 'Context-Free Grammars & Parse Trees', icon: '🌲', level: 'Intermediate',
+  id: 'cfg', section: S, group: 'Grammars & Pushdown Automata', title: 'Context-Free Grammars & Parse Trees', level: 'Intermediate',
   tags: ['CFG', 'derivation', 'ambiguity', 'CNF'],
   summary: 'Grammars with rules like S → aSb that generate nested structure, derivations, parse trees and ambiguity.',
   tldr: 'A <b>CFG</b> G = (V, T, P, S) has rules <b>A → α</b>: a single variable on the left, any string on the right. Rewriting from S until only terminals remain is a <b>derivation</b>; the <b>parse tree</b> records it. A grammar is <b>ambiguous</b> if some string has two different parse trees.',
@@ -473,8 +473,8 @@ const cfg = {
     <div id="cfg-rules" class="mono small"></div><div id="cfg-tabs"></div></div>
   ${callout('<b>Fixing ambiguity:</b> encode precedence with one variable per level (E for +, T for *, F for atoms). Compare "Expressions (ambiguous)" and "(unambiguous)" on x+x*x. Some languages are <b>inherently ambiguous</b>: every grammar for them is ambiguous.', 'tip')}
   <h3>Normal forms & simplification</h3>
-  ${cards([['Remove useless symbols', 'Drop variables that derive no terminal string or are unreachable from S.', '🧹'], ['Remove ε-productions', 'For each nullable variable, add copies of rules with it left out.', '⭕'], ['Remove unit productions', 'Replace A → B by B\'s rules.', '🔗'], ['Chomsky Normal Form', 'Every rule is A → BC or A → a. Parse trees are binary; a string of length n takes exactly 2n−1 steps.', '🅲'], ['Greibach Normal Form', 'Every rule is A → aα (a terminal then variables). Useful for building PDAs.', '🅶'], ['CYK algorithm', 'Dynamic programming membership test for CNF grammars in O(n³·|G|).', '🧮']])}
-  ${table(['Closure of CFLs', 'Closed?'], [['Union, concatenation, Kleene star', '✅'], ['Intersection with a regular language', '✅'], ['Intersection of two CFLs', '❌ (aⁿbⁿcᵐ ∩ aᵐbⁿcⁿ = aⁿbⁿcⁿ)'], ['Complement', '❌'], ['Reversal, homomorphism', '✅']])}
+  ${cards([['Remove useless symbols', 'Drop variables that derive no terminal string or are unreachable from S.'], ['Remove ε-productions', 'For each nullable variable, add copies of rules with it left out.'], ['Remove unit productions', 'Replace A → B by B\'s rules.'], ['Chomsky Normal Form', 'Every rule is A → BC or A → a. Parse trees are binary; a string of length n takes exactly 2n−1 steps.'], ['Greibach Normal Form', 'Every rule is A → aα (a terminal then variables). Useful for building PDAs.'], ['CYK algorithm', 'Dynamic programming membership test for CNF grammars in O(n³·|G|).']])}
+  ${table(['Closure of CFLs', 'Closed?'], [['Union, concatenation, Kleene star', '✓'], ['Intersection with a regular language', '✓'], ['Intersection of two CFLs', '✗ (aⁿbⁿcᵐ ∩ aᵐbⁿcⁿ = aⁿbⁿcⁿ)'], ['Complement', '✗'], ['Reversal, homomorphism', '✓']])}
   ${callout('<b>Pumping lemma for CFLs:</b> long strings split as uvwxy with |vwx| ≤ p, |vx| ≥ 1, and uvⁱwxⁱy ∈ L for all i. Used to show {aⁿbⁿcⁿ} and {ww} are not context-free.', 'info')}`,
   mount(root) {
     let G;
@@ -521,14 +521,14 @@ const PDAS = {
   wcw: { name: 'wcwᴿ (mirror around c)', states: ['q0', 'q1', 'q2'], start: 'q0', accept: ['q2'], input: 'abbcbba', T: [['q0', 'a', 'Z', 'aZ', 'q0'], ['q0', 'a', 'a', 'aa', 'q0'], ['q0', 'a', 'b', 'ab', 'q0'], ['q0', 'b', 'Z', 'bZ', 'q0'], ['q0', 'b', 'a', 'ba', 'q0'], ['q0', 'b', 'b', 'bb', 'q0'], ['q0', 'c', 'Z', 'Z', 'q1'], ['q0', 'c', 'a', 'a', 'q1'], ['q0', 'c', 'b', 'b', 'q1'], ['q1', 'a', 'a', '', 'q1'], ['q1', 'b', 'b', '', 'q1'], ['q1', '', 'Z', 'Z', 'q2']] },
 };
 const pda = {
-  id: 'pda', section: S, group: 'Grammars & Pushdown Automata', title: 'Pushdown Automata (PDA)', icon: '🥞', level: 'Intermediate',
+  id: 'pda', section: S, group: 'Grammars & Pushdown Automata', title: 'Pushdown Automata (PDA)', level: 'Intermediate',
   tags: ['PDA', 'stack', 'DPDA', 'CFL'],
   summary: 'A finite automaton plus a stack: exactly enough memory to recognise context-free languages.',
   tldr: 'A <b>PDA</b> is an NFA with a <b>stack</b>. Each move reads an input symbol (or ε), pops the top, and pushes a string. A transition is written <b>a, X / γ</b>: "read a, pop X, push γ". PDAs recognise exactly the <b>context-free languages</b>.',
   html: `<h3>Run a PDA</h3>
   <div class="panel"><div class="row"><select id="pda-pre">${Object.entries(PDAS).map(([k, d]) => `<option value="${k}">${d.name}</option>`).join('')}</select><input id="pda-in" class="mono" style="width:140px"><button class="btn primary" id="pda-go">Run</button></div><div id="pda-p"></div></div>
   ${table(['', 'Finite automaton', 'Pushdown automaton', 'Turing machine'], [['memory', 'none beyond the state', 'one stack (LIFO)', 'infinite read/write tape'], ['languages', 'regular', 'context-free', 'recursively enumerable'], ['example', '(ab)*', 'aⁿbⁿ', 'aⁿbⁿcⁿ']])}
-  ${cards([['Acceptance by final state', 'Input consumed and the PDA is in an accepting state.', '🏁'], ['Acceptance by empty stack', 'Input consumed and the stack is empty. Equivalent in power for NPDAs.', '🫙'], ['DPDA vs NPDA', 'Deterministic PDAs are strictly weaker: wwᴿ (no centre marker) needs guessing the middle.', '🔀'], ['CFG ⇔ PDA', 'Any CFG converts to a PDA (simulate leftmost derivations on the stack) and back.', '🔁'], ['Instantaneous description', '(state, remaining input, stack) — a snapshot of the PDA.', '📸']])}
+  ${cards([['Acceptance by final state', 'Input consumed and the PDA is in an accepting state.'], ['Acceptance by empty stack', 'Input consumed and the stack is empty. Equivalent in power for NPDAs.'], ['DPDA vs NPDA', 'Deterministic PDAs are strictly weaker: wwᴿ (no centre marker) needs guessing the middle.'], ['CFG ⇔ PDA', 'Any CFG converts to a PDA (simulate leftmost derivations on the stack) and back.'], ['Instantaneous description', '(state, remaining input, stack) — a snapshot of the PDA.']])}
   ${callout('<b>Why it matters:</b> parsers in compilers are PDAs. LL and LR parsers are deterministic PDAs for the grammar of the language.', 'tip')}`,
   mount(root) {
     let d;
@@ -554,7 +554,7 @@ const pda = {
         if (d.accept.includes(q) && pos === inp.length) break;
       }
       const ok = d.accept.includes(q) && pos === inp.length;
-      F.push({ inp, pos, q, stack, bad: !ok, msg: ok ? 'Input consumed and in an accepting state → <b>ACCEPT</b> ✅' : `Stuck${pos < inp.length ? ` at symbol ${pos + 1}` : ''} with no valid move → <b>REJECT</b> ❌` });
+      F.push({ inp, pos, q, stack, bad: !ok, msg: ok ? 'Input consumed and in an accepting state → <b>ACCEPT</b> ✓' : `Stuck${pos < inp.length ? ` at symbol ${pos + 1}` : ''} with no valid move → <b>REJECT</b> ✗` });
       p.load(F);
     };
     const load = () => { d = PDAS[$('#pda-pre', root).value]; $('#pda-in', root).value = d.input; run(); };
@@ -583,7 +583,7 @@ const TMS = {
   bb: { name: '2-state busy beaver', input: '', start: 'A', d: { A: { _: ['1', 'R', 'B'], 1: ['1', 'L', 'B'] }, B: { _: ['1', 'L', 'A'], 1: ['1', 'R', 'ACCEPT'] } } },
 };
 const turing = {
-  id: 'turing', section: S, group: 'Turing Machines & Computability', title: 'Turing Machines', icon: '📼', level: 'Intermediate',
+  id: 'turing', section: S, group: 'Turing Machines & Computability', title: 'Turing Machines', level: 'Intermediate',
   tags: ['TM', 'tape', 'Church-Turing', 'universal'],
   summary: 'A finite control with an infinite tape: the simplest model that can compute anything computable.',
   tldr: 'A <b>Turing machine</b> reads and writes an infinite tape with a moving head. Each step: in state q reading symbol a, <b>write b, move L/R, go to state p</b>. The <b>Church–Turing thesis</b> says anything an algorithm can compute, a TM can compute.',
@@ -591,7 +591,7 @@ const turing = {
   <div class="panel"><div class="row"><select id="tm-pre">${Object.entries(TMS).map(([k, t]) => `<option value="${k}">${t.name}</option>`).join('')}</select><input id="tm-in" class="mono" style="width:140px"><button class="btn primary" id="tm-go">Run</button></div>
     <div id="tm-p"></div><h4>Transition table</h4><div id="tm-tbl"></div></div>
   ${table(['Part', 'Meaning'], [['Q, q₀', 'finite set of states, start state'], ['Γ ⊇ Σ ∪ {␣}', 'tape alphabet including the blank'], ['δ(q, a) = (p, b, D)', 'in q reading a: go to p, write b, move D ∈ {L, R}'], ['q_accept, q_reject', 'halting states']])}
-  ${cards([['Multi-tape TM', 'k tapes, k heads. Same power; at most quadratic slowdown.', '🎞️'], ['Non-deterministic TM', 'Same languages as deterministic TMs (possibly exponential slowdown).', '🌳'], ['Universal TM', 'A TM that reads ⟨M, w⟩ and simulates M on w — the idea behind stored-program computers.', '🧠'], ['Linear bounded automaton', 'A TM restricted to the input\'s length of tape; recognises context-sensitive languages.', '📏'], ['Decider vs recogniser', 'A decider halts on every input; a recogniser may loop on strings it rejects.', '⚖️'], ['Church–Turing thesis', 'Intuitive "algorithm" = Turing machine. Not a theorem, but universally accepted.', '📜']])}`,
+  ${cards([['Multi-tape TM', 'k tapes, k heads. Same power; at most quadratic slowdown.'], ['Non-deterministic TM', 'Same languages as deterministic TMs (possibly exponential slowdown).'], ['Universal TM', 'A TM that reads ⟨M, w⟩ and simulates M on w — the idea behind stored-program computers.'], ['Linear bounded automaton', 'A TM restricted to the input\'s length of tape; recognises context-sensitive languages.'], ['Decider vs recogniser', 'A decider halts on every input; a recogniser may loop on strings it rejects.'], ['Church–Turing thesis', 'Intuitive "algorithm" = Turing machine. Not a theorem, but universally accepted.']])}`,
   mount(root) {
     let M;
     const p = new Player($('#tm-p', root), {
@@ -608,10 +608,10 @@ const turing = {
       const F = [{ tape: { ...tape }, head, q, lo, hi, n: 0, msg: `Start in <b>${q}</b>, head on the first cell.` }];
       for (let n = 1; n <= 400 && q !== 'ACCEPT'; n++) {
         const a = tape[head] ?? '_', t = M.d[q]?.[a];
-        if (!t) { F.push({ tape: { ...tape }, head, q: 'REJECT', lo, hi, n, prevQ: q, read: a, msg: `No rule for (${q}, ${a === '_' ? '␣' : a}) → halt and <b>REJECT</b> ❌` }); q = 'REJECT'; break; }
+        if (!t) { F.push({ tape: { ...tape }, head, q: 'REJECT', lo, hi, n, prevQ: q, read: a, msg: `No rule for (${q}, ${a === '_' ? '␣' : a}) → halt and <b>REJECT</b> ✗` }); q = 'REJECT'; break; }
         const [w, mv, nq] = t; tape[head] = w; const prevQ = q;
         const pos = head; head += mv === 'R' ? 1 : mv === 'L' ? -1 : 0; lo = Math.min(lo, head); hi = Math.max(hi, head);
-        F.push({ tape: { ...tape }, head, q: nq, lo, hi, n, prevQ, read: a, wrote: true, msg: `δ(${prevQ}, ${a === '_' ? '␣' : a}) = write <b>${w === '_' ? '␣' : w}</b> at cell ${pos}, move <b>${mv}</b>, go to <b>${nq}</b>${nq === 'ACCEPT' ? ' → halt and <b>ACCEPT</b> ✅' : ''}` });
+        F.push({ tape: { ...tape }, head, q: nq, lo, hi, n, prevQ, read: a, wrote: true, msg: `δ(${prevQ}, ${a === '_' ? '␣' : a}) = write <b>${w === '_' ? '␣' : w}</b> at cell ${pos}, move <b>${mv}</b>, go to <b>${nq}</b>${nq === 'ACCEPT' ? ' → halt and <b>ACCEPT</b> ✓' : ''}` });
         q = nq;
       }
       if (q !== 'ACCEPT' && q !== 'REJECT') F.at(-1).msg += ' … (stopped after 400 steps)';
@@ -646,7 +646,7 @@ const PCP = [
   { name: 'Impossible?', d: [['abc', 'ab'], ['ca', 'a'], ['acc', 'ba']] },
 ];
 const decid = {
-  id: 'decidability', section: S, group: 'Turing Machines & Computability', title: 'Chomsky Hierarchy & Undecidability', icon: '♾️', level: 'Advanced',
+  id: 'decidability', section: S, group: 'Turing Machines & Computability', title: 'Chomsky Hierarchy & Undecidability', level: 'Advanced',
   tags: ['halting problem', 'Rice', 'reduction', 'PCP'],
   summary: 'Which problems computers can never solve: the halting problem, Rice\'s theorem, reductions and PCP.',
   tldr: 'A problem is <b>decidable</b> if some TM always halts with the right yes/no answer. The <b>halting problem</b> is undecidable (proof by diagonalisation). Most undecidability proofs then <b>reduce</b> the halting problem to the new problem: "if you could solve this, you could solve halting".',
@@ -657,17 +657,17 @@ const decid = {
   <p>Suppose a magic program <b>H(P, x)</b> always correctly answers "does P halt on x?". Build <b>D(P)</b>: run H(P, P); if it says "halts", loop forever; if it says "loops", halt. Now ask: what does <b>D(D)</b> do?</p>
   <div class="panel"><div class="row center"><button class="btn" data-h="halt">Suppose H(D, D) = "halts"</button><button class="btn" data-h="loop">Suppose H(D, D) = "loops"</button></div><div id="hp-out" class="viz-box"></div></div>
   ${table(['Class', 'Meaning', 'Example'], [['Decidable (recursive)', 'a TM halts on every input with the right answer', 'Is w accepted by DFA M?'], ['Semi-decidable (RE)', 'a TM halts and accepts on yes-instances; may loop on no', 'Does M halt on w?'], ['Not RE', 'not even semi-decidable', 'Does M loop on w? (complement of halting)']])}
-  ${cards([['Rice\'s theorem', 'Every non-trivial property of the language a TM recognises is undecidable. "Does M accept any string?" — undecidable.', '🍚'], ['Reduction A ≤ B', 'Convert instances of A into instances of B. If A is undecidable, B is too.', '↪️'], ['Diagonalisation', 'Cantor\'s trick: build an object that differs from the i-th item in position i.', '↘️'], ['RE + co-RE = decidable', 'If both L and its complement are semi-decidable, L is decidable.', '🤝']])}
+  ${cards([['Rice\'s theorem', 'Every non-trivial property of the language a TM recognises is undecidable. "Does M accept any string?" — undecidable.'], ['Reduction A ≤ B', 'Convert instances of A into instances of B. If A is undecidable, B is too.'], ['Diagonalisation', 'Cantor\'s trick: build an object that differs from the i-th item in position i.'], ['RE + co-RE = decidable', 'If both L and its complement are semi-decidable, L is decidable.']])}
   <h3>Post Correspondence Problem — try it</h3>
   <p>Pick dominoes (repeats allowed) so the top string equals the bottom string. In general, deciding whether a PCP instance has a solution is <b>undecidable</b>.</p>
   <div class="panel"><div class="row"><select id="pcp-lv">${PCP.map((x, i) => `<option value="${i}">${x.name}</option>`).join('')}</select><button class="btn ghost" id="pcp-undo">Undo</button><button class="btn ghost" id="pcp-clr">Clear</button></div><div id="pcp"></div></div>
-  ${table(['Question', 'Regular', 'CFL', 'Decidable (REC)', 'RE'], [['Membership w ∈ L?', '✅', '✅ (CYK)', '✅', 'semi'], ['Emptiness L = ∅?', '✅', '✅', '❌', '❌'], ['Finiteness', '✅', '✅', '❌', '❌'], ['Equivalence L₁ = L₂?', '✅', '❌', '❌', '❌'], ['Ambiguity of a grammar', '—', '❌', '—', '—'], ['L = Σ*?', '✅', '❌', '❌', '❌']])}`,
+  ${table(['Question', 'Regular', 'CFL', 'Decidable (REC)', 'RE'], [['Membership w ∈ L?', '✓', '✓ (CYK)', '✓', 'semi'], ['Emptiness L = ∅?', '✓', '✓', '✗', '✗'], ['Finiteness', '✓', '✓', '✗', '✗'], ['Equivalence L₁ = L₂?', '✓', '✗', '✗', '✗'], ['Ambiguity of a grammar', '—', '✗', '—', '—'], ['L = Σ*?', '✓', '✗', '✗', '✗']])}`,
   mount(root) {
     root.querySelectorAll('[data-h]').forEach((b) => b.addEventListener('click', () => {
       const h = b.dataset.h;
       $('#hp-out', root).innerHTML = h === 'halt'
-        ? '<p>H says D(D) <b>halts</b> → by its definition D <b>loops forever</b> → so H was wrong. 💥</p><p class="muted">Either answer contradicts itself, so H cannot exist.</p>'
-        : '<p>H says D(D) <b>loops</b> → by its definition D <b>halts</b> → so H was wrong. 💥</p><p class="muted">Either answer contradicts itself, so H cannot exist.</p>';
+        ? '<p>H says D(D) <b>halts</b> → by its definition D <b>loops forever</b> → so H was wrong.</p><p class="muted">Either answer contradicts itself, so H cannot exist.</p>'
+        : '<p>H says D(D) <b>loops</b> → by its definition D <b>halts</b> → so H was wrong.</p><p class="muted">Either answer contradicts itself, so H cannot exist.</p>';
     }));
     let lv = 0, seq = [];
     const draw = () => {
@@ -676,7 +676,7 @@ const decid = {
       $('#pcp', root).innerHTML = `<div class="pcp-hand">${dom.map(([t, b], i) => `<button class="domino" data-d="${i}"><span>${t}</span><span>${b}</span><i>${i + 1}</i></button>`).join('')}</div>
         <div class="pcp-row"><span class="muted small">top</span><span class="mono">${[...top].map((c, i) => `<b class="${bot[i] == null ? '' : bot[i] === c ? 'ok' : 'no'}">${c}</b>`).join('')}</span></div>
         <div class="pcp-row"><span class="muted small">bottom</span><span class="mono">${[...bot].map((c, i) => `<b class="${top[i] == null ? '' : top[i] === c ? 'ok' : 'no'}">${c}</b>`).join('')}</span></div>
-        <p class="center">${seq.length ? `sequence: ${seq.map((i) => i + 1).join(', ')} — ` : ''}${win ? '<span class="badge-pill good">Match! 🎉</span>' : !pre ? '<span class="badge-pill bad">mismatch — undo</span>' : seq.length ? '<span class="badge-pill">keep going…</span>' : ''}</p>
+        <p class="center">${seq.length ? `sequence: ${seq.map((i) => i + 1).join(', ')} — ` : ''}${win ? '<span class="badge-pill good">Match!</span>' : !pre ? '<span class="badge-pill bad">mismatch — undo</span>' : seq.length ? '<span class="badge-pill">keep going…</span>' : ''}</p>
         ${lv === 2 ? '<p class="muted small center">Hint: in this instance every top is longer than its bottom. Can they ever be equal?</p>' : ''}`;
     };
     $('#pcp', root).addEventListener('click', (e) => { const d = e.target.closest('.domino'); if (d && seq.length < 14) { seq.push(+d.dataset.d); draw(); } });
@@ -702,7 +702,7 @@ const decid = {
 
 // ============================================================ 11. Complexity
 const complexity = {
-  id: 'complexity', section: S, group: 'Turing Machines & Computability', title: 'P, NP & NP-Completeness', icon: '🧗', level: 'Advanced',
+  id: 'complexity', section: S, group: 'Turing Machines & Computability', title: 'P, NP & NP-Completeness', level: 'Advanced',
   tags: ['P vs NP', 'SAT', 'reduction', 'NP-hard'],
   summary: 'Easy to check vs easy to solve: P, NP, NP-complete, NP-hard, and the million-dollar question.',
   tldr: '<b>P</b>: solvable in polynomial time. <b>NP</b>: a proposed answer can be <b>verified</b> in polynomial time. <b>NP-complete</b>: in NP and every NP problem reduces to it (SAT was first, by Cook–Levin). <b>NP-hard</b>: at least as hard as NP-complete, may not be in NP. Nobody knows if P = NP.',

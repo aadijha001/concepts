@@ -3,6 +3,7 @@
 //  "listen to this lesson", per-section speaker buttons.
 // ============================================================
 import { $, $$, el, esc } from './core.js';
+import { ICONS } from './icons.js';
 import { sfx, isMuted, setMuted, getVolume, setVolume } from './sound.js';
 import * as voice from './voice.js';
 
@@ -25,7 +26,7 @@ function buildPanel() {
   const p = $('#audioPanel');
   const vs = voice.voices(), cur = voice.getVoiceName();
   p.innerHTML = `
-    <div class="ap-title">🔊 Sound & voice</div>
+    <div class="ap-title">Sound and voice</div>
     <label class="ap-row"><input type="checkbox" id="ap-sfx" ${isMuted() ? '' : 'checked'}> Sound effects</label>
     <label class="ap-row">Volume <input type="range" id="ap-vol" min="0" max="1" step="0.05" value="${getVolume()}"></label>
     <div class="ap-sep"></div>
@@ -34,9 +35,9 @@ function buildPanel() {
     <label class="ap-row"><input type="checkbox" id="ap-narr" ${voice.getNarrate() ? 'checked' : ''}> Narrate animation steps</label>
     <label class="ap-row">Voice <select id="ap-voice" style="max-width:190px">${vs.map((v) => `<option value="${esc(v.name)}" ${v.name === cur ? 'selected' : ''}>${esc(v.name)} (${v.lang})</option>`).join('') || '<option>default</option>'}</select></label>
     <label class="ap-row">Speed <input type="range" id="ap-rate" min="0.6" max="1.6" step="0.1" value="${voice.getRate()}"> <b id="ap-rv">${voice.getRate().toFixed(1)}×</b></label>
-    <button class="btn small" id="ap-test">▶ Test voice</button>` : '<div class="muted small">Your browser doesn\'t support speech synthesis — try Chrome, Edge or Safari.</div>'}
+    <button class="btn small" id="ap-test">Test voice</button>` : '<div class="muted small">Your browser doesn\'t support speech synthesis — try Chrome, Edge or Safari.</div>'}
     <div class="muted small" style="margin-top:8px">Everything runs in your browser — free, no account.</div>`;
-  $('#ap-sfx', p).addEventListener('change', (e) => { setMuted(!e.target.checked); $('#audioBtn').textContent = isMuted() ? '🔇' : '🔊'; });
+  $('#ap-sfx', p).addEventListener('change', (e) => { setMuted(!e.target.checked); $('#audioBtn').innerHTML = isMuted() ? ICONS.muted : ICONS.sound; });
   $('#ap-vol', p).addEventListener('input', (e) => setVolume(+e.target.value));
   $('#ap-vol', p).addEventListener('change', () => sfx.good());
   if (!voice.voiceSupported) return;
@@ -49,8 +50,8 @@ function buildPanel() {
 
 export function initAudioUI() {
   const tr = $('.top-right'), theme = $('#themeBtn');
-  if (voice.voiceSupported) tr.insertBefore(el(`<button class="btn icon" id="readBtn" title="Read-aloud mode: click any text to hear it">🗣️</button>`), theme);
-  tr.insertBefore(el(`<div class="audio-wrap"><button class="btn icon" id="audioBtn" title="Sound & voice settings">${isMuted() ? '🔇' : '🔊'}</button><div class="audio-panel" id="audioPanel"></div></div>`), theme);
+  if (voice.voiceSupported) tr.insertBefore(el(`<button class="btn icon" id="readBtn" title="Read-aloud mode: click any text to hear it">${ICONS.read}</button>`), theme);
+  tr.insertBefore(el(`<div class="audio-wrap"><button class="btn icon" id="audioBtn" title="Sound & voice settings">${isMuted() ? ICONS.muted : ICONS.sound}</button><div class="audio-panel" id="audioPanel"></div></div>`), theme);
   document.body.appendChild(el(`<div class="speak-pill" id="speakPill"><span class="eq"><i></i><i></i><i></i></span><span>Reading aloud…</span><button class="btn small" id="speakStop">■ Stop</button></div>`));
 
   $('#audioBtn').addEventListener('click', (e) => { e.stopPropagation(); const p = $('#audioPanel'); const open = !p.classList.contains('show'); if (open) buildPanel(); p.classList.toggle('show', open); });
@@ -60,7 +61,7 @@ export function initAudioUI() {
   $('#speakStop').addEventListener('click', () => voice.stop());
   voice.onSpeakingChange((v) => {
     $('#speakPill').classList.toggle('show', v);
-    if (!v) $$('.listen-btn.on').forEach((b) => { b.classList.remove('on'); b.innerHTML = '🎧 Listen to this lesson'; });
+    if (!v) $$('.listen-btn.on').forEach((b) => { b.classList.remove('on'); b.innerHTML = 'Listen to this lesson'; });
   });
   if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = () => { if ($('#audioPanel').classList.contains('show')) buildPanel(); };
 
@@ -90,7 +91,7 @@ export function enhanceTopic(main) {
   };
   // section speakers
   $$(':scope > h3', body).forEach((h) => {
-    const b = el(`<button class="speak-btn" title="Read this section aloud">🔊</button>`);
+    const b = el(`<button class="speak-btn" title="Read this section aloud">${ICONS.sound}</button>`);
     b.addEventListener('click', (e) => {
       e.stopPropagation();
       const items = [{ text: textOf(h), el: h }];
@@ -100,10 +101,10 @@ export function enhanceTopic(main) {
     h.appendChild(b);
   });
   const tldr = $('.tldr', main);
-  if (tldr) { const b = el(`<button class="speak-btn" title="Read aloud">🔊</button>`); b.addEventListener('click', (e) => { e.stopPropagation(); voice.speak(textOf(tldr), { el: tldr }); }); tldr.appendChild(b); }
+  if (tldr) { const b = el(`<button class="speak-btn" title="Read aloud">${ICONS.sound}</button>`); b.addEventListener('click', (e) => { e.stopPropagation(); voice.speak(textOf(tldr), { el: tldr }); }); tldr.appendChild(b); }
   // whole lesson
   const head = $('.t-head > div:last-child', main);
-  const lb = el(`<button class="btn small listen-btn">🎧 Listen to this lesson</button>`);
+  const lb = el(`<button class="btn small listen-btn">Listen to this lesson</button>`);
   lb.addEventListener('click', async () => {
     if (lb.classList.contains('on')) return voice.stop();
     const items = [{ text: textOf($('h1', main)), el: $('h1', main) }];

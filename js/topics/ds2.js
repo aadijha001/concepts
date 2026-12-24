@@ -12,7 +12,7 @@ function renderHeap(s, f) {
   s.innerHTML = (t ? graphSVG({ nodes: lay.nodes, edges: lay.edges, nodeCls, w: 620, h: 250, r: 19 }) : '<span class="muted">empty heap</span>') + arrHTML(f.arr, { cls: f.cls, small: true, label: 'backing array: children of i are 2i+1, 2i+2' });
 }
 const heap = {
-  id: 'heap', section: 'ds', group: 'Trees', title: 'Heap & Priority Queue', icon: '⛰️', level: 'Intermediate',
+  id: 'heap', section: 'ds', group: 'Trees', title: 'Heap & Priority Queue', level: 'Intermediate',
   tags: ['min heap', 'max heap', 'priority queue', 'sift up', 'sift down', 'top k'],
   summary: 'A complete binary tree in an array — always gives you the min (or max) in O(1).',
   tldr: 'A <b>binary heap</b> is a complete binary tree where every parent is ≤ its children (min-heap) or ≥ (max-heap). It lives in a plain array. Peek is O(1); push and pop are O(log n) by <b>sifting</b> elements up or down.',
@@ -21,7 +21,7 @@ const heap = {
   <div class="viz-box"><div id="hp-viz" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:10px"></div><div class="viz-msg" id="hp-msg"></div></div></div>
   ${table(['Operation', 'Cost'], [['peek min/max', '<span class="cx g">O(1)</span>'], ['push (sift up)', '<span class="cx g">O(log n)</span>'], ['pop (swap last to root, sift down)', '<span class="cx g">O(log n)</span>'], ['heapify n items (bottom-up)', '<span class="cx g">O(n)</span> — surprisingly!'], ['search arbitrary item', '<span class="cx r">O(n)</span>']])}
   <h3>Classic uses</h3>
-  ${cards([['Top-K elements', 'Keep a min-heap of size k: O(n log k).', '🏆'], ['Merge K sorted lists', 'Heap holds the current head of each list.', '🔀'], ['Dijkstra / Prim', 'Always expand the cheapest frontier node.', '🗺️'], ['Median of a stream', 'Max-heap for lower half + min-heap for upper half.', '⚖️'], ['Schedulers', 'OS / job queues by priority or deadline.', '⏰'], ['Heap sort', 'O(n log n) in place.', '🧹']])}`,
+  ${cards([['Top-K elements', 'Keep a min-heap of size k: O(n log k).'], ['Merge K sorted lists', 'Heap holds the current head of each list.'], ['Dijkstra / Prim', 'Always expand the cheapest frontier node.'], ['Median of a stream', 'Max-heap for lower half + min-heap for upper half.'], ['Schedulers', 'OS / job queues by priority or deadline.'], ['Heap sort', 'O(n log n) in place.']])}`,
   mount(root) {
     let arr = [2, 5, 3, 9, 6, 8, 4], mode = 'min', busy = false;
     const better = (a, b) => (mode === 'min' ? a < b : a > b);
@@ -54,7 +54,7 @@ const heap = {
     $('#hp-heapify', root).addEventListener('click', () => {
       if (busy) return; const a = randArr(10, 1, 60); const F = [{ arr: [...a], cls: {}, msg: 'Random array. Heapify sifts down every non-leaf, from the last one back to the root.' }];
       for (let i = (a.length >> 1) - 1; i >= 0; i--) siftDownFrames(a, i, F);
-      F.push({ arr: [...a], cls: {}, msg: '✅ Valid heap in O(n)' }); arr = a; run(F);
+      F.push({ arr: [...a], cls: {}, msg: '✓ Valid heap in O(n)' }); arr = a; run(F);
     });
     $('#hp-mode', root).addEventListener('change', (e) => { mode = e.target.value; const a = [...arr]; const F = []; for (let i = (a.length >> 1) - 1; i >= 0; i--) siftDownFrames(a, i, F); arr = a; show(); msg.innerHTML = `Switched to ${mode}-heap (re-heapified)`; });
     show(); msg.innerHTML = 'Root is always the ' + (mode === 'min' ? 'minimum' : 'maximum');
@@ -83,18 +83,18 @@ let bstId = 0;
 const bstInsert = (t, v) => { if (!t) return { id: bstId++, val: v, left: null, right: null }; if (v < t.val) t.left = bstInsert(t.left, v); else if (v > t.val) t.right = bstInsert(t.right, v); return t; };
 const height = (t) => (t ? 1 + Math.max(height(t.left), height(t.right)) : 0);
 const bst = {
-  id: 'bst', section: 'ds', group: 'Trees', title: 'Binary Search Tree', icon: '🌳', level: 'Intermediate',
+  id: 'bst', section: 'ds', group: 'Trees', title: 'Binary Search Tree', level: 'Intermediate',
   tags: ['BST', 'traversal', 'inorder', 'AVL', 'red-black', 'balanced'],
   summary: 'Left < node < right. Search, insert, delete, traversals — and why balance matters.',
   tldr: 'In a <b>binary search tree</b> every node\'s left subtree holds smaller keys and the right subtree larger ones. Search follows one path from the root, so it costs O(height): <b>O(log n)</b> when balanced, <b>O(n)</b> when it degenerates into a line.',
   html: `<h3>BST lab</h3>
   <div class="panel"><div class="row"><input id="bt-v" type="number" value="42"><button class="btn primary" data-b="ins">insert</button><button class="btn" data-b="find">search</button><button class="btn bad" data-b="del">delete</button>
-  <span class="spacer"></span><button class="btn ghost" data-b="rand">random tree</button><button class="btn ghost" data-b="sorted">insert 1..7 in order 😬</button></div>
+  <span class="spacer"></span><button class="btn ghost" data-b="rand">random tree</button><button class="btn ghost" data-b="sorted">insert 1..7 in order</button></div>
   <div class="row"><span class="muted small">Traversals:</span><button class="btn small" data-t="in">In-order</button><button class="btn small" data-t="pre">Pre-order</button><button class="btn small" data-t="post">Post-order</button><button class="btn small" data-t="level">Level-order (BFS)</button></div>
   <div class="viz-box"><div id="bt-viz" style="width:100%;display:flex;justify-content:center"></div><div class="viz-msg" id="bt-msg"></div><div id="bt-out"></div></div></div>
   ${table(['Traversal', 'Order', 'Use it for'], [['In-order', 'left → node → right', 'gives sorted order in a BST; validate a BST'], ['Pre-order', 'node → left → right', 'copy/serialise a tree'], ['Post-order', 'left → right → node', 'delete a tree, evaluate expression trees, compute heights'], ['Level-order', 'level by level (queue)', 'shortest depth, right-side view, zig-zag']])}
   <h3>Deleting a node: three cases</h3>
-  ${cards([['Leaf', 'Just remove it.', '🍃'], ['One child', 'Replace the node with its child.', '👶'], ['Two children', 'Copy the in-order successor (smallest in right subtree) into the node, then delete the successor.', '👨‍👧‍👦']])}
+  ${cards([['Leaf', 'Just remove it.'], ['One child', 'Replace the node with its child.'], ['Two children', 'Copy the in-order successor (smallest in right subtree) into the node, then delete the successor.']])}
   ${callout('<b>Balance matters.</b> Insert sorted data and the BST becomes a linked list — every operation O(n). Self-balancing trees (<b>AVL</b>, <b>Red-Black</b>) rotate nodes to keep height O(log n). Java\'s TreeMap and C++\'s std::map are red-black trees; databases use the wider <b>B-tree / B+ tree</b> for disk-friendly indexes.', 'warn')}`,
   mount(root) {
     let tree = null; const viz = $('#bt-viz', root), msg = $('#bt-msg', root), out = $('#bt-out', root); let busy = false;
@@ -125,7 +125,7 @@ const bst = {
         if (tr === 'level') { const q = tree ? [tree] : []; while (q.length) { const n = q.shift(); order.push(n); n.left && q.push(n.left); n.right && q.push(n.right); } }
         else (function w(t) { if (!t) return; if (tr === 'pre') order.push(t); w(t.left); if (tr === 'in') order.push(t); w(t.right); if (tr === 'post') order.push(t); })(tree);
         const F = order.map((n, i) => ({ tree, cls: Object.fromEntries(order.slice(0, i + 1).map((x, j) => [x.id, j === i ? 'active' : 'visited'])), out: order.slice(0, i + 1).map((x) => x.val), msg: `visit ${n.val}` }));
-        F.push({ ...F[F.length - 1], msg: tr === 'in' ? '✨ In-order traversal of a BST is <b>sorted</b>!' : `${tr}-order complete` });
+        F.push({ ...F[F.length - 1], msg: tr === 'in' ? 'In-order traversal of a BST is <b>sorted</b>!' : `${tr}-order complete` });
         return run(F);
       }
     });
@@ -150,14 +150,14 @@ def is_valid_bst(node, lo=float('-inf'), hi=float('inf')):
 
 // ============================================================ Trie
 const trie = {
-  id: 'trie', section: 'ds', group: 'Trees', title: 'Trie (Prefix Tree)', icon: '🔤', level: 'Intermediate',
+  id: 'trie', section: 'ds', group: 'Trees', title: 'Trie (Prefix Tree)', level: 'Intermediate',
   tags: ['prefix', 'autocomplete', 'strings', 'dictionary'],
   summary: 'A tree of characters — autocomplete and prefix search in O(length).',
   tldr: 'A <b>trie</b> stores strings character by character along root-to-node paths. Words sharing a prefix share nodes. Insert and search cost <b>O(L)</b> where L is the word length — independent of how many words are stored.',
   html: `<h3>Trie lab</h3>
   <div class="panel"><div class="row"><input id="tr-w" value="cart" style="width:140px"><button class="btn primary" data-t="ins">insert</button><button class="btn" data-t="find">search word</button><button class="btn" data-t="pre">autocomplete prefix</button></div>
   <div class="viz-box"><div id="tr-viz" style="width:100%"></div><div class="viz-msg" id="tr-msg">Green nodes mark the end of a word.</div></div></div>
-  ${cards([['Autocomplete', 'Walk to the prefix node, then DFS to list completions.', '⌨️'], ['Spell checkers', 'Fast dictionary membership + suggestions.', '📝'], ['IP routing', 'Longest-prefix match on binary tries.', '🌐'], ['Word Search II', 'Trie + backtracking on a grid prunes dead prefixes.', '🔍'], ['XOR maximisation', 'Binary trie over bits finds max XOR pair.', '💡']])}`,
+  ${cards([['Autocomplete', 'Walk to the prefix node, then DFS to list completions.'], ['Spell checkers', 'Fast dictionary membership + suggestions.'], ['IP routing', 'Longest-prefix match on binary tries.'], ['Word Search II', 'Trie + backtracking on a grid prunes dead prefixes.'], ['XOR maximisation', 'Binary trie over bits finds max XOR pair.']])}`,
   mount(root) {
     let id = 0; const mk = (ch) => ({ id: id++, ch, kids: {}, end: false });
     const T = mk('•');
@@ -176,7 +176,7 @@ const trie = {
       const a = e.target.dataset.t; if (!a) return;
       const w = $('#tr-w', root).value.trim().toLowerCase().replace(/[^a-z]/g, '').slice(0, 10); if (!w) return;
       if (a === 'ins') { const [F] = walk(w); insert(w); const [, n, path] = walk(w); F.push({ cls: { [n.id]: 'path' }, path, msg: `Inserted "<b>${w}</b>" — shared prefix nodes reused, ${w.length} steps.` }); await animate(viz, F, R, 380, msg); }
-      if (a === 'find') { const [F, n, path, miss] = walk(w); F.push(n ? { cls: { [n.id]: n.end ? 'path' : 'frontier' }, path, msg: n.end ? `✅ "<b>${w}</b>" is a word` : `"${w}" is only a prefix (node isn't marked as word end)` } : { path, msg: `❌ No child '${miss}' → not in trie` }); await animate(viz, F, R, 380, msg); }
+      if (a === 'find') { const [F, n, path, miss] = walk(w); F.push(n ? { cls: { [n.id]: n.end ? 'path' : 'frontier' }, path, msg: n.end ? `✓ "<b>${w}</b>" is a word` : `"${w}" is only a prefix (node isn't marked as word end)` } : { path, msg: `✗ No child '${miss}' → not in trie` }); await animate(viz, F, R, 380, msg); }
       if (a === 'pre') {
         const [F, n, path] = walk(w); if (!n) { F.push({ path, msg: 'No words with that prefix' }); return animate(viz, F, R, 380, msg); }
         const words = [], cls = {}; (function dfs(x, s) { cls[x.id] = 'frontier'; if (x.end) { words.push(s); cls[x.id] = 'path'; } Object.keys(x.kids).sort().forEach((k) => dfs(x.kids[k], s + k)); })(n, w);
@@ -204,7 +204,7 @@ const trie = {
 // ============================================================ Graph representation
 const G_POS = { A: [90, 70], B: [260, 40], C: [430, 80], D: [120, 230], E: [300, 200], F: [470, 250] };
 const graphRep = {
-  id: 'graph-rep', section: 'ds', group: 'Graphs', title: 'Graphs & Their Representations', icon: '🕸️', level: 'Beginner',
+  id: 'graph-rep', section: 'ds', group: 'Graphs', title: 'Graphs & Their Representations', level: 'Beginner',
   tags: ['adjacency list', 'adjacency matrix', 'directed', 'weighted', 'vertices', 'edges'],
   summary: 'Vertices + edges. Adjacency list vs matrix — build one and watch both update.',
   tldr: 'A <b>graph</b> is a set of <b>vertices</b> connected by <b>edges</b>. Edges can be directed or undirected, weighted or not. Store it as an <b>adjacency list</b> (space O(V+E), great for sparse graphs) or an <b>adjacency matrix</b> (O(V²), O(1) edge checks).',
@@ -213,7 +213,7 @@ const graphRep = {
   <div class="panel"><div class="row"><label><input type="checkbox" id="gr-dir"> directed</label><button class="btn ghost small" id="gr-clear">clear edges</button></div>
   <div class="split"><div class="viz-box" id="gr-viz"></div><div><div class="arr-label">Adjacency list</div><div class="log" id="gr-list" style="max-height:none"></div><div class="arr-label" style="margin-top:10px">Adjacency matrix</div><div id="gr-mat" style="overflow-x:auto"></div></div></div></div>
   ${table(['', 'Adjacency list', 'Adjacency matrix'], [['Space', 'O(V + E)', 'O(V²)'], ['Is there an edge u→v?', 'O(deg u)', 'O(1)'], ['Iterate neighbours', 'O(deg u)', 'O(V)'], ['Best for', 'sparse graphs (most real ones)', 'dense graphs, Floyd-Warshall']])}
-  ${cards([['Social networks', 'People = vertices, friendships = edges.', '👥'], ['Maps', 'Intersections & roads with distances as weights.', '🗺️'], ['Dependencies', 'Build systems, course prerequisites — DAGs.', '📦'], ['The web', 'Pages & hyperlinks (directed). PageRank!', '🌐']])}`,
+  ${cards([['Social networks', 'People = vertices, friendships = edges.'], ['Maps', 'Intersections & roads with distances as weights.'], ['Dependencies', 'Build systems, course prerequisites — DAGs.'], ['The web', 'Pages & hyperlinks (directed). PageRank!']])}`,
   mount(root) {
     const ids = Object.keys(G_POS); let edges = new Set(['A-B', 'A-D', 'B-C', 'B-E', 'D-E', 'E-F', 'C-F']); let sel = null, hl = null;
     const dirEl = $('#gr-dir', root);
@@ -243,14 +243,14 @@ const graphRep = {
 
 // ============================================================ Union-Find
 const unionFind = {
-  id: 'union-find', section: 'ds', group: 'Graphs', title: 'Union-Find (Disjoint Set)', icon: '🤝', level: 'Advanced',
+  id: 'union-find', section: 'ds', group: 'Graphs', title: 'Union-Find (Disjoint Set)', level: 'Advanced',
   tags: ['DSU', 'path compression', 'union by rank', 'connected components', 'Kruskal'],
   summary: 'Track which items are connected — near-O(1) union and find.',
   tldr: '<b>Union-Find</b> keeps a forest where each tree is a group. <code>find(x)</code> walks to the root (the group\'s representative); <code>union(a, b)</code> links two roots. With <b>path compression</b> and <b>union by rank</b>, both are effectively O(1) (inverse Ackermann).',
   html: `<h3>Union-Find lab</h3><p>Click a node, then another, to <b>union</b> their groups. Click the same node twice to run <b>find</b> with path compression.</p>
   <div class="panel"><div class="row"><label><input type="checkbox" id="uf-pc" checked> path compression</label><label><input type="checkbox" id="uf-rank" checked> union by rank</label><button class="btn ghost small" id="uf-reset">reset</button><span class="spacer"></span><span class="badge-pill" id="uf-comp"></span></div>
   <div class="viz-box"><div id="uf-viz" style="width:100%"></div><div class="viz-msg" id="uf-msg"></div><div id="uf-arr"></div></div></div>
-  ${cards([['Number of connected components', 'Union every edge; count roots.', '🧮'], ['Kruskal\'s MST', 'Skip edges whose endpoints are already connected.', '🌲'], ['Cycle detection', 'Edge (u, v) with find(u) == find(v) closes a cycle.', '♻️'], ['Accounts merge / friend circles', 'Group items sharing any attribute.', '👥'], ['Percolation / image segmentation', 'Merge adjacent pixels/cells.', '🖼️']])}`,
+  ${cards([['Number of connected components', 'Union every edge; count roots.'], ['Kruskal\'s MST', 'Skip edges whose endpoints are already connected.'], ['Cycle detection', 'Edge (u, v) with find(u) == find(v) closes a cycle.'], ['Accounts merge / friend circles', 'Group items sharing any attribute.'], ['Percolation / image segmentation', 'Merge adjacent pixels/cells.']])}`,
   mount(root) {
     const N = 10; let parent, rank, sel = null;
     const reset = () => { parent = [...Array(N).keys()]; rank = Array(N).fill(0); sel = null; };
@@ -273,7 +273,7 @@ const unionFind = {
       const path = [x]; while (parent[path[path.length - 1]] !== path[path.length - 1]) path.push(parent[path[path.length - 1]]);
       path.forEach((p, i) => F.push({ parent: [...parent], cls: Object.fromEntries(path.slice(0, i + 1).map((q, j) => [q, j === i ? 'active' : 'frontier'])), msg: `find(${x}): at ${p}${parent[p] === p ? ' — it\'s a root!' : ` → parent ${parent[p]}`}` }));
       const r = path[path.length - 1];
-      if ($('#uf-pc', root).checked && path.length > 2) { path.forEach((p) => (parent[p] = r)); F.push({ parent: [...parent], cls: Object.fromEntries(path.map((q) => [q, 'path'])), msg: `Path compression: every node on the path now points straight to root ${r} ⚡` }); }
+      if ($('#uf-pc', root).checked && path.length > 2) { path.forEach((p) => (parent[p] = r)); F.push({ parent: [...parent], cls: Object.fromEntries(path.map((q) => [q, 'path'])), msg: `Path compression: every node on the path now points straight to root ${r}` }); }
       return r;
     };
     viz.addEventListener('click', async (e) => {
@@ -312,13 +312,13 @@ const unionFind = {
 
 // ============================================================ LRU cache
 const lru = {
-  id: 'lru', section: 'ds', group: 'Hashing', title: 'LRU Cache', icon: '♻️', level: 'Intermediate',
+  id: 'lru', section: 'ds', group: 'Hashing', title: 'LRU Cache', level: 'Intermediate',
   tags: ['hash map', 'doubly linked list', 'eviction', 'caching', 'design'],
   summary: 'Hash map + doubly linked list = O(1) get and put with eviction.',
   tldr: 'An <b>LRU (Least Recently Used)</b> cache evicts the item that hasn\'t been touched for the longest time. Combine a <b>hash map</b> (key → node, O(1) lookup) with a <b>doubly linked list</b> ordered by recency (O(1) move-to-front and remove-from-tail).',
   html: `<h3>LRU lab (capacity 4)</h3>
   <div class="panel"><div class="row"><input id="lr-k" value="A" style="width:60px"><button class="btn primary" data-l="put">put(key)</button><button class="btn" data-l="get">get(key)</button>${['A', 'B', 'C', 'D', 'E', 'F'].map((k) => `<button class="btn small ghost" data-q="${k}">${k}</button>`).join('')}</div>
-  <div class="viz-box"><div class="arr-label">Doubly linked list — most recent ➜ least recent</div><div id="lr-list"></div><div class="arr-label">Hash map keys</div><div id="lr-map"></div><div class="viz-msg" id="lr-msg">Quick buttons do get(); if missing, they put().</div></div><div class="stat-row" id="lr-stats" style="margin-top:10px"></div></div>
+  <div class="viz-box"><div class="arr-label">Doubly linked list — most recent → least recent</div><div id="lr-list"></div><div class="arr-label">Hash map keys</div><div id="lr-map"></div><div class="viz-msg" id="lr-msg">Quick buttons do get(); if missing, they put().</div></div><div class="stat-row" id="lr-stats" style="margin-top:10px"></div></div>
   ${callout('Real systems: CPU caches, browser caches, Redis <code>allkeys-lru</code>, database buffer pools, CDN edges. Variants: <b>LFU</b> (least frequently used), <b>TTL</b> expiry, <b>ARC</b>, <b>2Q</b>.', 'tip')}`,
   mount(root) {
     const CAP = 4; let order = ['C', 'B', 'A'], hits = 0, miss = 0;

@@ -2,7 +2,7 @@ import { $, $$, el, Player, tabs, codeBlock, callout, cards, table, layoutNary, 
 
 // ------------------------------------------------------------ Big-O
 const bigO = {
-  id: 'big-o', section: 'basics', group: 'Thinking about cost', title: 'Big-O & Complexity', icon: '📈', level: 'Beginner',
+  id: 'big-o', section: 'basics', group: 'Thinking about cost', title: 'Big-O & Complexity', level: 'Beginner',
   tags: ['time', 'space', 'asymptotic', 'analysis'],
   summary: 'How runtime and memory grow as input grows — and why n² hurts.',
   tldr: 'Big-O describes how the work an algorithm does <b>grows</b> as the input size <i>n</i> grows, ignoring constants. It lets you compare approaches before writing a single line of code.',
@@ -21,18 +21,18 @@ const bigO = {
     ['<span class="cx g">O(log n)</span>', 'Logarithmic', 'Binary search, balanced BST', '~20 ops'],
     ['<span class="cx g">O(n)</span>', 'Linear', 'Single loop, linear scan', '1M ops'],
     ['<span class="cx y">O(n log n)</span>', 'Linearithmic', 'Merge sort, heap sort', '~20M ops'],
-    ['<span class="cx r">O(n²)</span>', 'Quadratic', 'Nested loops, bubble sort', '10¹² ops 😬'],
+    ['<span class="cx r">O(n²)</span>', 'Quadratic', 'Nested loops, bubble sort', '10¹² ops'],
     ['<span class="cx r">O(2ⁿ)</span>', 'Exponential', 'All subsets, naive Fibonacci', 'heat death of universe'],
     ['<span class="cx r">O(n!)</span>', 'Factorial', 'All permutations (brute-force TSP)', 'don\'t'],
   ])}
   <h3>Rules of thumb</h3>
   ${cards([
-    ['Drop constants', 'O(2n) → O(n). We care about growth, not exact counts.', '✂️'],
-    ['Drop smaller terms', 'O(n² + n) → O(n²). The biggest term dominates for large n.', '🏔️'],
-    ['Loops multiply', 'A loop inside a loop over n → O(n·n) = O(n²).', '🔁'],
-    ['Sequential steps add', 'Loop then another loop → O(n + n) = O(n).', '➕'],
-    ['Halving → log', 'Cut the problem in half each step → O(log n).', '✂️'],
-    ['Recursion: branches^depth', 'Two recursive calls, depth n → O(2ⁿ). Memoize to fix!', '🌳'],
+    ['Drop constants', 'O(2n) → O(n). We care about growth, not exact counts.'],
+    ['Drop smaller terms', 'O(n² + n) → O(n²). The biggest term dominates for large n.'],
+    ['Loops multiply', 'A loop inside a loop over n → O(n·n) = O(n²).'],
+    ['Sequential steps add', 'Loop then another loop → O(n + n) = O(n).'],
+    ['Halving → log', 'Cut the problem in half each step → O(log n).'],
+    ['Recursion: branches^depth', 'Two recursive calls, depth n → O(2ⁿ). Memoize to fix!'],
   ])}
   ${callout('<b>Interview yardstick:</b> a modern machine does roughly 10⁸ simple operations per second. With n = 10⁵ an O(n²) solution (10¹⁰) is too slow, but O(n log n) (~1.7·10⁶) is instant.', 'tip')}
   <h3>Best, average, worst & amortized</h3>
@@ -40,9 +40,9 @@ const bigO = {
   <p><b>Space complexity</b> uses the same notation for memory: extra arrays, hash maps and the recursion call stack all count.</p>`,
   mount(root) {
     const fns = [
-      ['O(1)', '#34d399', () => 1], ['O(log n)', '#22d3ee', (n) => Math.log2(Math.max(n, 1))], ['O(n)', '#60a5fa', (n) => n],
-      ['O(n log n)', '#a78bfa', (n) => n * Math.log2(Math.max(n, 1))], ['O(n²)', '#fbbf24', (n) => n * n],
-      ['O(2ⁿ)', '#fb7185', (n) => 2 ** n], ['O(n!)', '#f472b6', (n) => { let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; }],
+      ['O(1)', '#55966e', () => 1], ['O(log n)', '#3f929f', (n) => Math.log2(Math.max(n, 1))], ['O(n)', '#5b86bd', (n) => n],
+      ['O(n log n)', '#8372b0', (n) => n * Math.log2(Math.max(n, 1))], ['O(n²)', '#b8872f', (n) => n * n],
+      ['O(2ⁿ)', '#c25b50', (n) => 2 ** n], ['O(n!)', '#a2658f', (n) => { let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; }],
     ];
     const hidden = new Set();
     const cv = $('#bo-canvas', root), sl = $('#bo-slider', root), lg = $('#bo-log', root);
@@ -89,7 +89,7 @@ const bigO = {
 
 // ------------------------------------------------------------ OOP
 const oop = {
-  id: 'oop', section: 'basics', group: 'Programming paradigms', title: 'OOP: The Four Pillars', icon: '🧩', level: 'Beginner',
+  id: 'oop', section: 'basics', group: 'Programming paradigms', title: 'OOP: The Four Pillars', level: 'Beginner',
   tags: ['encapsulation', 'abstraction', 'inheritance', 'polymorphism', 'classes'],
   summary: 'Classes, objects, and the four pillars — each with a hands-on demo.',
   tldr: 'Object-Oriented Programming bundles <b>data</b> and the <b>behaviour</b> that works on it into objects. The four pillars — encapsulation, abstraction, inheritance and polymorphism — are tools for managing complexity.',
@@ -113,17 +113,17 @@ class Car:
 tesla = Car(ElectricEngine())
 mustang = Car(PetrolEngine())`, 'python')}
   ${cards([
-    ['Overloading', 'Same method name, different parameters — resolved at compile time (static polymorphism).', '🔀'],
-    ['Overriding', 'Subclass redefines a parent method — resolved at runtime (dynamic dispatch).', '🎭'],
-    ['Interface', 'A pure contract: “anything that can fly() ”. No state, just method signatures.', '📜'],
-    ['Abstract class', 'Partial blueprint: some methods implemented, some left abstract for children.', '🧱'],
+    ['Overloading', 'Same method name, different parameters — resolved at compile time (static polymorphism).'],
+    ['Overriding', 'Subclass redefines a parent method — resolved at runtime (dynamic dispatch).'],
+    ['Interface', 'A pure contract: “anything that can fly() ”. No state, just method signatures.'],
+    ['Abstract class', 'Partial blueprint: some methods implemented, some left abstract for children.'],
   ])}`,
   mount(root) {
     tabs($('#oop-tabs', root), [
-      { label: '🔒 Encapsulation', mount: (h) => {
+      { label: 'Encapsulation', mount: (h) => {
         let bal = 100; const log = [];
         h.innerHTML = `<p>Hide internal state; expose only safe operations. The balance is <b>private</b> — the only way to change it is through methods that enforce rules.</p>
-        <div class="split"><div class="viz-box"><div style="font-size:2.4rem">🏦</div><div class="stat"><b id="en-bal">$100</b><span>private balance 🔒</span></div>
+        <div class="split"><div class="viz-box"><div class="stat"><b id="en-bal">$100</b><span>private balance</span></div>
           <div class="row center"><button class="btn good" data-x="dep">deposit(50)</button><button class="btn" data-x="wd">withdraw(80)</button><button class="btn bad" data-x="hack">account.balance = -9999</button></div></div>
           <div><div class="log" id="en-log" style="height:200px"></div></div></div>
         ${codeBlock(`class BankAccount:
@@ -140,17 +140,17 @@ mustang = Car(PetrolEngine())`, 'python')}
         const out = (m, c) => { log.unshift(`<div class="${c}">${m}</div>`); $('#en-log', h).innerHTML = log.join(''); $('#en-bal', h).textContent = '$' + bal; };
         h.addEventListener('click', (e) => {
           const x = e.target.dataset.x;
-          if (x === 'dep') { bal += 50; out('✔ deposit(50) → balance validated & updated', 'ok'); }
-          if (x === 'wd') { if (bal >= 80) { bal -= 80; out('✔ withdraw(80) → ok', 'ok'); } else out('✘ withdraw(80) → ValueError: insufficient funds (rule enforced!)', 'err'); }
-          if (x === 'hack') out('✘ AttributeError: balance is private. Encapsulation protected the invariant “balance ≥ 0”.', 'err');
+          if (x === 'dep') { bal += 50; out('✓ deposit(50) → balance validated & updated', 'ok'); }
+          if (x === 'wd') { if (bal >= 80) { bal -= 80; out('✓ withdraw(80) → ok', 'ok'); } else out('✗ withdraw(80) → ValueError: insufficient funds (rule enforced!)', 'err'); }
+          if (x === 'hack') out('✗ AttributeError: balance is private. Encapsulation protected the invariant “balance ≥ 0”.', 'err');
         });
         out('Account created with $100', 'info');
       } },
-      { label: '🎛️ Abstraction', mount: (h) => {
+      { label: 'Abstraction', mount: (h) => {
         h.innerHTML = `<p>Expose <b>what</b> something does, hide <b>how</b>. You press <code>car.start()</code>; you don't orchestrate fuel injection.</p>
-        <div class="viz-box"><div class="row center"><button class="btn primary" id="ab-start">🔑 car.start()</button><label><input type="checkbox" id="ab-show"> peek under the hood</label></div>
+        <div class="viz-box"><div class="row center"><button class="btn primary" id="ab-start">car.start()</button><label><input type="checkbox" id="ab-show"> peek under the hood</label></div>
         <div id="ab-steps" class="log" style="max-width:520px"></div></div>`;
-        const steps = ['checkBattery()', 'engageStarterMotor()', 'primeFuelPump()', 'injectFuel(cylinders=4)', 'fireSparkPlugs()', 'monitorRPM()', '🚗 Engine running!'];
+        const steps = ['checkBattery()', 'engageStarterMotor()', 'primeFuelPump()', 'injectFuel(cylinders=4)', 'fireSparkPlugs()', 'monitorRPM()', 'Engine running!'];
         $('#ab-start', h).addEventListener('click', async () => {
           const box = $('#ab-steps', h); box.innerHTML = '';
           const show = $('#ab-show', h).checked;
@@ -162,7 +162,7 @@ mustang = Car(PetrolEngine())`, 'python')}
           if (!show) box.insertAdjacentHTML('beforeend', '<div class="muted">(6 private steps happened — tick “peek” to see them)</div>');
         });
       } },
-      { label: '🧬 Inheritance', mount: (h) => {
+      { label: 'Inheritance', mount: (h) => {
         const cls = {
           Animal: { p: null, own: ['name', 'eat()', 'sleep()', 'speak()'] },
           Dog: { p: 'Animal', own: ['speak() → "Woof"', 'fetch()'] },
@@ -192,9 +192,9 @@ mustang = Car(PetrolEngine())`, 'python')}
         $('#in-g', h).addEventListener('click', (e) => { const g = e.target.closest('.node'); if (g) draw(g.dataset.id); });
         draw('Parrot');
       } },
-      { label: '🎭 Polymorphism', mount: (h) => {
+      { label: 'Polymorphism', mount: (h) => {
         const shapes = [];
-        const defs = { Circle: { ic: '⚪', area: (s) => `π·r² = ${(Math.PI * s * s).toFixed(1)}` }, Square: { ic: '🟦', area: (s) => `s² = ${s * s}` }, Triangle: { ic: '🔺', area: (s) => `½·b·h = ${(0.5 * s * s).toFixed(1)}` } };
+        const defs = { Circle: { ic: '○', area: (s) => `π·r² = ${(Math.PI * s * s).toFixed(1)}` }, Square: { ic: '□', area: (s) => `s² = ${s * s}` }, Triangle: { ic: '△', area: (s) => `½·b·h = ${(0.5 * s * s).toFixed(1)}` } };
         h.innerHTML = `<p>One interface, many forms. The loop below calls <code>shape.area()</code> without knowing the concrete type — each object answers in its own way (<b>dynamic dispatch</b>).</p>
         <div class="row">${Object.keys(defs).map((k) => `<button class="btn" data-add="${k}">+ ${defs[k].ic} ${k}</button>`).join('')}<span class="spacer"></span><button class="btn primary" id="po-run">for s in shapes: s.area()</button></div>
         <div class="viz-box"><div id="po-shapes" class="row center" style="font-size:2rem;min-height:50px"></div><div class="log" id="po-log"></div></div>
@@ -249,7 +249,7 @@ function factFrames(n) {
     F.push({ st: st.map((x, i) => ({ ...x, c: i === st.length - 1 ? 'done' : '' })), line: 4, msg: `fact(${k}) receives ${val / k} and returns <b>${k} × ${val / k} = ${val}</b>. Pop!` });
     st.pop();
   }
-  F.push({ st: [], line: [], msg: `🎉 Result: <b>${n}! = ${val}</b>. Max stack depth was ${n} → O(n) space.` });
+  F.push({ st: [], line: [], msg: `Result: <b>${n}! = ${val}</b>. Max stack depth was ${n} → O(n) space.` });
   return F;
 }
 function fibFrames(n, memo) {
@@ -268,7 +268,7 @@ function fibFrames(n, memo) {
   const F = []; const state = {}; const badge = {};
   const snap = (msg) => F.push({ lay, st: { ...state }, badge: { ...badge }, msg, calls: Object.keys(state).length });
   (function run(x) {
-    state[x.id] = 'active'; snap(x.hit ? `f(${x.k}) is already in the memo → return <b>${x.v}</b> instantly ⚡` : `Call <b>f(${x.k})</b>`);
+    state[x.id] = 'active'; snap(x.hit ? `f(${x.k}) is already in the memo → return <b>${x.v}</b> instantly` : `Call <b>f(${x.k})</b>`);
     if (x.hit) { state[x.id] = 'path'; badge[x.id] = x.v; return; }
     for (const c of x.kids) { state[x.id] = 'frontier'; run(c); }
     state[x.id] = 'visited'; badge[x.id] = x.v;
@@ -278,26 +278,26 @@ function fibFrames(n, memo) {
   return F;
 }
 const recursion = {
-  id: 'recursion', section: 'basics', group: 'Thinking about cost', title: 'Recursion & the Call Stack', icon: '🪆', level: 'Beginner',
+  id: 'recursion', section: 'basics', group: 'Thinking about cost', title: 'Recursion & the Call Stack', level: 'Beginner',
   tags: ['call stack', 'base case', 'memoization', 'recursion tree'],
   summary: 'Functions that call themselves — visualised frame by frame.',
   tldr: 'A recursive function solves a problem by calling itself on a <b>smaller</b> version of the same problem, until it hits a <b>base case</b> it can answer directly. Every pending call waits on the <b>call stack</b>.',
   html: `
   <h3>The recipe</h3>
-  ${cards([['1. Base case', 'The smallest input you can answer immediately. Without it → infinite recursion → stack overflow.', '🛑'], ['2. Recursive case', 'Reduce the problem and trust the recursive call (the “leap of faith”).', '🪂'], ['3. Combine', 'Use the sub-result to build the answer for the current input.', '🧩']])}
+  ${cards([['1. Base case', 'The smallest input you can answer immediately. Without it → infinite recursion → stack overflow.'], ['2. Recursive case', 'Reduce the problem and trust the recursive call (the “leap of faith”).'], ['3. Combine', 'Use the sub-result to build the answer for the current input.']])}
   <div id="rec-tabs"></div>
   ${callout('<b>Recursion → Dynamic programming:</b> when the recursion tree has <i>overlapping subproblems</i> (the same call made many times), caching results — memoization — turns exponential time into polynomial. That is exactly what DP is. Toggle memo above and count the calls!', 'tip')}
   <h3>Recursion patterns you\'ll meet everywhere</h3>
-  ${cards([['Linear', 'factorial, sum of list, linked-list traversal', '➡️'], ['Tree / divide & conquer', 'merge sort, quick sort, tree traversals', '🌳'], ['Backtracking', 'subsets, permutations, N-Queens, sudoku', '↩️'], ['Mutual', 'isEven calls isOdd calls isEven…', '🔄'], ['Tail recursion', 'the recursive call is the very last action; some languages optimise it into a loop', '🐍']])}`,
+  ${cards([['Linear', 'factorial, sum of list, linked-list traversal'], ['Tree / divide & conquer', 'merge sort, quick sort, tree traversals'], ['Backtracking', 'subsets, permutations, N-Queens, sudoku'], ['Mutual', 'isEven calls isOdd calls isEven…'], ['Tail recursion', 'the recursive call is the very last action; some languages optimise it into a loop']])}`,
   mount(root) {
     tabs($('#rec-tabs', root), [
-      { label: '📚 Call stack — factorial', mount: (h) => {
+      { label: 'Call stack — factorial', mount: (h) => {
         h.innerHTML = `<div class="row"><label>n = <input type="number" id="fn" value="5" min="1" max="8"></label><button class="btn" id="fgo">Run</button></div><div id="fp"></div>`;
         const p = new Player($('#fp', h), { code: `def fact(n):\n    if n <= 1:\n        return 1\n    return n * fact(n - 1)`, render: (s, f) => { s.innerHTML = stackHTML(f.st.map((x) => x.t), { cls: Object.fromEntries(f.st.map((x, i) => [i, x.c])), label: 'call stack', empty: 'empty' }); }, height: 300 });
         const go = () => p.load(factFrames(clamp(+$('#fn', h).value || 5, 1, 8)));
         $('#fgo', h).addEventListener('click', go); go();
       } },
-      { label: '🌳 Recursion tree — fibonacci', mount: (h) => {
+      { label: 'Recursion tree — fibonacci', mount: (h) => {
         h.innerHTML = `<div class="row"><label>n = <input type="number" id="bn" value="5" min="1" max="7"></label><label><input type="checkbox" id="bm"> memoize</label><button class="btn" id="bgo">Run</button><span class="spacer"></span><span class="badge-pill" id="bcalls"></span></div><div id="bp"></div>`;
         const p = new Player($('#bp', h), {
           code: `def fib(n, memo={}):\n    if n < 2: return n\n    if n in memo: return memo[n]\n    memo[n] = fib(n-1) + fib(n-2)\n    return memo[n]`,
@@ -340,10 +340,10 @@ const memProg = [
   { line: 6, msg: '<code>q.x = 9</code> mutates the shared object — p sees the change too.', stack: [['a', '5'], ['b', '5'], ['p', '→ #A'], ['q', '→ #A']], heap: [['#A', 'Point{x:<b>9</b>, y:2}']], hot: '#A' },
   { line: 7, msg: '<code>b = 7</code> only changes b. a is still 5.', stack: [['a', '5'], ['b', '<b>7</b>'], ['p', '→ #A'], ['q', '→ #A']], heap: [['#A', 'Point{x:9, y:2}']] },
   { line: 8, msg: 'Prints <b>5 9</b>. When main returns its frame is popped; #A has no references left → the <b>garbage collector</b> frees it.', stack: [['a', '5'], ['b', '7'], ['p', '→ #A'], ['q', '→ #A']], heap: [['#A', 'Point{x:9, y:2}']] },
-  { line: [], msg: 'Frame popped. Heap object unreachable → collected. ♻️', stack: [], heap: [] },
+  { line: [], msg: 'Frame popped. Heap object unreachable → collected.', stack: [], heap: [] },
 ];
 const memory = {
-  id: 'memory', section: 'basics', group: 'How computers work', title: 'Memory: Stack vs Heap', icon: '🧠', level: 'Beginner',
+  id: 'memory', section: 'basics', group: 'How computers work', title: 'Memory: Stack vs Heap', level: 'Beginner',
   tags: ['references', 'value', 'garbage collection', 'pointers'],
   summary: 'Where your variables actually live — and why mutating a "copy" changes the original.',
   tldr: 'The <b>stack</b> holds function frames and small local values; it\'s fast and auto-cleaned when a function returns. The <b>heap</b> holds objects that outlive a single call; variables hold <b>references</b> to them.',
@@ -369,7 +369,7 @@ const memory = {
 
 // ------------------------------------------------------------ Bits
 const bits = {
-  id: 'bits', section: 'basics', group: 'How computers work', title: 'Bit Manipulation', icon: '💡', level: 'Intermediate',
+  id: 'bits', section: 'basics', group: 'How computers work', title: 'Bit Manipulation', level: 'Intermediate',
   tags: ['binary', 'xor', 'masks', 'shifts'],
   summary: 'Flip bits, combine them with AND/OR/XOR, and learn the classic tricks.',
   tldr: 'Every integer is a row of bits. Bitwise operators work on all bits at once in a single CPU instruction — perfect for flags, sets, parity and some surprisingly elegant interview tricks.',

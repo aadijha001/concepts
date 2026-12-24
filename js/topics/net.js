@@ -13,7 +13,7 @@ function seqSVG({ L = 'Client', R = 'Server', msgs, upto, stL = [], stR = [], w 
     const y1 = top + i * gap, y2 = y1 + gap - 12, r = m.dir === 'r';
     const x1 = r ? xl : xr, x2 = r ? xr : xl;
     s += `<line class="sq-m ${i === upto ? 'on' : ''} ${m.lost ? 'lost' : ''}" x1="${x1}" y1="${y1}" x2="${m.lost ? (x1 + x2) / 2 : x2}" y2="${m.lost ? (y1 + y2) / 2 : y2}" ${m.lost ? '' : 'marker-end="url(#sq-a)"'}/>`;
-    if (m.lost) s += `<text class="sq-x" x="${(x1 + x2) / 2 + 8}" y="${(y1 + y2) / 2 + 4}">✕</text>`;
+    if (m.lost) s += `<text class="sq-x" x="${(x1 + x2) / 2 + 8}" y="${(y1 + y2) / 2 + 4}">✗</text>`;
     s += `<text class="sq-l ${i === upto ? 'on' : ''}" x="${w / 2}" y="${(y1 + y2) / 2 - 6}">${esc(m.label)}</text>`;
     if (stL[i]) s += `<text class="sq-st" x="${xl - 10}" y="${y1 + 4}" text-anchor="end">${stL[i]}</text>`;
     if (stR[i]) s += `<text class="sq-st" x="${xr + 10}" y="${y2 + 4}" text-anchor="start">${stR[i]}</text>`;
@@ -33,14 +33,14 @@ const LAYERS = [
   ['Physical', 'Bits', 'cables, radio, hubs', 'Raw bits as signals'],
 ];
 const netModels = {
-  id: 'net-models', section: S, group: 'Foundations', title: 'OSI & TCP/IP Models', icon: '🧅', level: 'Beginner',
+  id: 'net-models', section: S, group: 'Foundations', title: 'OSI & TCP/IP Models', level: 'Beginner',
   tags: ['OSI', 'TCP/IP', 'encapsulation', 'PDU'],
   summary: 'The 7 OSI layers and 4 TCP/IP layers, and how data gets wrapped in headers on the way down.',
   tldr: 'Networking is split into <b>layers</b>, each using the one below. Going down the sender\'s stack every layer adds its own header (<b>encapsulation</b>); the receiver strips them going up. OSI has 7 layers (a teaching model); the Internet actually runs on the 4-layer <b>TCP/IP</b> model.',
   html: `<h3>Watch encapsulation</h3><div class="panel"><div id="osi-p"></div></div>
   ${table(['#', 'OSI layer', 'PDU', 'Examples', 'Job', 'TCP/IP layer'], LAYERS.map((l, i) => [7 - i, `<b>${l[0]}</b>`, l[1], l[2], l[3], ['Application', 'Application', 'Application', 'Transport', 'Internet', 'Link', 'Link'][i]]))}
   ${callout('<b>Mnemonic</b> (top → bottom): <b>A</b>ll <b>P</b>eople <b>S</b>eem <b>T</b>o <b>N</b>eed <b>D</b>ata <b>P</b>rocessing.', 'tip')}
-  ${cards([['Hub (L1)', 'Repeats bits to every port. One collision domain.', '🔌'], ['Switch (L2)', 'Forwards frames by MAC address using a learned table.', '🔀'], ['Router (L3)', 'Forwards packets between networks by IP address.', '🧭'], ['Gateway (L4–7)', 'Translates between different protocols.', '🚪'], ['Peer-to-peer communication', 'Each layer logically talks to the same layer on the other host.', '🤝'], ['Service access point', 'Where a layer offers its service to the layer above (e.g. a port).', '🔌']])}`,
+  ${cards([['Hub (L1)', 'Repeats bits to every port. One collision domain.'], ['Switch (L2)', 'Forwards frames by MAC address using a learned table.'], ['Router (L3)', 'Forwards packets between networks by IP address.'], ['Gateway (L4–7)', 'Translates between different protocols.'], ['Peer-to-peer communication', 'Each layer logically talks to the same layer on the other host.'], ['Service access point', 'Where a layer offers its service to the layer above (e.g. a port).']])}`,
   mount(root) {
     const pieces = (k) => {
       const p = [{ t: 'Data', c: 'd' }];
@@ -52,11 +52,11 @@ const netModels = {
     const F = [];
     for (let k = 0; k < 7; k++) F.push({ side: 'L', k, msg: `<b>${LAYERS[k][0]}</b> (sender): ${k === 3 ? 'adds a TCP header with ports & sequence numbers' : k === 4 ? 'adds an IP header with source/destination IP' : k === 5 ? 'adds MAC header + FCS trailer for error detection' : k === 6 ? 'turns the frame into bits on the wire' : LAYERS[k][3]} → PDU: <b>${LAYERS[k][1]}</b>` });
     F.push({ side: 'W', k: 6, msg: 'Bits travel across the medium (cable, fibre, radio)…' });
-    for (let k = 6; k >= 0; k--) F.push({ side: 'R', k, msg: `<b>${LAYERS[k][0]}</b> (receiver): ${k === 5 ? 'checks the FCS, strips MAC header' : k === 4 ? 'checks the IP is ours, strips IP header' : k === 3 ? 'uses the port to pick the right process, strips TCP header' : k === 0 ? 'the app receives the original data 🎉' : 'passes it up'}` });
+    for (let k = 6; k >= 0; k--) F.push({ side: 'R', k, msg: `<b>${LAYERS[k][0]}</b> (receiver): ${k === 5 ? 'checks the FCS, strips MAC header' : k === 4 ? 'checks the IP is ours, strips IP header' : k === 3 ? 'uses the port to pick the right process, strips TCP header' : k === 0 ? 'the app receives the original data' : 'passes it up'}` });
     new Player($('#osi-p', root), {
       render: (s, f) => {
         const col = (side) => `<div class="osi-col"><div class="osi-h">${side === 'L' ? 'Sender' : 'Receiver'}</div>${LAYERS.map((l, i) => `<div class="osi-l ${f.side === side && f.k === i ? 'on' : ''}"><b>${7 - i}</b> ${l[0]}</div>`).join('')}</div>`;
-        s.innerHTML = `<div class="osi">${col('L')}<div class="osi-mid"><div class="pdu-row">${pieces(f.k)}</div>${f.side === 'W' ? '<div class="wire">〰〰〰 ⚡ 〰〰〰</div>' : ''}</div>${col('R')}</div>`;
+        s.innerHTML = `<div class="osi">${col('L')}<div class="osi-mid"><div class="pdu-row">${pieces(f.k)}</div>${f.side === 'W' ? '<div class="wire">〰〰〰 〰〰〰</div>' : ''}</div>${col('R')}</div>`;
       }, height: 300,
     }).load(F);
   },
@@ -95,7 +95,7 @@ function encSVG(bits, lv) {
   return s + `<path class="enc-sig" d="${d}"/></svg>`;
 }
 const netPhysical = {
-  id: 'net-physical', section: S, group: 'Foundations', title: 'Physical Layer: Media, Encoding & Delay', icon: '〰️', level: 'Beginner',
+  id: 'net-physical', section: S, group: 'Foundations', title: 'Physical Layer: Media, Encoding & Delay', level: 'Beginner',
   tags: ['Manchester', 'bandwidth', 'propagation delay', 'topology'],
   summary: 'How bits become signals: line coding, transmission media, topologies, switching and the four kinds of delay.',
   tldr: 'The physical layer turns bits into signals. <b>Line coding</b> (NRZ, Manchester…) decides the signal shape. Every packet suffers <b>transmission delay</b> (L/R, pushing bits out) and <b>propagation delay</b> (d/s, travel time), plus queueing and processing.',
@@ -105,7 +105,7 @@ const netPhysical = {
   <div class="panel"><div class="row"><label>packet <input type="number" id="dl-L" value="1500" style="width:90px"> bytes</label><label>bandwidth <input type="number" id="dl-R" value="100" style="width:80px"> Mbps</label><label>distance <input type="number" id="dl-d" value="3000" style="width:90px"> km</label></div><div class="stat-row" id="dl-out"></div></div>
   ${table(['Delay', 'Formula', 'Depends on'], [['Transmission', 'L / R', 'packet length and link bandwidth'], ['Propagation', 'd / s (s ≈ 2×10⁸ m/s in copper/fibre)', 'distance'], ['Queueing', 'varies', 'congestion at the router'], ['Processing', 'μs', 'header checks, lookups']])}
   <h3>Media, topologies & switching</h3>
-  ${cards([['Twisted pair', 'Cheap copper (Cat5e/6). Twisting cancels interference. Up to 10 Gbps over 100 m.', '🧶'], ['Coaxial', 'Shielded copper core; cable TV / broadband.', '📺'], ['Optical fibre', 'Light by total internal reflection. Huge bandwidth, immune to EMI. Single-mode vs multi-mode.', '💡'], ['Wireless', 'Radio, microwave, infrared — shared medium, needs collision avoidance.', '📡'], ['Bus / Ring / Star / Mesh', 'Star is most common (via a switch). Full mesh needs n(n−1)/2 links.', '🕸️'], ['Circuit switching', 'Reserve a dedicated path first (old telephone). Guaranteed rate, wasteful when idle.', '📞'], ['Packet switching', 'Chop data into packets, each routed independently. Efficient, but delay varies.', '📦'], ['Multiplexing', 'Share one link: FDM (frequencies), TDM (time slots), WDM (light colours), CDM (codes).', '🎚️']])}
+  ${cards([['Twisted pair', 'Cheap copper (Cat5e/6). Twisting cancels interference. Up to 10 Gbps over 100 m.'], ['Coaxial', 'Shielded copper core; cable TV / broadband.'], ['Optical fibre', 'Light by total internal reflection. Huge bandwidth, immune to EMI. Single-mode vs multi-mode.'], ['Wireless', 'Radio, microwave, infrared — shared medium, needs collision avoidance.'], ['Bus / Ring / Star / Mesh', 'Star is most common (via a switch). Full mesh needs n(n−1)/2 links.'], ['Circuit switching', 'Reserve a dedicated path first (old telephone). Guaranteed rate, wasteful when idle.'], ['Packet switching', 'Chop data into packets, each routed independently. Efficient, but delay varies.'], ['Multiplexing', 'Share one link: FDM (frequencies), TDM (time slots), WDM (light colours), CDM (codes).']])}
   ${callout('<b>Nyquist & Shannon:</b> a noiseless channel of bandwidth B with L levels carries at most 2B·log₂L bps. A noisy channel is capped at <b>C = B·log₂(1 + SNR)</b> no matter how clever the coding.', 'info')}`,
   mount(root) {
     const enc = () => {
@@ -139,7 +139,7 @@ const netPhysical = {
 
 // ============================================================ 3. Error detection & correction
 const errorDet = {
-  id: 'error-detection', section: S, group: 'Data Link Layer', title: 'Error Detection & Correction (CRC, Hamming)', icon: '🛡️', level: 'Intermediate',
+  id: 'error-detection', section: S, group: 'Data Link Layer', title: 'Error Detection & Correction (CRC, Hamming)', level: 'Intermediate',
   tags: ['parity', 'CRC', 'Hamming code', 'checksum'],
   summary: 'Parity, checksums, CRC long division and Hamming codes that can find and fix a flipped bit.',
   tldr: 'Add redundant bits so the receiver can spot (or fix) corrupted bits. <b>Parity</b> catches odd numbers of flips; the <b>Internet checksum</b> adds 16-bit words; <b>CRC</b> divides by a generator polynomial and catches burst errors; <b>Hamming codes</b> locate a single flipped bit so it can be corrected.',
@@ -177,7 +177,7 @@ const errorDet = {
       const cell = (arr, k, cls = '') => `<div class="hm-c ${[1, 2, 4].includes(k) ? 'par' : ''} ${cls}" data-p="${k}"><b>${arr[k]}</b><small>${[1, 2, 4].includes(k) ? `p${k}` : `d${[3, 5, 6, 7].indexOf(k) + 1}`} · ${k}</small></div>`;
       $('#hm-out', root).innerHTML = `<div class="row"><b style="width:90px">sent</b>${[1, 2, 3, 4, 5, 6, 7].map((k) => cell(c, k)).join('')}</div>
         <div class="row"><b style="width:90px">received</b>${[1, 2, 3, 4, 5, 6, 7].map((k) => cell(rx, k, `click ${k === flip ? 'bad' : ''}`)).join('')}</div>
-        <p class="center">syndrome s₄s₂s₁ = <b class="mono">${s4}${s2}${s1}</b> = ${syn} → ${syn ? `<span class="badge-pill warn">error at position ${syn}</span> → flip it back ✔` : '<span class="badge-pill good">no error</span>'}</p>
+        <p class="center">syndrome s₄s₂s₁ = <b class="mono">${s4}${s2}${s1}</b> = ${syn} → ${syn ? `<span class="badge-pill warn">error at position ${syn}</span> → flip it back ✓` : '<span class="badge-pill good">no error</span>'}</p>
         <p class="muted small center">p1 checks 1,3,5,7 · p2 checks 2,3,6,7 · p4 checks 4,5,6,7 (even parity)</p>`;
     };
     $('#hm-d', root).addEventListener('click', (e) => { const b = e.target.closest('[data-di]'); if (b) { data[b.dataset.di] ^= 1; hm(); } });
@@ -225,8 +225,8 @@ function simARQ(proto, N, W, lostSet, D = 3, T = 9) {
     // timeouts
     for (let s = base; s < Math.min(next, N); s++) {
       if (!acked[s] && sentAt[s] != null && t - sentAt[s] >= T) {
-        if (proto === 'sr') { if (!rq.includes(s)) rq.push(s); sentAt[s] = null; L.push(`⏰ timeout F${s} → resend only F${s}`); }
-        else { L.push(`⏰ timeout F${s} → go back and resend F${s}…F${next - 1}`); for (let i = s; i < next; i++) sentAt[i] = null; next = s; break; }
+        if (proto === 'sr') { if (!rq.includes(s)) rq.push(s); sentAt[s] = null; L.push(`timeout F${s} → resend only F${s}`); }
+        else { L.push(`timeout F${s} → go back and resend F${s}…F${next - 1}`); for (let i = s; i < next; i++) sentAt[i] = null; next = s; break; }
       }
     }
     if (next < base) next = base;
@@ -248,13 +248,13 @@ function arqSVG(ev, tick, W_) {
     const d = e.k === 'data', x1 = d ? xl : xr, x2 = d ? xr : xl, y1 = top + e.t0 * dy, frac = Math.min(1, (tick - e.t0) / (e.t1 - e.t0)), f = e.lost ? Math.min(frac, 0.5) : frac;
     const ex = x1 + (x2 - x1) * f, ey = y1 + (e.t1 - e.t0) * dy * f;
     s += `<line class="arq ${d ? 'data' : 'ack'} ${e.lost ? 'lost' : ''}" x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}"/>`;
-    if (e.lost && frac >= 0.5) s += `<text class="sq-x" x="${ex}" y="${ey + 4}">✕</text>`;
+    if (e.lost && frac >= 0.5) s += `<text class="sq-x" x="${ex}" y="${ey + 4}">✗</text>`;
     s += `<text class="arq-t ${d ? 'data' : 'ack'}" x="${d ? x1 - 8 : x1 + 8}" y="${y1 + 4}" text-anchor="${d ? 'end' : 'start'}">${d ? `F${e.seq}` : `ACK${e.n}`}</text>`;
   }
   return s + '</svg>';
 }
 const arq = {
-  id: 'arq', section: S, group: 'Data Link Layer', title: 'Flow Control: Stop-and-Wait, Go-Back-N, Selective Repeat', icon: '🔁', level: 'Intermediate',
+  id: 'arq', section: S, group: 'Data Link Layer', title: 'Flow Control: Stop-and-Wait, Go-Back-N, Selective Repeat', level: 'Intermediate',
   tags: ['ARQ', 'sliding window', 'GBN', 'SR'],
   summary: 'How senders recover from lost frames: ACKs, timeouts and sliding windows, simulated side by side.',
   tldr: '<b>ARQ</b> (automatic repeat request) resends frames that are not acknowledged in time. <b>Stop-and-Wait</b> sends one frame at a time. <b>Go-Back-N</b> keeps up to N unACKed frames and, on a loss, resends everything from the lost one. <b>Selective Repeat</b> buffers out-of-order frames and resends only the lost one.',
@@ -264,7 +264,7 @@ const arq = {
     <div id="arq-p"></div></div>
   ${table(['', 'Stop-and-Wait', 'Go-Back-N', 'Selective Repeat'], [['sender window', '1', 'N', 'N'], ['receiver window', '1', '1 (in-order only)', 'N (buffers)'], ['on loss resend', 'that frame', 'that frame and all after it', 'only that frame'], ['ACKs', 'per frame', 'cumulative', 'individual'], ['max window with m-bit seq #', '1 (seq 0/1)', '2ᵐ − 1', '2ᵐ⁻¹'], ['efficiency', 'low on long links', 'good; waste on loss', 'best; more complex']])}
   ${callout('<b>Efficiency:</b> with a = propagation / transmission delay, Stop-and-Wait achieves 1 / (1 + 2a). A sliding window of size W achieves min(1, W / (1 + 2a)) — so pick W ≥ 1 + 2a to keep the pipe full.', 'info')}
-  ${cards([['Piggybacking', 'Carry the ACK inside a data frame going the other way to save frames.', '🐷'], ['Framing', 'Mark frame boundaries: character count, byte stuffing (FLAG/ESC), or bit stuffing (insert 0 after five 1s in HDLC).', '🧱'], ['HDLC / PPP', 'Classic data-link protocols that use these ideas.', '🔗']])}`,
+  ${cards([['Piggybacking', 'Carry the ACK inside a data frame going the other way to save frames.'], ['Framing', 'Mark frame boundaries: character count, byte stuffing (FLAG/ESC), or bit stuffing (insert 0 after five 1s in HDLC).'], ['HDLC / PPP', 'Classic data-link protocols that use these ideas.']])}`,
   mount(root) {
     const p = new Player($('#arq-p', root), { render: (s, f) => { s.innerHTML = arqSVG(f.ev, f.t); }, height: 260 });
     const run = () => {
@@ -295,7 +295,7 @@ const arq = {
 
 // ============================================================ 5. MAC
 const mac = {
-  id: 'mac', section: S, group: 'Data Link Layer', title: 'Multiple Access: ALOHA, CSMA/CD, Ethernet', icon: '📣', level: 'Intermediate',
+  id: 'mac', section: S, group: 'Data Link Layer', title: 'Multiple Access: ALOHA, CSMA/CD, Ethernet', level: 'Intermediate',
   tags: ['ALOHA', 'CSMA/CD', 'CSMA/CA', 'Ethernet'],
   summary: 'How many stations share one channel without talking over each other: ALOHA, CSMA, backoff and Ethernet.',
   tldr: 'When stations share a medium, a <b>MAC protocol</b> decides who transmits. <b>ALOHA</b> just sends (max 18% throughput); <b>slotted ALOHA</b> doubles that to 37%. <b>CSMA</b> listens first; Ethernet adds <b>collision detection</b> with binary exponential backoff, Wi-Fi uses <b>collision avoidance</b>.',
@@ -304,7 +304,7 @@ const mac = {
   <h3>Slotted ALOHA in action</h3>
   <div class="panel"><div class="row"><label>stations <input type="number" id="sa-n" value="6" min="2" max="20"></label><label>p (send prob.) <input type="number" id="sa-p" value="0.17" step="0.01" min="0.01" max="1" style="width:70px"></label><button class="btn primary" id="sa-go">Run 60 slots</button></div><div id="sa-out"></div></div>
   ${table(['Protocol', 'Idea', 'Max throughput'], [['Pure ALOHA', 'send whenever; vulnerable for 2 frame times', '1/(2e) ≈ 18.4% at G = 0.5'], ['Slotted ALOHA', 'send only at slot boundaries', '1/e ≈ 36.8% at G = 1'], ['CSMA (1-/non-/p-persistent)', 'listen before talking', 'higher; depends on propagation delay'], ['CSMA/CD (Ethernet)', 'stop when a collision is heard, jam, back off', 'near 100% on short LANs'], ['CSMA/CA (Wi-Fi)', 'wait IFS + random backoff, optional RTS/CTS', 'avoids hidden-terminal collisions'], ['Token passing', 'only the token holder sends', 'no collisions, deterministic']])}
-  ${cards([['Binary exponential backoff', 'After the k-th collision, wait a random number of slots in [0, 2^min(k,10) − 1]. Give up after 16.', '🎲'], ['Minimum frame size', 'Frame time ≥ 2 × propagation delay so a sender can still hear a collision: 64 bytes in classic Ethernet.', '📏'], ['Ethernet frame', 'Preamble · dest MAC · src MAC · type · payload 46–1500 B · CRC-32.', '🧾'], ['MAC address', '48-bit hardware address; first 24 bits identify the vendor (OUI).', '🏷️'], ['Switch learning', 'A switch records which port each source MAC came from and forwards only there.', '🧠'], ['VLAN & STP', 'VLANs split one switch into logical LANs; Spanning Tree Protocol removes loops.', '🌲']])}`,
+  ${cards([['Binary exponential backoff', 'After the k-th collision, wait a random number of slots in [0, 2^min(k,10) − 1]. Give up after 16.'], ['Minimum frame size', 'Frame time ≥ 2 × propagation delay so a sender can still hear a collision: 64 bytes in classic Ethernet.'], ['Ethernet frame', 'Preamble · dest MAC · src MAC · type · payload 46–1500 B · CRC-32.'], ['MAC address', '48-bit hardware address; first 24 bits identify the vendor (OUI).'], ['Switch learning', 'A switch records which port each source MAC came from and forwards only there.'], ['VLAN & STP', 'VLANs split one switch into logical LANs; Spanning Tree Protocol removes loops.']])}`,
   mount(root) {
     const chart = () => {
       const G = +$('#al-g', root).value / 100; $('#al-gv', root).textContent = G.toFixed(2);
@@ -322,7 +322,7 @@ const mac = {
       const n = +$('#sa-n', root).value || 6, p = +$('#sa-p', root).value || 0.1; let ok = 0, col = 0, idle = 0; const slots = [];
       for (let t = 0; t < 60; t++) { const k = [...Array(n)].filter(() => Math.random() < p).length; slots.push(k); k === 1 ? ok++ : k ? col++ : idle++; }
       $('#sa-out', root).innerHTML = `<div class="slots">${slots.map((k) => `<span class="slot s${Math.min(k, 2)}" title="${k} sender(s)">${k || ''}</span>`).join('')}</div>
-        <div class="stat-row"><div class="stat"><b>${ok}</b><span>✅ success</span></div><div class="stat"><b>${col}</b><span>💥 collision</span></div><div class="stat"><b>${idle}</b><span>idle</span></div><div class="stat"><b>${((ok / 60) * 100).toFixed(0)}%</b><span>measured</span></div><div class="stat"><b>${(n * p * (1 - p) ** (n - 1) * 100).toFixed(0)}%</b><span>theory N·p(1−p)ᴺ⁻¹</span></div></div>
+        <div class="stat-row"><div class="stat"><b>${ok}</b><span>✓ success</span></div><div class="stat"><b>${col}</b><span>collision</span></div><div class="stat"><b>${idle}</b><span>idle</span></div><div class="stat"><b>${((ok / 60) * 100).toFixed(0)}%</b><span>measured</span></div><div class="stat"><b>${(n * p * (1 - p) ** (n - 1) * 100).toFixed(0)}%</b><span>theory N·p(1−p)ᴺ⁻¹</span></div></div>
         <p class="muted small center">Best p is 1/N = ${(1 / n).toFixed(2)}.</p>`;
     };
     $('#sa-go', root).addEventListener('click', sim); sim();
@@ -346,14 +346,14 @@ const mac = {
 const ip2n = (s) => { const p = s.trim().split('.').map(Number); if (p.length !== 4 || p.some((x) => !(x >= 0 && x <= 255))) return null; return ((p[0] << 24) >>> 0) + (p[1] << 16) + (p[2] << 8) + p[3]; };
 const n2ip = (n) => [n >>> 24, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.');
 const ipSubnet = {
-  id: 'ip-subnet', section: S, group: 'Network Layer', title: 'IP Addressing, Subnetting & CIDR', icon: '🏠', level: 'Intermediate',
+  id: 'ip-subnet', section: S, group: 'Network Layer', title: 'IP Addressing, Subnetting & CIDR', level: 'Intermediate',
   tags: ['IPv4', 'CIDR', 'subnet mask', 'NAT'],
   summary: 'IPv4 addresses, classes, subnet masks and CIDR — with a calculator that shows the bits.',
   tldr: 'An IPv4 address is 32 bits, written as four bytes. A <b>prefix /n</b> (subnet mask) says the first n bits are the <b>network</b> and the rest are the <b>host</b>. Hosts in a /n = 2³²⁻ⁿ − 2 (network and broadcast addresses are reserved).',
   html: `<h3>Subnet calculator</h3>
   <div class="panel"><div class="row"><input id="ip-a" class="mono" value="192.168.10.77" style="width:150px"> / <input type="number" id="ip-p" value="26" min="0" max="32"><label>borrow <input type="number" id="ip-k" value="2" min="0" max="6"> bits to subnet</label></div><div id="ip-out"></div></div>
   ${table(['Class', 'First bits', 'Range', 'Default mask', 'Use'], [['A', '0', '1.0.0.0 – 126.255.255.255', '/8', 'huge networks'], ['B', '10', '128.0.0.0 – 191.255.255.255', '/16', 'medium'], ['C', '110', '192.0.0.0 – 223.255.255.255', '/24', 'small'], ['D', '1110', '224.0.0.0 – 239.255.255.255', '—', 'multicast'], ['E', '1111', '240.0.0.0 – 255.255.255.255', '—', 'reserved']])}
-  ${cards([['CIDR', 'Classless addressing: any prefix length. Enables route aggregation (supernetting).', '🧮'], ['Private ranges', '10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 — not routed on the Internet.', '🔒'], ['NAT', 'A router rewrites private source IPs/ports to its one public IP.', '🎭'], ['ARP', 'Asks "who has IP X?" on the LAN and caches the MAC reply.', '📢'], ['ICMP', 'Error and diagnostic messages: ping (echo), traceroute (TTL exceeded).', '🩺'], ['DHCP', 'Hands out IP, mask, gateway and DNS automatically.', '🎁'], ['IPv6', '128-bit addresses (2001:db8::1), no NAT needed, simplified header, no broadcast.', '6️⃣'], ['Fragmentation', 'IPv4 routers split packets larger than the MTU; offset field reassembles them.', '🧩']])}`,
+  ${cards([['CIDR', 'Classless addressing: any prefix length. Enables route aggregation (supernetting).'], ['Private ranges', '10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 — not routed on the Internet.'], ['NAT', 'A router rewrites private source IPs/ports to its one public IP.'], ['ARP', 'Asks "who has IP X?" on the LAN and caches the MAC reply.'], ['ICMP', 'Error and diagnostic messages: ping (echo), traceroute (TTL exceeded).'], ['DHCP', 'Hands out IP, mask, gateway and DNS automatically.'], ['IPv6', '128-bit addresses (2001:db8::1), no NAT needed, simplified header, no broadcast.'], ['Fragmentation', 'IPv4 routers split packets larger than the MTU; offset field reassembles them.']])}`,
   mount(root) {
     const draw = () => {
       const ip = ip2n($('#ip-a', root).value), p = Math.max(0, Math.min(32, +$('#ip-p', root).value)), k = Math.max(0, Math.min(6, +$('#ip-k', root).value || 0));
@@ -418,14 +418,14 @@ function dvRounds(nodes, edges, poison, init = null, maxR = 20) {
   return out;
 }
 const routing = {
-  id: 'routing', section: S, group: 'Network Layer', title: 'Routing: Distance Vector & Link State', icon: '🧭', level: 'Advanced',
+  id: 'routing', section: S, group: 'Network Layer', title: 'Routing: Distance Vector & Link State', level: 'Advanced',
   tags: ['RIP', 'OSPF', 'BGP', 'count to infinity'],
   summary: 'How routers build forwarding tables: Bellman-Ford distance vectors, Dijkstra link state, and why counting to infinity happens.',
   tldr: '<b>Distance vector</b> (RIP): each router tells its neighbours its distance to every destination and updates with Bellman-Ford, D(x,y) = min over neighbours v of c(x,v) + D(v,y). <b>Link state</b> (OSPF): every router floods its links, so all know the full map and run Dijkstra. Between ISPs, <b>BGP</b> uses path vectors and policy.',
   html: `<h3>Distance-vector rounds</h3>
   <div id="rt-tabs"></div>
   ${table(['', 'Distance vector', 'Link state'], [['knows', 'only neighbours\' vectors', 'the whole topology'], ['algorithm', 'Bellman-Ford (distributed)', 'Dijkstra (local)'], ['messages', 'vector to neighbours, periodically', 'link-state packets flooded to all'], ['convergence', 'slow; count-to-infinity', 'fast'], ['examples', 'RIP (max 15 hops)', 'OSPF, IS-IS']])}
-  ${cards([['Split horizon / poison reverse', 'Do not advertise a route back to the neighbour you learned it from (or advertise it as ∞).', '☠️'], ['Intra- vs inter-domain', 'RIP/OSPF inside an autonomous system; BGP between ASes.', '🏢'], ['BGP', 'Path-vector protocol: routes carry the full AS path; chosen by policy, not just cost.', '🌍'], ['Longest prefix match', 'Forwarding picks the most specific matching route: /24 beats /16.', '🎯'], ['Static vs dynamic routing', 'Hand-configured routes vs routes learned from a protocol.', '⚙️'], ['Hierarchical routing', 'OSPF areas and ASes keep tables small.', '🗂️']])}`,
+  ${cards([['Split horizon / poison reverse', 'Do not advertise a route back to the neighbour you learned it from (or advertise it as ∞).'], ['Intra- vs inter-domain', 'RIP/OSPF inside an autonomous system; BGP between ASes.'], ['BGP', 'Path-vector protocol: routes carry the full AS path; chosen by policy, not just cost.'], ['Longest prefix match', 'Forwarding picks the most specific matching route: /24 beats /16.'], ['Static vs dynamic routing', 'Hand-configured routes vs routes learned from a protocol.'], ['Hierarchical routing', 'OSPF areas and ASes keep tables small.']])}`,
   mount(root) {
     const mk = (nodes, edges, initFn, note) => (el) => {
       el.innerHTML = `<div class="row"><label><input type="checkbox" class="rt-poison"> poison reverse</label><span class="muted small">${note}</span></div><div class="rt-p"></div>`;
@@ -435,7 +435,7 @@ const routing = {
         new Player($('.rt-p', el), {
           render: (s, f) => {
             const tbl = gridHTML(ids.length, ids.length, (r, c) => { const [d, h] = f.V[ids[r]][ids[c]]; return { cls: f.changed.includes(`${ids[r]}${ids[c]}`) ? 'active' : d >= 16 ? 'dim' : '', txt: d >= 16 ? '∞' : `${d}<sub>${h}</sub>` }; }, { rowHead: ids.map((x) => `${x}'s table`), colHead: ids.map((x) => `to ${x}`) });
-            s.innerHTML = `<div class="rt-wrap">${graphSVG({ nodes, edges: edges.map(([u, v, w]) => ({ u, v, w })).concat(broken ? [{ u: broken[0], v: broken[1], w: '✕' }] : []), edgeCls: broken ? { [`${broken[0]}-${broken[1]}`]: 'bad' } : {}, w: 640, h: 250 })}<div>${tbl}<div class="muted small center">cell = cost<sub>next hop</sub></div></div></div>`;
+            s.innerHTML = `<div class="rt-wrap">${graphSVG({ nodes, edges: edges.map(([u, v, w]) => ({ u, v, w })).concat(broken ? [{ u: broken[0], v: broken[1], w: '✗' }] : []), edgeCls: broken ? { [`${broken[0]}-${broken[1]}`]: 'bad' } : {}, w: 640, h: 250 })}<div>${tbl}<div class="muted small center">cell = cost<sub>next hop</sub></div></div></div>`;
           }, height: 300,
         }).load(R.map((x, i) => ({ ...x, msg: i === 0 ? (broken ? `Link ${broken[0]}–${broken[1]} just failed. Tables still hold the old routes.` : 'Round 0: each router only knows its direct links.') : x.changed.length ? `Round ${i}: every router recomputes min(c(x,v) + Dᵥ(y)). <b>${x.changed.length}</b> entries changed.` : `Round ${i}: nothing changed — <b>converged</b>.` })));
       };
@@ -464,14 +464,14 @@ const routing = {
 
 // ============================================================ 8. TCP & UDP
 const tcpUdp = {
-  id: 'tcp-udp', section: S, group: 'Transport Layer', title: 'TCP vs UDP, Handshakes & Ports', icon: '🤝', level: 'Intermediate',
+  id: 'tcp-udp', section: S, group: 'Transport Layer', title: 'TCP vs UDP, Handshakes & Ports', level: 'Intermediate',
   tags: ['3-way handshake', 'ports', 'segment', 'TIME_WAIT'],
   summary: 'Reliable byte streams vs fire-and-forget datagrams; the 3-way handshake, sequence numbers and connection teardown.',
   tldr: '<b>TCP</b> is connection-oriented: a <b>3-way handshake</b> (SYN, SYN-ACK, ACK) sets up sequence numbers, then it gives reliable, ordered, flow- and congestion-controlled delivery. <b>UDP</b> just sends datagrams: no connection, no guarantees, tiny 8-byte header — ideal for real-time traffic and DNS.',
   html: `<h3>A TCP connection, start to finish</h3><div class="panel"><div id="tcp-p"></div></div>
   ${table(['', 'TCP', 'UDP'], [['connection', 'yes (handshake)', 'no'], ['reliability', 'ACKs, retransmission', 'none'], ['ordering', 'in-order byte stream', 'datagrams may reorder'], ['flow / congestion control', 'yes / yes', 'no / no'], ['header', '20–60 bytes', '8 bytes'], ['used by', 'HTTP/1–2, SMTP, SSH, FTP', 'DNS, VoIP, games, video, QUIC (HTTP/3)']])}
   ${table(['Port', 'Service'], [['20/21', 'FTP data / control'], ['22', 'SSH'], ['23', 'Telnet'], ['25', 'SMTP'], ['53', 'DNS'], ['67/68', 'DHCP'], ['80 / 443', 'HTTP / HTTPS'], ['110 / 143', 'POP3 / IMAP']])}
-  ${cards([['Socket', 'An endpoint: (IP, port). A TCP connection is identified by the 4-tuple.', '🔌'], ['Sequence number', 'Byte offset of the segment\'s first byte; random initial value (ISN).', '🔢'], ['Cumulative ACK', 'ACK n = "I have everything before byte n".', '✅'], ['Flow control', 'Receiver advertises its free buffer (rwnd); the sender never sends more than that.', '🚰'], ['Fast retransmit', '3 duplicate ACKs → resend immediately, without waiting for the timeout.', '⚡'], ['SYN flood', 'Attack that leaves many half-open connections; mitigated by SYN cookies.', '🌊']])}`,
+  ${cards([['Socket', 'An endpoint: (IP, port). A TCP connection is identified by the 4-tuple.'], ['Sequence number', 'Byte offset of the segment\'s first byte; random initial value (ISN).'], ['Cumulative ACK', 'ACK n = "I have everything before byte n".', '✓'], ['Flow control', 'Receiver advertises its free buffer (rwnd); the sender never sends more than that.'], ['Fast retransmit', '3 duplicate ACKs → resend immediately, without waiting for the timeout.'], ['SYN flood', 'Attack that leaves many half-open connections; mitigated by SYN cookies.']])}`,
   mount(root) {
     seqPlayer($('#tcp-p', root), {
       msgs: [
@@ -518,7 +518,7 @@ function cwndSim(variant, ss0, events, R = 30) {
   return pts;
 }
 const congestion = {
-  id: 'congestion', section: S, group: 'Transport Layer', title: 'TCP Congestion Control', icon: '🚦', level: 'Advanced',
+  id: 'congestion', section: S, group: 'Transport Layer', title: 'TCP Congestion Control', level: 'Advanced',
   tags: ['slow start', 'AIMD', 'Tahoe', 'Reno'],
   summary: 'Slow start, congestion avoidance, fast retransmit and fast recovery — plotted RTT by RTT.',
   tldr: 'TCP limits how much is in flight with a <b>congestion window (cwnd)</b>. <b>Slow start</b> doubles cwnd each RTT until <b>ssthresh</b>; then <b>congestion avoidance</b> adds 1 per RTT (additive increase). On loss, ssthresh = cwnd/2 (multiplicative decrease). <b>Tahoe</b> always restarts at 1; <b>Reno</b> resumes from ssthresh after 3 duplicate ACKs.',
@@ -526,7 +526,7 @@ const congestion = {
   <div class="panel"><div class="row"><label>initial ssthresh <input type="number" id="cg-ss" value="16" min="2" max="64"></label><label>loss events <input id="cg-ev" value="D@10, T@20" class="mono" style="width:140px"></label><span class="muted small">D = 3 dup ACKs, T = timeout, @ = RTT</span></div><div id="cg-chart" class="center"></div></div>
   ${table(['Event', 'Tahoe', 'Reno'], [['cwnd < ssthresh', 'slow start: cwnd ×2 per RTT', 'same'], ['cwnd ≥ ssthresh', 'congestion avoidance: +1 MSS per RTT', 'same'], ['3 duplicate ACKs', 'ssthresh = cwnd/2, cwnd = 1', 'ssthresh = cwnd/2, cwnd = ssthresh (fast recovery)'], ['timeout', 'ssthresh = cwnd/2, cwnd = 1', 'same']])}
   ${callout('<b>Effective window</b> = min(cwnd, rwnd). Congestion control protects the <i>network</i>; flow control protects the <i>receiver</i>.', 'info')}
-  ${cards([['AIMD', 'Additive increase, multiplicative decrease — converges to a fair share between flows.', '📈'], ['CUBIC', 'Linux default: cwnd grows as a cubic function of time since the last loss.', '🧊'], ['BBR', 'Google\'s model-based approach: estimates bottleneck bandwidth and RTT instead of reacting to loss.', '🏎️'], ['RED / ECN', 'Routers drop or mark packets early to signal congestion before queues overflow.', '🚩']])}`,
+  ${cards([['AIMD', 'Additive increase, multiplicative decrease — converges to a fair share between flows.'], ['CUBIC', 'Linux default: cwnd grows as a cubic function of time since the last loss.'], ['BBR', 'Google\'s model-based approach: estimates bottleneck bandwidth and RTT instead of reacting to loss.'], ['RED / ECN', 'Routers drop or mark packets early to signal congestion before queues overflow.']])}`,
   mount(root) {
     const draw = () => {
       const ss0 = +$('#cg-ss', root).value || 16, ev = {}; for (const m of $('#cg-ev', root).value.matchAll(/([DT])\s*@\s*(\d+)/gi)) ev[+m[2]] = m[1].toUpperCase();
@@ -535,7 +535,7 @@ const congestion = {
       const line = (pts, k = 'cw') => pts.map((p, i) => `${i ? 'L' : 'M'} ${X(p.t)} ${Y(p[k])}`).join(' ');
       $('#cg-chart', root).innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}"><line class="ax" x1="40" y1="${H - 30}" x2="${W - 20}" y2="${H - 30}"/><line class="ax" x1="40" y1="10" x2="40" y2="${H - 30}"/>
         ${[5, 10, 15, 20, 25, 30].map((t) => `<text class="tk" x="${X(t)}" y="${H - 12}">${t}</text>`).join('')}${[...Array(5)].map((_, i) => { const v = Math.round(((i + 1) * max) / 5); return `<text class="tk" x="22" y="${Y(v) + 4}">${v}</text><line class="gl" x1="40" x2="${W - 20}" y1="${Y(v)}" y2="${Y(v)}"/>`; }).join('')}
-        ${Object.entries(ev).map(([t, k]) => `<line class="cur" x1="${X(+t)}" x2="${X(+t)}" y1="10" y2="${H - 30}"/><text class="tk" x="${X(+t)}" y="20">${k === 'T' ? '⏰' : '3×dup'}</text>`).join('')}
+        ${Object.entries(ev).map(([t, k]) => `<line class="cur" x1="${X(+t)}" x2="${X(+t)}" y1="10" y2="${H - 30}"/><text class="tk" x="${X(+t)}" y="20">${k === 'T' ? 'timeout' : '3×dup'}</text>`).join('')}
         <path class="c3" d="${line(B, 'ss')}" stroke-dasharray="4 4"/><path class="c2" d="${line(A)}"/><path class="c1" d="${line(B)}"/>
         ${B.map((p) => `<circle class="c1" cx="${X(p.t)}" cy="${Y(p.cw)}" r="3"/>`).join('')}
         <text class="lg c1" x="60" y="30">Reno</text><text class="lg c2" x="60" y="48">Tahoe</text><text class="lg c3" x="60" y="66">ssthresh (Reno)</text><text class="tk" x="${W / 2}" y="${H}">transmission round (RTT)</text></svg>`;
@@ -559,17 +559,17 @@ const congestion = {
 
 // ============================================================ 10. Application layer
 const appLayer = {
-  id: 'app-layer', section: S, group: 'Application & Security', title: 'Application Layer: DNS, HTTP, DHCP, Email', icon: '🌐', level: 'Beginner',
+  id: 'app-layer', section: S, group: 'Application & Security', title: 'Application Layer: DNS, HTTP, DHCP, Email', level: 'Beginner',
   tags: ['DNS', 'HTTP', 'DHCP', 'SMTP'],
   summary: 'The protocols you use every day: name resolution, the web, automatic addressing and email.',
   tldr: '<b>DNS</b> turns names into IPs via root → TLD → authoritative servers. <b>HTTP</b> is request/response over TCP (or QUIC). <b>DHCP</b> hands out addresses in four steps (DORA). Email is pushed with <b>SMTP</b> and fetched with <b>POP3</b> or <b>IMAP</b>.',
   html: `<div id="app-tabs"></div>
   ${table(['HTTP version', 'Key idea'], [['HTTP/1.0', 'one request per TCP connection'], ['HTTP/1.1', 'persistent connections, pipelining, Host header'], ['HTTP/2', 'binary framing, many streams multiplexed on one connection, header compression'], ['HTTP/3', 'runs over QUIC (UDP), no head-of-line blocking, faster setup']])}
   ${table(['Status', 'Meaning'], [['1xx', 'informational'], ['200 OK, 201 Created, 204 No Content', 'success'], ['301 / 302 / 304', 'moved permanently / found / not modified (use cache)'], ['400 / 401 / 403 / 404', 'bad request / unauthenticated / forbidden / not found'], ['500 / 502 / 503', 'server error / bad gateway / unavailable']])}
-  ${cards([['DNS records', 'A (IPv4), AAAA (IPv6), CNAME (alias), MX (mail), NS (name server), TXT.', '📇'], ['Recursive vs iterative', 'The resolver does the legwork (recursive for the client); root/TLD reply with referrals (iterative).', '🔄'], ['Cookies & sessions', 'HTTP is stateless; cookies carry session IDs between requests.', '🍪'], ['SMTP / POP3 / IMAP', 'SMTP sends (port 25/587); POP3 downloads and deletes; IMAP keeps mail on the server, synced.', '✉️'], ['FTP', 'Separate control (21) and data (20) connections; SFTP runs over SSH.', '📁'], ['Client-server vs P2P', 'Central servers vs peers that both serve and consume (BitTorrent).', '🧑‍🤝‍🧑']])}`,
+  ${cards([['DNS records', 'A (IPv4), AAAA (IPv6), CNAME (alias), MX (mail), NS (name server), TXT.'], ['Recursive vs iterative', 'The resolver does the legwork (recursive for the client); root/TLD reply with referrals (iterative).'], ['Cookies & sessions', 'HTTP is stateless; cookies carry session IDs between requests.'], ['SMTP / POP3 / IMAP', 'SMTP sends (port 25/587); POP3 downloads and deletes; IMAP keeps mail on the server, synced.'], ['FTP', 'Separate control (21) and data (20) connections; SFTP runs over SSH.'], ['Client-server vs P2P', 'Central servers vs peers that both serve and consume (BitTorrent).']])}`,
   mount(root) {
-    const nodes = [{ id: 'C', label: '💻', x: 60, y: 160 }, { id: 'R', label: 'Res', x: 230, y: 160 }, { id: 'Ro', label: 'Root', x: 430, y: 40 }, { id: 'T', label: '.com', x: 560, y: 160 }, { id: 'A', label: 'Auth', x: 430, y: 280 }];
-    const dns = [['C', 'R', 'Laptop asks its resolver: "IP of www.example.com?" (cache miss)'], ['R', 'Ro', 'Resolver asks a root server'], ['Ro', 'R', 'Root: "I don\'t know, but here are the .com TLD servers"'], ['R', 'T', 'Resolver asks the .com TLD server'], ['T', 'R', 'TLD: "ask ns1.example.com (authoritative)"'], ['R', 'A', 'Resolver asks the authoritative server'], ['A', 'R', 'Authoritative: "www.example.com A 93.184.216.34, TTL 3600"'], ['R', 'C', 'Resolver caches it for the TTL and answers the laptop 🎉']];
+    const nodes = [{ id: 'C', label: 'PC', x: 60, y: 160 }, { id: 'R', label: 'Res', x: 230, y: 160 }, { id: 'Ro', label: 'Root', x: 430, y: 40 }, { id: 'T', label: '.com', x: 560, y: 160 }, { id: 'A', label: 'Auth', x: 430, y: 280 }];
+    const dns = [['C', 'R', 'Laptop asks its resolver: "IP of www.example.com?" (cache miss)'], ['R', 'Ro', 'Resolver asks a root server'], ['Ro', 'R', 'Root: "I don\'t know, but here are the .com TLD servers"'], ['R', 'T', 'Resolver asks the .com TLD server'], ['T', 'R', 'TLD: "ask ns1.example.com (authoritative)"'], ['R', 'A', 'Resolver asks the authoritative server'], ['A', 'R', 'Authoritative: "www.example.com A 93.184.216.34, TTL 3600"'], ['R', 'C', 'Resolver caches it for the TTL and answers the laptop']];
     tabs($('#app-tabs', root), [
       { label: 'DNS lookup', mount: (el) => new Player(el, { render: (s, f) => { s.innerHTML = graphSVG({ nodes, edges: dns.map(([u, v]) => ({ u, v })), directed: true, edgeCls: { [`${f.u}-${f.v}`]: 'active' }, nodeCls: { [f.u]: 'sel', [f.v]: 'active' }, w: 640, h: 320, r: 26 }); }, height: 320 }).load(dns.map(([u, v, msg]) => ({ u, v, msg }))) },
       { label: 'DHCP (DORA)', mount: (el) => seqPlayer(el, { L: 'New laptop', R: 'DHCP server', msgs: [{ dir: 'r', label: 'DISCOVER (broadcast 255.255.255.255)', msg: '<b>D</b>iscover: "Any DHCP servers out there?" — the laptop has no IP yet, so it broadcasts from 0.0.0.0.' }, { dir: 'l', label: 'OFFER 192.168.1.42, lease 24h', msg: '<b>O</b>ffer: a server proposes an address, mask, gateway and DNS.' }, { dir: 'r', label: 'REQUEST 192.168.1.42', msg: '<b>R</b>equest: the laptop formally asks for the offered address (broadcast, so other servers know).' }, { dir: 'l', label: 'ACK', msg: '<b>A</b>ck: the lease is confirmed. The laptop configures its interface.' }] }) },
@@ -596,7 +596,7 @@ const modpow = (b, e, m) => { let r = 1n; b = BigInt(b) % BigInt(m); e = BigInt(
 const modinv = (a, m) => { let [o, r] = [a, m], [s, t] = [1, 0]; while (r) { const q = Math.floor(o / r); [o, r] = [r, o - q * r]; [s, t] = [t, s - q * t]; } return o === 1 ? ((s % m) + m) % m : null; };
 const isPrime = (n) => { if (n < 2) return false; for (let i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; };
 const netSec = {
-  id: 'net-security', section: S, group: 'Application & Security', title: 'Network Security & Cryptography', icon: '🔐', level: 'Advanced',
+  id: 'net-security', section: S, group: 'Application & Security', title: 'Network Security & Cryptography', level: 'Advanced',
   tags: ['RSA', 'Diffie-Hellman', 'TLS', 'firewall'],
   summary: 'Symmetric and public-key crypto, RSA and Diffie-Hellman by hand, signatures, TLS, firewalls and common attacks.',
   tldr: '<b>Symmetric</b> ciphers (AES) use one shared key — fast. <b>Public-key</b> crypto (RSA, ECC) uses a key pair — solves key distribution and enables <b>digital signatures</b>. <b>Diffie-Hellman</b> lets two strangers agree on a secret over a public channel. TLS combines all three.',
@@ -604,7 +604,7 @@ const netSec = {
   ${table(['Goal', 'Tool'], [['Confidentiality', 'encryption (AES, ChaCha20, RSA/ECC for key exchange)'], ['Integrity', 'hashes (SHA-256) and MACs (HMAC)'], ['Authentication', 'certificates, signatures, passwords + MFA'], ['Non-repudiation', 'digital signatures'], ['Availability', 'DDoS protection, redundancy']])}
   <h3>TLS 1.3 handshake (simplified)</h3>
   ${steps(['ClientHello: supported ciphers + a Diffie-Hellman key share.', 'ServerHello: chosen cipher + its key share → both compute the same session key.', 'Server sends its <b>certificate</b> (signed by a CA) and a signature proving it owns the private key.', 'Both send Finished; everything after is encrypted with fast symmetric AES-GCM.'])}
-  ${cards([['Firewall', 'Packet filter (rules on IP/port), stateful (tracks connections), or application proxy.', '🧱'], ['IDS / IPS', 'Detects (or blocks) suspicious traffic by signatures or anomalies.', '🚨'], ['VPN / IPsec', 'Encrypted tunnel; IPsec has AH (integrity) and ESP (encryption), transport vs tunnel mode.', '🚇'], ['MITM', 'An attacker relays and alters traffic; defeated by authenticated key exchange (certificates).', '🕵️'], ['DoS / DDoS', 'Flooding a target; SYN floods, amplification attacks.', '🌊'], ['Spoofing & ARP poisoning', 'Forging source IPs or MAC mappings to intercept traffic.', '🎭'], ['Hash function', 'Fixed-size fingerprint; one-way and collision-resistant.', '#️⃣'], ['PKI', 'Certificate authorities vouch that a public key belongs to a name.', '📜']])}`,
+  ${cards([['Firewall', 'Packet filter (rules on IP/port), stateful (tracks connections), or application proxy.'], ['IDS / IPS', 'Detects (or blocks) suspicious traffic by signatures or anomalies.'], ['VPN / IPsec', 'Encrypted tunnel; IPsec has AH (integrity) and ESP (encryption), transport vs tunnel mode.'], ['MITM', 'An attacker relays and alters traffic; defeated by authenticated key exchange (certificates).'], ['DoS / DDoS', 'Flooding a target; SYN floods, amplification attacks.'], ['Spoofing & ARP poisoning', 'Forging source IPs or MAC mappings to intercept traffic.'], ['Hash function', 'Fixed-size fingerprint; one-way and collision-resistant.'], ['PKI', 'Certificate authorities vouch that a public key belongs to a name.']])}`,
   mount(root) {
     tabs($('#sec-tabs', root), [
       { label: 'RSA by hand', mount: (el) => {
@@ -616,7 +616,7 @@ const netSec = {
           if (gcd(e, phi) !== 1) return (out.innerHTML = `<p class="bad">e must be coprime with φ(n) = ${phi}.</p>`);
           const d = modinv(e, phi); if (m >= n) return (out.innerHTML = `<p class="bad">m must be smaller than n = ${n}.</p>`);
           const c = modpow(m, e, n), back = modpow(c, d, n);
-          out.innerHTML = steps([`n = p·q = <b>${n}</b>`, `φ(n) = (p−1)(q−1) = <b>${phi}</b>`, `public key (e, n) = <b>(${e}, ${n})</b>`, `private d = e⁻¹ mod φ(n) = <b>${d}</b> (check: ${e}·${d} mod ${phi} = ${(e * d) % phi})`, `encrypt: c = m^e mod n = ${m}^${e} mod ${n} = <b>${c}</b>`, `decrypt: c^d mod n = ${c}^${d} mod ${n} = <b>${back}</b> ${back === m ? '✅ original message' : ''}`]) + '<p class="muted small">Security rests on factoring: knowing n, finding p and q is hard when they are ~1024-bit primes.</p>';
+          out.innerHTML = steps([`n = p·q = <b>${n}</b>`, `φ(n) = (p−1)(q−1) = <b>${phi}</b>`, `public key (e, n) = <b>(${e}, ${n})</b>`, `private d = e⁻¹ mod φ(n) = <b>${d}</b> (check: ${e}·${d} mod ${phi} = ${(e * d) % phi})`, `encrypt: c = m^e mod n = ${m}^${e} mod ${n} = <b>${c}</b>`, `decrypt: c^d mod n = ${c}^${d} mod ${n} = <b>${back}</b> ${back === m ? '✓ original message' : ''}`]) + '<p class="muted small">Security rests on factoring: knowing n, finding p and q is hard when they are ~1024-bit primes.</p>';
         };
         el.addEventListener('input', go); go();
       } },
@@ -626,9 +626,9 @@ const netSec = {
           const p = +$('#dh-p', el).value, g = +$('#dh-g', el).value, a = +$('#dh-a', el).value, b = +$('#dh-b', el).value;
           if (!isPrime(p)) return ($('#dh-out', el).innerHTML = '<p class="bad">p must be prime.</p>');
           const A = modpow(g, a, p), B = modpow(g, b, p), s1 = modpow(B, a, p), s2 = modpow(A, b, p);
-          $('#dh-out', el).innerHTML = `<div class="dh"><div class="dh-c"><b>👩 Alice</b><p>secret a = ${a}</p><p>sends A = gᵃ mod p = <b>${A}</b></p><p>computes Bᵃ mod p = <b class="good">${s1}</b></p></div>
-            <div class="dh-c pub"><b>🌍 Public (Eve sees)</b><p>p = ${p}, g = ${g}</p><p>A = ${A}, B = ${B}</p><p class="muted small">recovering a from A is the discrete-log problem</p></div>
-            <div class="dh-c"><b>👨 Bob</b><p>secret b = ${b}</p><p>sends B = gᵇ mod p = <b>${B}</b></p><p>computes Aᵇ mod p = <b class="good">${s2}</b></p></div></div><p class="center">${s1 === s2 ? `Shared secret = <b>${s1}</b> — never sent over the wire 🎉` : 'Mismatch?!'}</p>`;
+          $('#dh-out', el).innerHTML = `<div class="dh"><div class="dh-c"><b>Alice</b><p>secret a = ${a}</p><p>sends A = gᵃ mod p = <b>${A}</b></p><p>computes Bᵃ mod p = <b class="good">${s1}</b></p></div>
+            <div class="dh-c pub"><b>Public (Eve sees)</b><p>p = ${p}, g = ${g}</p><p>A = ${A}, B = ${B}</p><p class="muted small">recovering a from A is the discrete-log problem</p></div>
+            <div class="dh-c"><b>Bob</b><p>secret b = ${b}</p><p>sends B = gᵇ mod p = <b>${B}</b></p><p>computes Aᵇ mod p = <b class="good">${s2}</b></p></div></div><p class="center">${s1 === s2 ? `Shared secret = <b>${s1}</b> — never sent over the wire` : 'Mismatch?!'}</p>`;
         };
         el.addEventListener('input', go); go();
       } },

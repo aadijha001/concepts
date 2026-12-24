@@ -29,8 +29,8 @@ export function detailHTML(id) {
   return `<section class="deep" id="sec-depth"><h3>In depth</h3>${cards(d.how)}</section>
     <section class="deep" id="sec-example"><h3>Worked example</h3>${example(d.ex)}</section>
     ${m ? `<section class="deep" id="sec-advanced"><h3>Going further</h3>${cards(m.adv)}</section>
-    <section class="deep"><h3>A harder example</h3>${example(m.ex)}</section>
-    <section class="deep"><h3>Where it is used</h3><div class="uses">${m.use.map(([t, b]) => `<div class="use"><h4>${t}</h4><p>${b}</p></div>`).join('')}</div></section>` : ''}
+    <section class="deep" id="sec-harder"><h3>A harder example</h3>${example(m.ex)}</section>
+    <section class="deep" id="sec-uses"><h3>Where it is used</h3><div class="uses">${m.use.map(([t, b]) => `<div class="use"><h4>${t}</h4><p>${b}</p></div>`).join('')}</div></section>` : ''}
     <section class="deep" id="sec-mistakes"><h3>Common mistakes</h3><div class="pits">${d.pit.map(([bad, good]) => `<div class="pit"><p class="pit-b">${bad}</p><p class="pit-g">${good}</p></div>`).join('')}</div></section>
     <section class="deep" id="sec-practice"><h3>Exam and interview questions</h3>${[...d.ask, ...(m?.ask || [])].map(([q, a]) => `<details class="qa"><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>
     ${m ? `<section class="deep" id="sec-revise"><h3>Quick revision</h3><ul class="rev">${m.sum.map((x) => `<li>${x}</li>`).join('')}</ul></section>` : ''}`;

@@ -69,13 +69,13 @@ const termStr = (t, n, pos = false) => { const b = bitsOf(t.v, n), mk = bitsOf(t
 
 // ============================================================ 1. Number systems
 const numSys = {
-  id: 'number-systems', section: S, group: 'Foundations', title: 'Number Systems, Complements & Codes', icon: '🔢', level: 'Beginner',
+  id: 'number-systems', section: S, group: 'Foundations', title: 'Number Systems, Complements & Codes', level: 'Beginner',
   tags: ['binary', "2's complement", 'BCD', 'Gray code', 'IEEE 754'],
   summary: 'Binary, octal and hex conversions, signed numbers with 1\'s and 2\'s complement, BCD, Gray, Excess-3 and floating point.',
   tldr: 'Digital circuits work in <b>binary</b>. Octal and hex are shorthand (3 and 4 bits per digit). Negative numbers use <b>2\'s complement</b> (invert and add 1), which lets one adder do subtraction. <b>Codes</b> like BCD, Gray and Excess-3 represent values in ways that suit displays, encoders or arithmetic.',
   html: `<div id="ns-tabs"></div>
   ${table(['n-bit representation', 'Range', 'Zero', 'Note'], [['Unsigned', '0 … 2ⁿ − 1', 'one', ''], ['Sign-magnitude', '−(2ⁿ⁻¹ − 1) … 2ⁿ⁻¹ − 1', '+0 and −0', 'MSB is the sign'], ["1's complement", '−(2ⁿ⁻¹ − 1) … 2ⁿ⁻¹ − 1', '+0 and −0', 'invert all bits; end-around carry'], ["2's complement", '−2ⁿ⁻¹ … 2ⁿ⁻¹ − 1', 'one', 'invert and add 1; used by every CPU']])}
-  ${cards([['Overflow', 'Adding two numbers of the same sign gives the other sign. Detect with C_in(MSB) ⊕ C_out(MSB).', '💥'], ['Weighted codes', 'BCD 8421, 2421: each bit position has a weight.', '⚖️'], ['Gray code', 'Consecutive values differ in one bit — no glitches in rotary encoders and K-map ordering. g = b ⊕ (b >> 1).', '🔄'], ['Excess-3', 'BCD + 3. Self-complementing: 9\'s complement = invert bits.', '3️⃣'], ['ASCII / Unicode', '7-bit ASCII (A = 65); Unicode with UTF-8 for every script.', '🔤'], ['Parity & Hamming', 'Error-detecting codes — see the networks subject.', '🛡️']])}`,
+  ${cards([['Overflow', 'Adding two numbers of the same sign gives the other sign. Detect with C_in(MSB) ⊕ C_out(MSB).'], ['Weighted codes', 'BCD 8421, 2421: each bit position has a weight.'], ['Gray code', 'Consecutive values differ in one bit — no glitches in rotary encoders and K-map ordering. g = b ⊕ (b >> 1).'], ['Excess-3', 'BCD + 3. Self-complementing: 9\'s complement = invert bits.'], ['ASCII / Unicode', '7-bit ASCII (A = 65); Unicode with UTF-8 for every script.'], ['Parity & Hamming', 'Error-detecting codes — see the networks subject.']])}`,
   mount(root) {
     tabs($('#ns-tabs', root), [
       { label: 'Base converter', mount: (el) => {
@@ -136,7 +136,7 @@ const numSys = {
 
 // ============================================================ 2. Boolean algebra & gates
 const boolAlg = {
-  id: 'boolean-algebra', section: S, group: 'Foundations', title: 'Boolean Algebra & Logic Gates', icon: '🔌', level: 'Beginner',
+  id: 'boolean-algebra', section: S, group: 'Foundations', title: 'Boolean Algebra & Logic Gates', level: 'Beginner',
   tags: ['gates', "De Morgan", 'NAND', 'SOP/POS'],
   summary: 'Logic gates you can toggle, Boolean laws, De Morgan\'s theorem, universal gates, and canonical SOP/POS.',
   tldr: 'Boolean algebra works on 0 and 1 with AND (·), OR (+) and NOT (\'). Gates are its hardware. <b>De Morgan</b>: (AB)\' = A\' + B\' and (A + B)\' = A\'B\'. <b>NAND</b> and <b>NOR</b> are <b>universal</b>: any circuit can be built from just one of them.',
@@ -146,7 +146,7 @@ const boolAlg = {
   <div class="panel"><p class="small muted">Write with A–E, <code>'</code> or <code>!</code> for NOT, <code>.</code> or juxtaposition for AND, <code>+</code> for OR, <code>^</code> for XOR. Compare two expressions to test an identity.</p>
     <div class="row"><input id="be-1" class="mono" value="(AB)'" style="flex:1"><span>≟</span><input id="be-2" class="mono" value="A' + B'" style="flex:1"></div><div id="be-out"></div></div>
   ${table(['Law', 'AND form', 'OR form'], [['Identity', 'A·1 = A', 'A + 0 = A'], ['Null', 'A·0 = 0', 'A + 1 = 1'], ['Idempotent', 'A·A = A', 'A + A = A'], ['Complement', "A·A' = 0", "A + A' = 1"], ['Involution', "(A')' = A", ''], ['Commutative', 'AB = BA', 'A + B = B + A'], ['Distributive', 'A(B + C) = AB + AC', 'A + BC = (A + B)(A + C)'], ['Absorption', 'A(A + B) = A', 'A + AB = A'], ['De Morgan', "(AB)' = A' + B'", "(A + B)' = A'B'"], ['Consensus', "AB + A'C + BC = AB + A'C", '']])}
-  ${cards([['Minterm / SOP', "A product term containing every variable once (e.g. A'BC). Sum of minterms = canonical SOP, written Σm(…).", '➕'], ['Maxterm / POS', "A sum term with every variable (A + B' + C). Product of maxterms = canonical POS, ΠM(…).", '✖️'], ['NAND as NOT/AND/OR', "NOT: tie inputs. AND: NAND then NOT. OR: NOT each input then NAND (De Morgan).", '🔧'], ['Duality', 'Swap AND↔OR and 0↔1 in any identity to get another valid identity.', '🪞']])}`,
+  ${cards([['Minterm / SOP', "A product term containing every variable once (e.g. A'BC). Sum of minterms = canonical SOP, written Σm(…)."], ['Maxterm / POS', "A sum term with every variable (A + B' + C). Product of maxterms = canonical POS, ΠM(…)."], ['NAND as NOT/AND/OR', "NOT: tie inputs. AND: NAND then NOT. OR: NOT each input then NAND (De Morgan)."], ['Duality', 'Swap AND↔OR and 0↔1 in any identity to get another valid identity.']])}`,
   mount(root) {
     let A = 0, B = 0;
     const draw = () => {
@@ -185,7 +185,7 @@ const boolAlg = {
 // ============================================================ 3. K-maps
 const GRAY2 = [0, 1, 3, 2];
 const kmap = {
-  id: 'kmap', section: S, group: 'Foundations', title: 'Karnaugh Maps & Minimisation', icon: '🗺️', level: 'Intermediate',
+  id: 'kmap', section: S, group: 'Foundations', title: 'Karnaugh Maps & Minimisation', level: 'Intermediate',
   tags: ['K-map', 'prime implicant', "don't care", 'Quine-McCluskey'],
   summary: 'Click cells to build a function; the tool groups 1s into the minimal sum of products (and product of sums).',
   tldr: 'A <b>Karnaugh map</b> arranges a truth table in Gray-code order so logically adjacent minterms sit next to each other (including wrap-around). Grouping adjacent 1s in blocks of 1, 2, 4, 8… eliminates variables. The fewest, largest groups give the <b>minimal SOP</b>. <b>Don\'t cares (X)</b> can be used as 1 or 0, whichever helps.',
@@ -193,11 +193,11 @@ const kmap = {
   <div class="panel"><div class="row"><label>variables <select id="km-n"><option>2</option><option>3</option><option selected>4</option></select></label><input id="km-m" class="mono" style="flex:1;min-width:200px" placeholder="Σm(…) e.g. 0,2,5,7,8,10,13,15  d: 1"><button class="btn ghost" id="km-clr">clear</button><button class="btn ghost" id="km-rnd">random</button></div>
     <p class="small muted">Click a cell to cycle 0 → 1 → X (don't care).</p><div class="km-wrap"><div id="km-grid"></div><div id="km-res"></div></div></div>
   ${steps(['Draw the map with Gray-code row/column labels (00, 01, 11, 10).', 'Circle groups of 1s whose size is a power of two, as large as possible; edges wrap around.', 'Every 1 must be covered; overlapping is allowed. Use X cells only if they make a group bigger.', 'Pick all <b>essential prime implicants</b> (the only group covering some 1), then cover the rest with the fewest extra groups.', 'Each group becomes a product term: keep only variables that stay constant across the group.'])}
-  ${cards([['Implicant', 'Any group of 1s (and Xs) of size 2ᵏ.', '⬜'], ['Prime implicant', 'An implicant that cannot be made larger.', '⭐'], ['Essential prime implicant', 'A prime implicant that alone covers some minterm — must be in the answer.', '❗'], ['POS from a K-map', 'Group the 0s instead to get F\', then apply De Morgan.', '🔁'], ['Quine–McCluskey', 'Tabular method that does the same thing systematically — this tool uses it.', '📋'], ['Static hazard', 'Two adjacent 1-groups that don\'t overlap can glitch; add the consensus term to cover the seam.', '⚠️']])}`,
+  ${cards([['Implicant', 'Any group of 1s (and Xs) of size 2ᵏ.'], ['Prime implicant', 'An implicant that cannot be made larger.'], ['Essential prime implicant', 'A prime implicant that alone covers some minterm — must be in the answer.'], ['POS from a K-map', 'Group the 0s instead to get F\', then apply De Morgan.'], ['Quine–McCluskey', 'Tabular method that does the same thing systematically — this tool uses it.'], ['Static hazard', 'Two adjacent 1-groups that don\'t overlap can glitch; add the consensus term to cover the seam.']])}`,
   mount(root) {
     let n = 4, cells = Array(16).fill(0);
     const layout = () => (n === 2 ? { R: [0, 1], C: [0, 1], rv: 'A', cv: 'B', rb: 1, cb: 1 } : n === 3 ? { R: [0, 1], C: GRAY2, rv: 'A', cv: 'BC', rb: 1, cb: 2 } : { R: GRAY2, C: GRAY2, rv: 'AB', cv: 'CD', rb: 2, cb: 2 });
-    const COL = ['#8b6cff', '#22d3ee', '#f472b6', '#fbbf24', '#34d399', '#fb923c', '#60a5fa', '#e879f9'];
+    const COL = ['#5b86bd', '#3f929f', '#a2658f', '#b8872f', '#55966e', '#c0704a', '#7d8c96', '#8372b0'];
     const draw = () => {
       const L = layout(), ones = cells.map((v, i) => (v === 1 ? i : -1)).filter((x) => x >= 0 && x < 1 << n), dcs = cells.map((v, i) => (v === 2 ? i : -1)).filter((x) => x >= 0 && x < 1 << n);
       const zeros = [...Array(1 << n).keys()].filter((m) => !ones.includes(m) && !dcs.includes(m));
@@ -252,7 +252,7 @@ const kmap = {
 
 // ============================================================ 4. Adders
 const adders = {
-  id: 'adders', section: S, group: 'Combinational Circuits', title: 'Adders, Subtractors & Carry Look-Ahead', icon: '➕', level: 'Intermediate',
+  id: 'adders', section: S, group: 'Combinational Circuits', title: 'Adders, Subtractors & Carry Look-Ahead', level: 'Intermediate',
   tags: ['half adder', 'full adder', 'ripple carry', 'CLA'],
   summary: 'Half and full adders, a 4-bit ripple-carry adder/subtractor you can drive, and how carry look-ahead speeds it up.',
   tldr: 'A <b>half adder</b> adds two bits: S = A ⊕ B, C = AB. A <b>full adder</b> also takes a carry in: S = A ⊕ B ⊕ Cᵢₙ, Cₒᵤₜ = AB + Cᵢₙ(A ⊕ B). Chain n of them for a <b>ripple-carry adder</b> (slow: carry crawls through every stage). <b>Carry look-ahead</b> computes all carries in parallel from generate/propagate signals.',
@@ -260,7 +260,7 @@ const adders = {
   <div class="panel"><div class="row"><b>A</b><span id="ad-a" class="bits"></span><b>B</b><span id="ad-b" class="bits"></span><label><input type="checkbox" id="ad-sub"> subtract (M = 1)</label></div><div id="ad-p"></div></div>
   <div class="sched-wrap"><div><h4>Half adder</h4>${truthTable(['A', 'B'], { S: (b) => b[0] ^ b[1], C: (b) => b[0] & b[1] })}</div><div><h4>Full adder</h4>${truthTable(['A', 'B', 'Cin'], { S: (b) => b[0] ^ b[1] ^ b[2], Cout: (b) => (b[0] & b[1]) | (b[2] & (b[0] ^ b[1])) })}</div></div>
   ${table(['Adder', 'Idea', 'Delay for n bits'], [['Ripple carry', 'chain of full adders', 'O(n) — ~2n gate delays'], ['Carry look-ahead', 'Gᵢ = AᵢBᵢ, Pᵢ = Aᵢ ⊕ Bᵢ, Cᵢ₊₁ = Gᵢ + PᵢCᵢ expanded', 'O(log n) with tree; ~4 gate delays per 4-bit block'], ['Carry select', 'compute both carry-in cases, pick with a MUX', 'O(√n)'], ['Carry save', 'add three numbers without propagating carries', 'used in multipliers']])}
-  ${cards([['Subtraction', 'A − B = A + B\' + 1: XOR each B bit with M and feed M as the first carry.', '➖'], ['Overflow flag', 'V = C₃ ⊕ C₄ (carry into MSB ≠ carry out).', '🚩'], ['BCD adder', 'Add in binary, then add 6 (0110) when the sum > 9 or there is a carry.', '🔟'], ['Array multiplier', 'AND gates make partial products; adders sum them.', '✖️'], ['Half subtractor', "D = A ⊕ B, Borrow = A'B.", '🔻']])}`,
+  ${cards([['Subtraction', 'A − B = A + B\' + 1: XOR each B bit with M and feed M as the first carry.'], ['Overflow flag', 'V = C₃ ⊕ C₄ (carry into MSB ≠ carry out).'], ['BCD adder', 'Add in binary, then add 6 (0110) when the sum > 9 or there is a carry.'], ['Array multiplier', 'AND gates make partial products; adders sum them.'], ['Half subtractor', "D = A ⊕ B, Borrow = A'B."]])}`,
   mount(root) {
     let A = [0, 1, 1, 0], B = [0, 1, 1, 1];
     const p = new Player($('#ad-p', root), {
@@ -299,12 +299,12 @@ const adders = {
 
 // ============================================================ 5. MUX / decoders / encoders
 const muxdec = {
-  id: 'mux-decoder', section: S, group: 'Combinational Circuits', title: 'Multiplexers, Decoders & Encoders', icon: '🔀', level: 'Intermediate',
+  id: 'mux-decoder', section: S, group: 'Combinational Circuits', title: 'Multiplexers, Decoders & Encoders', level: 'Intermediate',
   tags: ['MUX', 'decoder', 'priority encoder', 'DEMUX'],
   summary: 'Data selectors and address decoders you can drive, priority encoders, and building any function from a MUX.',
   tldr: 'A <b>multiplexer</b> (MUX) uses n select lines to pick one of 2ⁿ inputs. A <b>decoder</b> turns an n-bit code into one of 2ⁿ outputs (one-hot). An <b>encoder</b> does the reverse; a <b>priority encoder</b> reports the highest active input. A 2ⁿ:1 MUX can implement <b>any</b> function of n+1 variables.',
   html: `<div id="md-tabs"></div>
-  ${cards([['DEMUX', 'One input routed to one of 2ⁿ outputs by the select lines — a decoder with a data input.', '🔱'], ['Magnitude comparator', 'Outputs A > B, A = B, A < B. Equality: all (Aᵢ ⊙ Bᵢ) = 1.', '⚖️'], ['Decoder + OR', 'A decoder makes every minterm; OR the ones you need → any function.', '🧩'], ['Seven-segment decoder', 'BCD → the 7 segment signals a–g.', '8️⃣'], ['Tri-state buffer', 'Output can be 0, 1 or high-impedance (disconnected) — lets devices share a bus.', '🚦'], ['Parity generator', 'XOR tree producing an even/odd parity bit.', '🌲']])}`,
+  ${cards([['DEMUX', 'One input routed to one of 2ⁿ outputs by the select lines — a decoder with a data input.'], ['Magnitude comparator', 'Outputs A > B, A = B, A < B. Equality: all (Aᵢ ⊙ Bᵢ) = 1.'], ['Decoder + OR', 'A decoder makes every minterm; OR the ones you need → any function.'], ['Seven-segment decoder', 'BCD → the 7 segment signals a–g.'], ['Tri-state buffer', 'Output can be 0, 1 or high-impedance (disconnected) — lets devices share a bus.'], ['Parity generator', 'XOR tree producing an even/odd parity bit.']])}`,
   mount(root) {
     tabs($('#md-tabs', root), [
       { label: '4:1 Multiplexer', mount: (el) => {
@@ -377,13 +377,13 @@ const FF = {
   T: { ins: ['T'], next: (q, [t]) => (t ? 1 - q : q), ch: 'Q⁺ = T ⊕ Q', ex: [['0→0', '0'], ['0→1', '1'], ['1→0', '1'], ['1→1', '0']], exh: ['Q→Q⁺', 'T'] },
 };
 const flipflops = {
-  id: 'flip-flops', section: S, group: 'Sequential Circuits', title: 'Latches & Flip-Flops (SR, D, JK, T)', icon: '⏯️', level: 'Intermediate',
+  id: 'flip-flops', section: S, group: 'Sequential Circuits', title: 'Latches & Flip-Flops (SR, D, JK, T)', level: 'Intermediate',
   tags: ['latch', 'edge-triggered', 'characteristic table', 'excitation table'],
   summary: 'One-bit memory: SR latches, D/JK/T flip-flops on a clock you tick, with live timing diagrams and excitation tables.',
   tldr: 'A <b>latch</b> is level-sensitive memory built from cross-coupled gates. A <b>flip-flop</b> changes only on a <b>clock edge</b>. <b>D</b> copies its input, <b>JK</b> sets/resets/toggles, <b>T</b> toggles. Characteristic tables say what happens next; <b>excitation tables</b> say which inputs cause a desired change — the key to designing counters and FSMs.',
   html: `<h3>Clock a flip-flop</h3>
-  <div class="panel"><div class="row"><select id="ff-t">${Object.keys(FF).map((k) => `<option ${k === 'JK' ? 'selected' : ''}>${k}</option>`).join('')}</select><span id="ff-in"></span><button class="btn primary" id="ff-clk">⏱ Clock ↑</button><button class="btn ghost" id="ff-rst">reset</button><span id="ff-q"></span></div><div id="ff-out"></div></div>
-  ${cards([['SR latch (NOR)', 'S=1 sets Q, R=1 resets, both 0 holds, both 1 is forbidden (Q = Q\' = 0).', '🔒'], ['Gated D latch', 'Q follows D while enable is high — transparent. Avoids the SR forbidden state.', '🚪'], ['Edge triggering', 'Samples inputs only at the rising (or falling) clock edge, so outputs change once per cycle.', '📈'], ['Race-around', 'In a level-triggered JK with J=K=1, Q toggles repeatedly while the clock is high. Fixed by master–slave or edge triggering.', '🏃'], ['Master–slave', 'Two latches in series on opposite clock phases.', '👥'], ['Setup / hold time', 'Input must be stable a little before (setup) and after (hold) the edge, or the flip-flop can go metastable.', '⏲️'], ['Preset / clear', 'Asynchronous inputs that force Q = 1 or 0 regardless of the clock.', '⚡'], ['Conversions', 'Build one FF from another with its excitation table, e.g. T from JK by tying J = K = T.', '🔁']])}`,
+  <div class="panel"><div class="row"><select id="ff-t">${Object.keys(FF).map((k) => `<option ${k === 'JK' ? 'selected' : ''}>${k}</option>`).join('')}</select><span id="ff-in"></span><button class="btn primary" id="ff-clk">Clock ↑</button><button class="btn ghost" id="ff-rst">reset</button><span id="ff-q"></span></div><div id="ff-out"></div></div>
+  ${cards([['SR latch (NOR)', 'S=1 sets Q, R=1 resets, both 0 holds, both 1 is forbidden (Q = Q\' = 0).'], ['Gated D latch', 'Q follows D while enable is high — transparent. Avoids the SR forbidden state.'], ['Edge triggering', 'Samples inputs only at the rising (or falling) clock edge, so outputs change once per cycle.'], ['Race-around', 'In a level-triggered JK with J=K=1, Q toggles repeatedly while the clock is high. Fixed by master–slave or edge triggering.'], ['Master–slave', 'Two latches in series on opposite clock phases.'], ['Setup / hold time', 'Input must be stable a little before (setup) and after (hold) the edge, or the flip-flop can go metastable.'], ['Preset / clear', 'Asynchronous inputs that force Q = 1 or 0 regardless of the clock.'], ['Conversions', 'Build one FF from another with its excitation table, e.g. T from JK by tying J = K = T.']])}`,
   mount(root) {
     let type = 'JK', inp = { S: 0, R: 0, D: 0, J: 1, K: 1, T: 1 }, q = 0, hist = [];
     const draw = () => {
@@ -432,16 +432,16 @@ const CNT = {
   gray: { name: 'Gray code counter', n: 3, seq: [0, 1, 3, 2, 6, 7, 5, 4] },
 };
 const counters = {
-  id: 'counters-registers', section: S, group: 'Sequential Circuits', title: 'Registers & Counters', icon: '🧮', level: 'Intermediate',
+  id: 'counters-registers', section: S, group: 'Sequential Circuits', title: 'Registers & Counters', level: 'Intermediate',
   tags: ['shift register', 'ripple counter', 'ring counter', 'mod-N'],
   summary: 'Shift registers (SISO/SIPO/PISO/PIPO) and synchronous, ripple, mod-N, ring and Johnson counters, with timing.',
   tldr: 'A <b>register</b> is a group of flip-flops sharing a clock. A <b>shift register</b> moves bits one place per clock. A <b>counter</b> steps through a sequence of states: <b>ripple</b> counters clock each FF from the previous one (simple, slow), <b>synchronous</b> counters clock all FFs together. n flip-flops give up to 2ⁿ states; ring gives n, Johnson 2n.',
   html: `<h3>Counter lab</h3>
-  <div class="panel"><div class="row"><select id="ct-t">${Object.entries(CNT).map(([k, c]) => `<option value="${k}">${c.name}</option>`).join('')}</select><button class="btn primary" id="ct-clk">⏱ Clock</button><button class="btn" id="ct-run">▶ Auto</button><button class="btn ghost" id="ct-rst">reset</button></div><div id="ct-out"></div></div>
+  <div class="panel"><div class="row"><select id="ct-t">${Object.entries(CNT).map(([k, c]) => `<option value="${k}">${c.name}</option>`).join('')}</select><button class="btn primary" id="ct-clk">Clock</button><button class="btn" id="ct-run">Auto</button><button class="btn ghost" id="ct-rst">reset</button></div><div id="ct-out"></div></div>
   <h3>Shift register</h3>
   <div class="panel"><div class="row">serial in<button class="bit on" id="sr-in">1</button><button class="btn primary" id="sr-clk">Shift →</button><button class="btn ghost" id="sr-rst">clear</button></div><div id="sr-out"></div></div>
   ${table(['Shift register', 'Load', 'Read', 'Use'], [['SISO', 'serial', 'serial', 'delay line'], ['SIPO', 'serial', 'parallel', 'serial-to-parallel (UART receive)'], ['PISO', 'parallel', 'serial', 'parallel-to-serial (UART send)'], ['PIPO', 'parallel', 'parallel', 'plain storage register'], ['Universal', 'any', 'any', 'shift left/right, load, hold via a MUX per bit']])}
-  ${cards([['Ripple (asynchronous)', 'Each FF\'s output clocks the next. Delays add up: n·t<sub>pd</sub>; glitches between states.', '🌊'], ['Synchronous', 'All FFs share the clock; logic decides which toggle (Tᵢ = Q₀Q₁…Qᵢ₋₁ for an up counter).', '🎯'], ['Mod-N', 'Detect state N and reset (asynchronously or via the next-state logic).', '🔟'], ['Ring counter', 'A single 1 circulating: n states, decoded for free.', '💍'], ['Johnson counter', 'Feed back the inverted last bit: 2n states.', '🔄'], ['Designing a counter', 'State table → excitation table → K-map for each FF input → circuit.', '📐']])}`,
+  ${cards([['Ripple (asynchronous)', 'Each FF\'s output clocks the next. Delays add up: n·t<sub>pd</sub>; glitches between states.'], ['Synchronous', 'All FFs share the clock; logic decides which toggle (Tᵢ = Q₀Q₁…Qᵢ₋₁ for an up counter).'], ['Mod-N', 'Detect state N and reset (asynchronously or via the next-state logic).'], ['Ring counter', 'A single 1 circulating: n states, decoded for free.'], ['Johnson counter', 'Feed back the inverted last bit: 2n states.'], ['Designing a counter', 'State table → excitation table → K-map for each FF input → circuit.']])}`,
   mount(root) {
     let k = 'up', s = 0, hist = [], timer = null;
     const C = () => CNT[k];
@@ -455,9 +455,9 @@ const counters = {
     };
     const tick = () => { s = nextOf(s); hist.push(s); if (hist.length > 20) hist.shift(); draw(); };
     const reset = () => { s = C().start ?? (C().seq ? C().seq[0] : 0); hist = []; draw(); };
-    const stop = () => { clearInterval(timer); timer = null; $('#ct-run', root).textContent = '▶ Auto'; };
+    const stop = () => { clearInterval(timer); timer = null; $('#ct-run', root).textContent = 'Auto'; };
     $('#ct-clk', root).addEventListener('click', tick);
-    $('#ct-run', root).addEventListener('click', () => { if (timer) return stop(); $('#ct-run', root).textContent = '❚❚ Stop'; timer = setInterval(() => { if (!root.isConnected) return stop(); tick(); }, 550); });
+    $('#ct-run', root).addEventListener('click', () => { if (timer) return stop(); $('#ct-run', root).textContent = 'Stop'; timer = setInterval(() => { if (!root.isConnected) return stop(); tick(); }, 550); });
     $('#ct-rst', root).addEventListener('click', reset);
     $('#ct-t', root).addEventListener('change', (e) => { k = e.target.value; stop(); reset(); });
     reset();
@@ -498,7 +498,7 @@ function detector(pat, overlap, kind) {
   return { states: st.map((q) => ({ id: `S${q}` })), T, step: mstep };
 }
 const fsm = {
-  id: 'fsm', section: S, group: 'Sequential Circuits', title: 'Finite State Machines: Mealy vs Moore', icon: '🚥', level: 'Advanced',
+  id: 'fsm', section: S, group: 'Sequential Circuits', title: 'Finite State Machines: Mealy vs Moore', level: 'Advanced',
   tags: ['Mealy', 'Moore', 'sequence detector', 'state assignment'],
   summary: 'Design a sequence detector as a Mealy or Moore machine, run it on input bits, and follow the design steps to a circuit.',
   tldr: 'A synchronous <b>FSM</b> = state register + next-state logic + output logic. In a <b>Moore</b> machine outputs depend only on the state (written inside the state); in a <b>Mealy</b> machine they depend on state <i>and</i> input (written on the arrows), which usually needs fewer states and reacts a clock earlier.',
@@ -538,14 +538,14 @@ const fsm = {
 
 // ============================================================ 9. Memory & PLDs
 const memory = {
-  id: 'memory-pld', section: S, group: 'Memory & Implementation', title: 'Memory, ROM/RAM & Programmable Logic', icon: '💾', level: 'Intermediate',
+  id: 'memory-pld', section: S, group: 'Memory & Implementation', title: 'Memory, ROM/RAM & Programmable Logic', level: 'Intermediate',
   tags: ['ROM', 'SRAM/DRAM', 'PLA/PAL', 'FPGA'],
   summary: 'How memory is organised and expanded, ROM as a lookup table, SRAM vs DRAM, and PLA, PAL and FPGA.',
   tldr: 'A <b>2ᵏ × w memory</b> has k address lines and w data lines. <b>ROM</b> is a decoder plus a programmable OR array — any truth table. <b>SRAM</b> (6 transistors, fast, caches) and <b>DRAM</b> (1 transistor + capacitor, dense, needs refresh) are the RAM types. <b>PLAs, PALs and FPGAs</b> let you program logic after manufacture.',
   html: `<div id="mem-tabs"></div>
   ${table(['', 'SRAM', 'DRAM'], [['cell', '6 transistors (flip-flop)', '1 transistor + 1 capacitor'], ['refresh', 'no', 'yes, every few ms'], ['speed', 'fast', 'slower'], ['density / cost', 'low / high', 'high / low'], ['used for', 'CPU caches, registers', 'main memory']])}
   ${table(['Device', 'AND array', 'OR array'], [['ROM / PROM', 'fixed (full decoder)', 'programmable'], ['PLA', 'programmable', 'programmable'], ['PAL', 'programmable', 'fixed'], ['CPLD', 'many PAL-like blocks + interconnect', ''], ['FPGA', 'lookup tables (LUTs) + flip-flops + routing', '']])}
-  ${cards([['ROM types', 'Mask ROM, PROM (one-time fuse), EPROM (UV erase), EEPROM / Flash (electrical erase).', '📀'], ['Word-size expansion', 'Chips side by side share address lines; data lines concatenate.', '↔️'], ['Capacity expansion', 'Extra address bits drive a decoder that enables one chip at a time.', '↕️'], ['Memory hierarchy', 'Registers → cache → RAM → SSD → disk: faster ↔ bigger.', '🏔️'], ['LUT', 'An FPGA\'s k-input lookup table is a tiny 2ᵏ×1 RAM — it can be any k-input function.', '🧩'], ['Access / cycle time', 'Time to read one word / minimum time between accesses.', '⏱️']])}`,
+  ${cards([['ROM types', 'Mask ROM, PROM (one-time fuse), EPROM (UV erase), EEPROM / Flash (electrical erase).'], ['Word-size expansion', 'Chips side by side share address lines; data lines concatenate.'], ['Capacity expansion', 'Extra address bits drive a decoder that enables one chip at a time.'], ['Memory hierarchy', 'Registers → cache → RAM → SSD → disk: faster ↔ bigger.'], ['LUT', 'An FPGA\'s k-input lookup table is a tiny 2ᵏ×1 RAM — it can be any k-input function.'], ['Access / cycle time', 'Time to read one word / minimum time between accesses.']])}`,
   mount(root) {
     tabs($('#mem-tabs', root), [
       { label: 'ROM as lookup table', mount: (el) => {
@@ -586,7 +586,7 @@ const memory = {
 
 // ============================================================ 10. Logic families, timing & converters
 const families = {
-  id: 'logic-families', section: S, group: 'Memory & Implementation', title: 'Logic Families, Timing & ADC/DAC', icon: '⚡', level: 'Advanced',
+  id: 'logic-families', section: S, group: 'Memory & Implementation', title: 'Logic Families, Timing & ADC/DAC', level: 'Advanced',
   tags: ['TTL', 'CMOS', 'noise margin', 'ADC'],
   summary: 'TTL vs CMOS vs ECL, noise margins, fan-out, propagation delay, and how analog-to-digital converters work.',
   tldr: 'A <b>logic family</b> is the transistor technology behind the gates. <b>CMOS</b> dominates (almost no static power); <b>TTL</b> is older and faster per gate than early CMOS; <b>ECL</b> is fastest but power-hungry. Key specs: <b>noise margin</b>, <b>fan-out</b>, <b>propagation delay</b>, power. <b>ADCs and DACs</b> bridge the analog world.',
@@ -595,13 +595,13 @@ const families = {
   <h3>Successive-approximation ADC</h3>
   <div class="panel"><div class="row"><label>V<sub>in</sub> <input type="range" id="adc-v" min="0" max="500" value="337"> <b id="adc-vv" class="mono"></b></label><span class="muted small">V<sub>ref</sub> = 5 V, 4 bits</span></div><div id="adc-p"></div></div>
   ${table(['Family', 'Delay / gate', 'Static power', 'Notes'], [['TTL (74LS)', '~10 ns', 'mW', 'bipolar; totem-pole outputs'], ['CMOS (74HC)', '~8 ns', 'μW (dynamic ∝ C·V²·f)', 'wide supply range, high noise margin'], ['ECL', '<1 ns', 'high', 'non-saturating bipolar; negative supply'], ['Modern CMOS (nm)', 'ps', 'leakage matters', 'every CPU and phone']])}
-  ${cards([['Fan-out', 'How many gate inputs one output can drive while staying in spec.', '🌿'], ['Propagation delay', 't<sub>pd</sub> = average of t<sub>PLH</sub> and t<sub>PHL</sub>; the critical path sets the max clock.', '⏳'], ['Power–delay product', 'Energy per switching event; figure of merit for a family.', '🔋'], ['Open collector / drain', 'Outputs can only pull low; wire several together (wired-AND) with a pull-up.', '🔌'], ['R-2R ladder DAC', 'Only two resistor values; each bit adds a binary-weighted current.', '🪜'], ['ADC types', 'Flash (fastest, 2ⁿ−1 comparators), SAR (n steps), dual-slope (accurate, slow), sigma-delta (high resolution).', '📶'], ['Resolution', 'One LSB = V<sub>ref</sub> / 2ⁿ. Quantisation error ≤ ½ LSB.', '📏'], ['Clock frequency limit', 'f<sub>max</sub> = 1 / (t<sub>clk→Q</sub> + logic delay + setup time).', '🏎️']])}`,
+  ${cards([['Fan-out', 'How many gate inputs one output can drive while staying in spec.'], ['Propagation delay', 't<sub>pd</sub> = average of t<sub>PLH</sub> and t<sub>PHL</sub>; the critical path sets the max clock.'], ['Power–delay product', 'Energy per switching event; figure of merit for a family.'], ['Open collector / drain', 'Outputs can only pull low; wire several together (wired-AND) with a pull-up.'], ['R-2R ladder DAC', 'Only two resistor values; each bit adds a binary-weighted current.'], ['ADC types', 'Flash (fastest, 2ⁿ−1 comparators), SAR (n steps), dual-slope (accurate, slow), sigma-delta (high resolution).'], ['Resolution', 'One LSB = V<sub>ref</sub> / 2ⁿ. Quantisation error ≤ ½ LSB.'], ['Clock frequency limit', 'f<sub>max</sub> = 1 / (t<sub>clk→Q</sub> + logic delay + setup time).']])}`,
   mount(root) {
     const nm = () => {
       const oh = +$('#nm-oh', root).value, ih = +$('#nm-ih', root).value, il = +$('#nm-il', root).value, ol = +$('#nm-ol', root).value, H = oh - ih, L = il - ol, mx = Math.max(oh, ih) + 0.5, y = (v) => 180 - (v / mx) * 160;
       $('#nm-out', root).innerHTML = `<div class="sched-wrap"><svg class="nm" viewBox="0 0 360 200"><rect class="zone hi" x="40" y="${y(mx)}" width="120" height="${y(oh) - y(mx)}"/><rect class="zone lo" x="40" y="${y(ol)}" width="120" height="${y(0) - y(ol)}"/><rect class="zone hi" x="200" y="${y(mx)}" width="120" height="${y(ih) - y(mx)}"/><rect class="zone lo" x="200" y="${y(il)}" width="120" height="${y(0) - y(il)}"/><rect class="zone bad" x="200" y="${y(ih)}" width="120" height="${y(il) - y(ih)}"/>
         <text x="100" y="196" class="tk">driver output</text><text x="260" y="196" class="tk">receiver input</text>${[['VOH', oh, 40], ['VOL', ol, 40], ['VIH', ih, 200], ['VIL', il, 200]].map(([n, v, x]) => `<line class="gl" x1="${x}" x2="${x + 120}" y1="${y(v)}" y2="${y(v)}"/><text class="tk" x="${x === 40 ? 20 : 340}" y="${y(v) + 4}">${n}</text>`).join('')}<text class="tk" x="260" y="${(y(ih) + y(il)) / 2 + 4}">undefined</text></svg>
-        <div class="stat-row" style="flex-direction:column"><div class="stat"><b>${H.toFixed(2)} V</b><span>NM<sub>H</sub> = V<sub>OH</sub> − V<sub>IH</sub></span></div><div class="stat"><b>${L.toFixed(2)} V</b><span>NM<sub>L</sub> = V<sub>IL</sub> − V<sub>OL</sub></span></div><p class="small muted">${H < 0 || L < 0 ? '⚠️ Negative margin — these parts are not compatible.' : 'Noise smaller than the margin cannot flip a logic level.'}</p></div></div>`;
+        <div class="stat-row" style="flex-direction:column"><div class="stat"><b>${H.toFixed(2)} V</b><span>NM<sub>H</sub> = V<sub>OH</sub> − V<sub>IH</sub></span></div><div class="stat"><b>${L.toFixed(2)} V</b><span>NM<sub>L</sub> = V<sub>IL</sub> − V<sub>OL</sub></span></div><p class="small muted">${H < 0 || L < 0 ? 'Negative margin — these parts are not compatible.' : 'Noise smaller than the margin cannot flip a logic level.'}</p></div></div>`;
     };
     root.addEventListener('input', (e) => { if (e.target.id?.startsWith('nm-o') || e.target.id?.startsWith('nm-i')) nm(); });
     $('#nm-pre', root).addEventListener('change', (e) => { if (!e.target.value) return; const [a, b, c, d] = e.target.value.split(','); $('#nm-oh', root).value = a; $('#nm-ih', root).value = b; $('#nm-il', root).value = c; $('#nm-ol', root).value = d; e.target.value = ''; nm(); });

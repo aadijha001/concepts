@@ -33,14 +33,14 @@ function dfsFrames(s) {
   return F;
 }
 const bfsDfs = {
-  id: 'bfs-dfs', section: 'algo', group: 'Graph Algorithms', title: 'BFS & DFS', icon: '🌊', level: 'Beginner',
+  id: 'bfs-dfs', section: 'algo', group: 'Graph Algorithms', title: 'BFS & DFS', level: 'Beginner',
   tags: ['breadth-first', 'depth-first', 'graph traversal', 'queue', 'stack', 'shortest path'],
   summary: 'The two fundamental ways to explore a graph — side by side.',
   tldr: '<b>BFS</b> explores in rings — all neighbours first, using a <b>queue</b>. It finds shortest paths in unweighted graphs. <b>DFS</b> dives as deep as possible before backtracking, using a <b>stack</b> (or recursion). Both visit every vertex and edge once: <b>O(V + E)</b>.',
   html: `<div class="row"><label>start <select id="bd-s">${Object.keys(GN).map((k) => `<option>${k}</option>`).join('')}</select></label></div>
   <div id="bd-tabs"></div>
-  ${table(['', 'BFS', 'DFS'], [['Data structure', 'Queue', 'Stack / recursion'], ['Explores', 'level by level', 'one branch to the end'], ['Shortest path (unweighted)', '✅ yes', '❌ no'], ['Memory', 'O(width)', 'O(depth)'], ['Great for', 'shortest path, nearest X, level order', 'cycle detection, topological sort, connected components, backtracking, mazes']])}
-  ${cards([['Number of islands', 'Flood fill a grid with BFS/DFS.', '🏝️'], ['Rotting oranges', 'Multi-source BFS — all rotten oranges start in the queue.', '🍊'], ['Word ladder', 'BFS over words differing by one letter.', '🪜'], ['Detect cycle', 'DFS with colors: white/gray/black.', '♻️'], ['Bipartite check', 'BFS 2-coloring.', '🎨'], ['Clone graph', 'DFS + hash map of copies.', '🧬']])}`,
+  ${table(['', 'BFS', 'DFS'], [['Data structure', 'Queue', 'Stack / recursion'], ['Explores', 'level by level', 'one branch to the end'], ['Shortest path (unweighted)', '✓ yes', '✗ no'], ['Memory', 'O(width)', 'O(depth)'], ['Great for', 'shortest path, nearest X, level order', 'cycle detection, topological sort, connected components, backtracking, mazes']])}
+  ${cards([['Number of islands', 'Flood fill a grid with BFS/DFS.'], ['Rotting oranges', 'Multi-source BFS — all rotten oranges start in the queue.'], ['Word ladder', 'BFS over words differing by one letter.'], ['Detect cycle', 'DFS with colors: white/gray/black.'], ['Bipartite check', 'BFS 2-coloring.'], ['Clone graph', 'DFS + hash map of copies.']])}`,
   mount(root) {
     const R = (s, f, kind) => {
       const nodeCls = {}; Object.keys(GN).forEach((k) => (nodeCls[k] = f.seen.has(k) ? (f.order.includes(k) ? 'visited' : 'frontier') : ''));
@@ -51,8 +51,8 @@ const bfsDfs = {
     };
     let cur;
     tabs($('#bd-tabs', root), [
-      { label: '🌊 BFS', mount: (h) => { const p = new Player(h, { code: `q = deque([s]); seen = {s}\n\nwhile q:\n    u = q.popleft()\n    for v in graph[u]:\n        if v not in seen:\n            seen.add(v); q.append(v)`, render: (s, f) => R(s, f, 'bfs'), height: 420 }); cur = () => p.load(bfsFrames($('#bd-s', root).value)); cur(); } },
-      { label: '🌲 DFS', mount: (h) => { const p = new Player(h, { code: `def dfs(u):\n    seen.add(u)\n    for v in graph[u]:\n        if v not in seen:\n            dfs(v)`, render: (s, f) => R(s, f, 'dfs'), height: 420 }); cur = () => p.load(dfsFrames($('#bd-s', root).value)); cur(); } },
+      { label: 'BFS', mount: (h) => { const p = new Player(h, { code: `q = deque([s]); seen = {s}\n\nwhile q:\n    u = q.popleft()\n    for v in graph[u]:\n        if v not in seen:\n            seen.add(v); q.append(v)`, render: (s, f) => R(s, f, 'bfs'), height: 420 }); cur = () => p.load(bfsFrames($('#bd-s', root).value)); cur(); } },
+      { label: 'DFS', mount: (h) => { const p = new Player(h, { code: `def dfs(u):\n    seen.add(u)\n    for v in graph[u]:\n        if v not in seen:\n            dfs(v)`, render: (s, f) => R(s, f, 'dfs'), height: 420 }); cur = () => p.load(dfsFrames($('#bd-s', root).value)); cur(); } },
     ]);
     $('#bd-s', root).addEventListener('change', () => cur());
   },
@@ -61,18 +61,18 @@ const bfsDfs = {
 
 // ============================================================ Pathfinding playground
 const pathfinding = {
-  id: 'pathfinding', section: 'algo', group: 'Graph Algorithms', title: 'Pathfinding Playground', icon: '🚀', level: 'Intermediate',
+  id: 'pathfinding', section: 'algo', group: 'Graph Algorithms', title: 'Pathfinding Playground', level: 'Intermediate',
   tags: ['A*', 'Dijkstra', 'BFS', 'DFS', 'greedy best-first', 'heuristic', 'grid', 'maze'],
   summary: 'Draw walls, drop mountains, and race BFS, DFS, Dijkstra, A* and Greedy.',
   tldr: 'A grid is a graph: each cell connects to its 4 neighbours. <b>BFS</b> floods evenly, <b>DFS</b> wanders, <b>Dijkstra</b> respects costs, <b>Greedy best-first</b> rushes toward the goal, and <b>A*</b> combines both: <code>f = g (cost so far) + h (estimated cost to goal)</code>.',
   html: `<div class="panel">
     <div class="row"><select id="pf-alg"><option value="astar">A* (Manhattan)</option><option value="dijkstra">Dijkstra</option><option value="bfs">BFS</option><option value="dfs">DFS</option><option value="greedy">Greedy best-first</option></select>
-    <button class="btn primary" id="pf-run">▶ Visualise</button><button class="btn" id="pf-maze">🧱 maze</button><button class="btn" id="pf-rand">🎲 random walls</button><button class="btn ghost" id="pf-clear">clear path</button><button class="btn ghost" id="pf-wipe">clear board</button>
-    <span class="spacer"></span><label>draw <select id="pf-tool"><option value="wall">walls</option><option value="weight">⛰ mountains (cost 5)</option></select></label></div>
+    <button class="btn primary" id="pf-run">Visualise</button><button class="btn" id="pf-maze">maze</button><button class="btn" id="pf-rand">random walls</button><button class="btn ghost" id="pf-clear">clear path</button><button class="btn ghost" id="pf-wipe">clear board</button>
+    <span class="spacer"></span><label>draw <select id="pf-tool"><option value="wall">walls</option><option value="weight">mountains (cost 5)</option></select></label></div>
     <div id="pf-grid"></div>
-    <div class="row"><span class="muted small">Drag on the grid to draw. Drag 🚀 or 🎯 to move them.</span><span class="spacer"></span><span class="badge-pill" id="pf-stats">—</span></div>
+    <div class="row"><span class="muted small">Drag on the grid to draw. Drag S or T to move them.</span><span class="spacer"></span><span class="badge-pill" id="pf-stats">—</span></div>
   </div>
-  ${table(['Algorithm', 'Weighted?', 'Shortest path?', 'Explores'], [['BFS', '❌', '✅ (unweighted)', 'in all directions equally'], ['DFS', '❌', '❌', 'one deep branch at a time'], ['Dijkstra', '✅', '✅', 'cheapest-first, like a ripple'], ['Greedy best-first', '❌', '❌', 'whatever looks closest to the goal'], ['A*', '✅', '✅ (admissible h)', 'cheapest g + h — focused and optimal']])}
+  ${table(['Algorithm', 'Weighted?', 'Shortest path?', 'Explores'], [['BFS', '✗', '✓ (unweighted)', 'in all directions equally'], ['DFS', '✗', '✗', 'one deep branch at a time'], ['Dijkstra', '✓', '✓', 'cheapest-first, like a ripple'], ['Greedy best-first', '✗', '✗', 'whatever looks closest to the goal'], ['A*', '✓', '✓ (admissible h)', 'cheapest g + h — focused and optimal']])}
   ${callout('<b>A* heuristic must be admissible</b> (never overestimate) to guarantee the shortest path. On a 4-direction grid, Manhattan distance |dx| + |dy| is perfect. Games, robot navigation and Google Maps–style routing all build on A*.', 'tip')}`,
   mount(root) {
     const C = 33, Rw = 15; let start = [7, 4], end = [7, 28];
@@ -173,7 +173,7 @@ function dijkstraFrames(s) {
   return F;
 }
 const dijkstra = {
-  id: 'dijkstra', section: 'algo', group: 'Graph Algorithms', title: "Dijkstra's Shortest Path", icon: '🗺️', level: 'Intermediate',
+  id: 'dijkstra', section: 'algo', group: 'Graph Algorithms', title: "Dijkstra's Shortest Path", level: 'Intermediate',
   tags: ['shortest path', 'weighted graph', 'priority queue', 'relaxation', 'Bellman-Ford', 'Floyd-Warshall'],
   summary: 'Greedy shortest paths with a priority queue — watch the edges relax.',
   tldr: 'Dijkstra repeatedly picks the unvisited vertex with the <b>smallest known distance</b>, finalises it, and <b>relaxes</b> its edges (“can I reach a neighbour more cheaply through here?”). With a binary heap: <b>O((V + E) log V)</b>. Requires <b>non-negative</b> weights.',
@@ -211,16 +211,16 @@ function topoFrames() {
     const u = q.shift(); order.push(u); snap(u, `Take <b>${u}</b> — add it to the order`, {}, [4, 5]);
     for (const v of g[u]) { indeg[v]--; snap(u, `Remove edge ${u}→${v}: in-degree of ${v} drops to ${indeg[v]}${indeg[v] === 0 ? ' → <b>ready!</b> enqueue' : ''}`, { [`${u}-${v}`]: 'bad' }, [6, 7, 8]); if (!indeg[v]) q.push(v); }
   }
-  snap(null, order.length === Object.keys(indeg).length ? `✅ Valid study order: ${order.join(' → ')}` : '❌ Some nodes never reached in-degree 0 → there is a cycle!');
+  snap(null, order.length === Object.keys(indeg).length ? `✓ Valid study order: ${order.join(' → ')}` : '✗ Some nodes never reached in-degree 0 → there is a cycle!');
   return F;
 }
 const topo = {
-  id: 'topo-sort', section: 'algo', group: 'Graph Algorithms', title: 'Topological Sort', icon: '📚', level: 'Intermediate',
+  id: 'topo-sort', section: 'algo', group: 'Graph Algorithms', title: 'Topological Sort', level: 'Intermediate',
   tags: ['DAG', 'Kahn', 'in-degree', 'dependencies', 'course schedule', 'build order'],
   summary: 'Order tasks so every dependency comes first (Kahn\'s algorithm).',
   tldr: 'A <b>topological order</b> of a directed acyclic graph (DAG) lists vertices so that every edge u→v has u before v. <b>Kahn\'s algorithm</b> repeatedly removes nodes with in-degree 0. If some nodes are never freed, the graph has a <b>cycle</b>.',
   html: `<div id="tp-p"></div>
-  ${cards([['Course schedule', 'Can you finish all courses? (cycle check)', '🎓'], ['Build systems', 'Make, Bazel, webpack compile dependencies first.', '🛠️'], ['Package managers', 'npm / pip install order.', '📦'], ['Spreadsheets', 'Recalculate cells after their inputs.', '📊'], ['Task schedulers', 'Airflow DAGs, CI pipelines.', '⏱️']])}
+  ${cards([['Course schedule', 'Can you finish all courses? (cycle check)'], ['Build systems', 'Make, Bazel, webpack compile dependencies first.'], ['Package managers', 'npm / pip install order.'], ['Spreadsheets', 'Recalculate cells after their inputs.'], ['Task schedulers', 'Airflow DAGs, CI pipelines.']])}
   ${callout('DFS alternative: run DFS and push each node onto a list <b>after</b> visiting all its descendants (post-order); reverse that list.', 'tip')}`,
   mount(root) {
     const p = new Player($('#tp-p', root), {
@@ -247,20 +247,20 @@ function kruskalFrames() {
   snap(-1, 'Sort all edges by weight. Then take each edge unless it would create a cycle (checked with union-find).');
   E.forEach(([u, v, w], i) => {
     const k = `${u}-${v}`; ec[k] = 'active'; snap(i, `Consider ${u}–${v} (weight ${w})`);
-    if (find(u) !== find(v)) { par[find(u)] = find(v); ec[k] = 'done'; total += w; used++; snap(i, `✅ ${u} and ${v} were in different components → <b>add it</b>. Total = ${total}`); }
-    else { ec[k] = 'bad'; snap(i, `❌ ${u} and ${v} already connected → would form a cycle, <b>skip</b>`); }
+    if (find(u) !== find(v)) { par[find(u)] = find(v); ec[k] = 'done'; total += w; used++; snap(i, `✓ ${u} and ${v} were in different components → <b>add it</b>. Total = ${total}`); }
+    else { ec[k] = 'bad'; snap(i, `✗ ${u} and ${v} already connected → would form a cycle, <b>skip</b>`); }
   });
   snap(E.length, `Minimum spanning tree: ${used} edges (V − 1), total weight <b>${total}</b>.`);
   return F;
 }
 const mst = {
-  id: 'mst', section: 'algo', group: 'Graph Algorithms', title: 'Minimum Spanning Tree', icon: '🌲', level: 'Intermediate',
+  id: 'mst', section: 'algo', group: 'Graph Algorithms', title: 'Minimum Spanning Tree', level: 'Intermediate',
   tags: ['Kruskal', 'Prim', 'greedy', 'union-find', 'network design'],
   summary: 'Connect every vertex as cheaply as possible — Kruskal\'s greedy edge picking.',
   tldr: 'A <b>minimum spanning tree</b> connects all vertices with V − 1 edges and the least total weight. <b>Kruskal</b> sorts edges and greedily adds the cheapest one that doesn\'t form a cycle (union-find). <b>Prim</b> grows one tree from a start vertex using a heap. Both are O(E log V).',
   html: `<div id="ms-p"></div>
   ${table(['', 'Kruskal', 'Prim'], [['Strategy', 'global cheapest edge', 'cheapest edge leaving the current tree'], ['Data structure', 'sorted edges + union-find', 'priority queue'], ['Better for', 'sparse graphs, edge lists', 'dense graphs, adjacency lists']])}
-  ${cards([['Network cabling', 'Connect offices with minimum cable.', '🔌'], ['Clustering', 'Remove the k−1 heaviest MST edges → k clusters.', '🧩'], ['Approximation', 'MST gives a 2-approximation for metric TSP.', '🧭']])}`,
+  ${cards([['Network cabling', 'Connect offices with minimum cable.'], ['Clustering', 'Remove the k−1 heaviest MST edges → k clusters.'], ['Approximation', 'MST gives a 2-approximation for metric TSP.']])}`,
   mount(root) {
     const p = new Player($('#ms-p', root), { render: (s, f) => {
       const nodeCls = {};
@@ -277,22 +277,22 @@ function intervalFrames(iv) {
   F.push({ iv: s, st: { ...st }, msg: 'Sort meetings by <b>end time</b>. Always take the one that finishes earliest — it leaves the most room.', line: 1 });
   s.forEach(([a, b], i) => {
     st[i] = 'active'; F.push({ iv: s, st: { ...st }, end, msg: `Meeting [${a}, ${b}) — starts ${a >= end ? '≥' : '<'} last end ${end === -Infinity ? '−∞' : end}`, line: 3 });
-    if (a >= end) { st[i] = 'done'; end = b; cnt++; F.push({ iv: s, st: { ...st }, end, msg: `✅ Take it. Count = ${cnt}`, line: [4, 5] }); }
-    else { st[i] = 'bad'; F.push({ iv: s, st: { ...st }, end, msg: '❌ Overlaps → skip', line: 3 }); }
+    if (a >= end) { st[i] = 'done'; end = b; cnt++; F.push({ iv: s, st: { ...st }, end, msg: `✓ Take it. Count = ${cnt}`, line: [4, 5] }); }
+    else { st[i] = 'bad'; F.push({ iv: s, st: { ...st }, end, msg: '✗ Overlaps → skip', line: 3 }); }
   });
   F.push({ iv: s, st, end, msg: `Maximum non-overlapping meetings: <b>${cnt}</b>` });
   return F;
 }
 const greedy = {
-  id: 'greedy', section: 'algo', group: 'Paradigms', title: 'Greedy Algorithms', icon: '🤑', level: 'Intermediate',
+  id: 'greedy', section: 'algo', group: 'Paradigms', title: 'Greedy Algorithms', level: 'Intermediate',
   tags: ['interval scheduling', 'activity selection', 'coin change', 'exchange argument', 'Huffman'],
   summary: 'Make the locally best choice at every step — and know when that fails.',
   tldr: 'A <b>greedy</b> algorithm commits to the choice that looks best right now and never reconsiders. It\'s fast and simple — but only correct when the problem has the <b>greedy-choice property</b> (a local optimum leads to a global one). Prove it with an <b>exchange argument</b>, or find a counterexample.',
-  html: `<h3>Interval scheduling (max meetings in one room)</h3><div class="row"><button class="btn ghost" id="gr-new">🎲 new meetings</button></div><div id="gr-p"></div>
+  html: `<h3>Interval scheduling (max meetings in one room)</h3><div class="row"><button class="btn ghost" id="gr-new">new meetings</button></div><div id="gr-p"></div>
   <h3>When greedy fails: coin change</h3>
   <p>Greedy “take the biggest coin” works for {1, 5, 10, 25}, but not for every coin system. Try coins <b>1, 3, 4</b> with amount <b>6</b>.</p>
   <div class="panel"><div class="row"><label>coins <input id="cc-c" value="1 3 4" style="width:120px"></label><label>amount <input id="cc-a" type="number" value="6"></label><button class="btn" id="cc-go">Compare</button></div><div class="split" id="cc-out"></div></div>
-  ${cards([['Activity selection', 'Earliest finish time first.', '📅'], ['Fractional knapsack', 'Best value/weight ratio first (0/1 knapsack needs DP!).', '🎒'], ['Huffman coding', 'Merge the two least frequent symbols.', '🗜️'], ['Dijkstra & Prim', 'Greedy on the cheapest frontier.', '🗺️'], ['Jump game', 'Track the farthest reachable index.', '🦘'], ['Gas station', 'If total gas ≥ cost, start after the worst deficit.', '⛽']])}`,
+  ${cards([['Activity selection', 'Earliest finish time first.'], ['Fractional knapsack', 'Best value/weight ratio first (0/1 knapsack needs DP!).'], ['Huffman coding', 'Merge the two least frequent symbols.'], ['Dijkstra & Prim', 'Greedy on the cheapest frontier.'], ['Jump game', 'Track the farthest reachable index.'], ['Gas station', 'If total gas ≥ cost, start after the worst deficit.']])}`,
   mount(root) {
     const p = new Player($('#gr-p', root), { code: `meetings.sort(key=lambda m: m.end)\nend, count = -inf, 0\nfor s, e in meetings:\n    if s >= end:\n        end = e; count += 1`, render: (s, f) => {
       const max = Math.max(...f.iv.map((x) => x[1]));
@@ -307,8 +307,8 @@ const greedy = {
       const dp = Array(A + 1).fill(Infinity), from = Array(A + 1); dp[0] = 0;
       for (let x = 1; x <= A; x++) for (const c of coins) if (c <= x && dp[x - c] + 1 < dp[x]) { dp[x] = dp[x - c] + 1; from[x] = c; }
       const d = []; if (dp[A] < Infinity) { let x = A; while (x) { d.push(from[x]); x -= from[x]; } }
-      $('#cc-out', root).innerHTML = `<div class="viz-box"><b>🤑 Greedy</b><div>${r ? '<span class="badge-pill bad">stuck — no exact change!</span>' : g.map((c) => `<span class="badge-pill">${c}</span>`).join(' ')}</div><div class="muted">${r ? '' : g.length + ' coins'}</div></div>
-        <div class="viz-box"><b>🧠 Dynamic programming</b><div>${d.length ? d.map((c) => `<span class="badge-pill good">${c}</span>`).join(' ') : '<span class="badge-pill bad">impossible</span>'}</div><div class="muted">${d.length ? d.length + ' coins (optimal)' : ''}</div></div>`;
+      $('#cc-out', root).innerHTML = `<div class="viz-box"><b>Greedy</b><div>${r ? '<span class="badge-pill bad">stuck — no exact change!</span>' : g.map((c) => `<span class="badge-pill">${c}</span>`).join(' ')}</div><div class="muted">${r ? '' : g.length + ' coins'}</div></div>
+        <div class="viz-box"><b>Dynamic programming</b><div>${d.length ? d.map((c) => `<span class="badge-pill good">${c}</span>`).join(' ') : '<span class="badge-pill bad">impossible</span>'}</div><div class="muted">${d.length ? d.length + ' coins (optimal)' : ''}</div></div>`;
     });
     $('#cc-go', root).click();
   },
@@ -322,18 +322,18 @@ function queensFrames(n) {
   const snap = (msg, extra = {}) => F.push({ n, cols: [...cols], tries, backs, msg, ...extra });
   (function place(r) {
     if (F.length > 1400) return true;
-    if (r === n) { sols++; snap(`🎉 All ${n} queens placed! Solution found after ${tries} tries and ${backs} backtracks.`, { solved: true }); return true; }
+    if (r === n) { sols++; snap(`All ${n} queens placed! Solution found after ${tries} tries and ${backs} backtracks.`, { solved: true }); return true; }
     for (let c = 0; c < n; c++) {
       tries++;
       if (ok(r, c)) { cols[r] = c; snap(`Row ${r}: place queen at column ${c} — safe so far`, { tr: [r, c], good: true }); if (place(r + 1)) return true; cols[r] = -1; backs++; snap(`Dead end below → <b>backtrack</b>: remove queen from row ${r}, col ${c}`, { tr: [r, c] }); }
-      else snap(`Row ${r}, col ${c} is attacked ❌`, { tr: [r, c], bad: true });
+      else snap(`Row ${r}, col ${c} is attacked ✗`, { tr: [r, c], bad: true });
     }
     return false;
   })(0);
   return F;
 }
 const backtracking = {
-  id: 'backtracking', section: 'algo', group: 'Paradigms', title: 'Backtracking', icon: '♛', level: 'Intermediate',
+  id: 'backtracking', section: 'algo', group: 'Paradigms', title: 'Backtracking', level: 'Intermediate',
   tags: ['N-Queens', 'subsets', 'permutations', 'pruning', 'sudoku', 'DFS'],
   summary: 'Try a choice, recurse, undo it. Watch N-Queens solve itself.',
   tldr: '<b>Backtracking</b> builds a solution one choice at a time. If a partial solution can\'t possibly work, it <b>prunes</b> that branch and <b>undoes</b> the last choice. It\'s DFS over the tree of all possible decisions.',
@@ -347,12 +347,12 @@ const backtracking = {
         path.append(c)                       # choose
         backtrack(path, next_choices)        # explore
         path.pop()                           # un-choose`, 'python')}
-  ${cards([['Subsets', '2ⁿ leaves: include or exclude each item.', '🧺'], ['Permutations', 'n! leaves: pick an unused element.', '🔀'], ['Combination sum', 'Reuse allowed; prune when sum exceeds target.', '➕'], ['Sudoku solver', 'Fill cells; prune on row/col/box conflicts.', '🔢'], ['Word search', 'DFS on grid, mark/unmark visited.', '🔍'], ['Palindrome partitioning', 'Cut only where the prefix is a palindrome.', '🪞']])}`,
+  ${cards([['Subsets', '2ⁿ leaves: include or exclude each item.'], ['Permutations', 'n! leaves: pick an unused element.'], ['Combination sum', 'Reuse allowed; prune when sum exceeds target.'], ['Sudoku solver', 'Fill cells; prune on row/col/box conflicts.'], ['Word search', 'DFS on grid, mark/unmark visited.'], ['Palindrome partitioning', 'Cut only where the prefix is a palindrome.']])}`,
   mount(root) {
     const p = new Player($('#nq-p', root), { render: (s, f) => {
       const att = new Set(); f.cols.forEach((c, r) => { if (c < 0) return; for (let i = 0; i < f.n; i++) { att.add(`${r},${i}`); att.add(`${i},${c}`); const d = i - r; [[r + d, c + d], [r + d, c - d]].forEach(([a, b]) => { if (a >= 0 && a < f.n && b >= 0 && b < f.n) att.add(`${a},${b}`); }); } });
       let b = `<div class="board" style="grid-template-columns:repeat(${f.n},auto)">`;
-      for (let r = 0; r < f.n; r++) for (let c = 0; c < f.n; c++) { const q = f.cols[r] === c; const t = f.tr && f.tr[0] === r && f.tr[1] === c; b += `<div class="sq ${(r + c) % 2 ? 'd' : 'l'} ${!q && att.has(`${r},${c}`) ? 'att' : ''} ${t ? (f.bad ? 'try' : 'ok') : ''}">${q ? '♛' : t && f.bad ? '✖' : ''}</div>`; }
+      for (let r = 0; r < f.n; r++) for (let c = 0; c < f.n; c++) { const q = f.cols[r] === c; const t = f.tr && f.tr[0] === r && f.tr[1] === c; b += `<div class="sq ${(r + c) % 2 ? 'd' : 'l'} ${!q && att.has(`${r},${c}`) ? 'att' : ''} ${t ? (f.bad ? 'try' : 'ok') : ''}">${q ? '♛' : t && f.bad ? '✗' : ''}</div>`; }
       s.innerHTML = b + '</div>'; $('#nq-s', root).textContent = `tries ${f.tries} · backtracks ${f.backs}`;
     }, speed: 7, height: 380 });
     const go = () => p.load(queensFrames(clamp(+$('#nq-n', root).value, 4, 8)));
@@ -415,19 +415,19 @@ const DP_PROBLEMS = {
     } },
 };
 const dp = {
-  id: 'dp', section: 'algo', group: 'Paradigms', title: 'Dynamic Programming', icon: '🧮', level: 'Advanced',
+  id: 'dp', section: 'algo', group: 'Paradigms', title: 'Dynamic Programming', level: 'Advanced',
   tags: ['memoization', 'tabulation', 'LCS', 'edit distance', 'knapsack', 'coin change', 'subproblems'],
   summary: 'Solve each subproblem once, store it, reuse it. With a step-by-step DP table lab.',
   tldr: '<b>Dynamic programming</b> = recursion + remembering. It applies when a problem has <b>optimal substructure</b> (the best answer is built from best answers to subproblems) and <b>overlapping subproblems</b> (the same subproblems recur). Solve top-down with <b>memoization</b> or bottom-up with <b>tabulation</b>.',
   html: `<h3>How to handle a DP question — the 5-step recipe</h3>
   ${'<div class="panel">' + [['Define the state', 'What does dp[i] (or dp[i][j]) mean in words? e.g. “fewest coins to make amount i”. This is the hardest and most important step.'], ['Find the transition', 'How does dp[i] depend on smaller states? Think about the <b>last decision</b>: which coin did I use last? did I take item i?'], ['Set base cases', 'The smallest states you know directly: dp[0] = 0, empty strings, etc.'], ['Choose the order', 'Fill the table so dependencies are computed first (or let memoized recursion handle it).'], ['Extract the answer', 'Usually dp[n] or dp[m][n]; trace back through the table to recover the actual choices.']].map(([t, d], i) => `<div class="row" style="align-items:flex-start;margin:6px 0"><span class="q-num" style="font-size:.9rem">${i + 1}</span><div><b>${t}</b><div class="muted small">${d}</div></div></div>`).join('') + '</div>'}
-  <h3>🧪 DP table lab</h3>
+  <h3>DP table lab</h3>
   <p>Pick a classic problem and watch the table fill. Amber cells are the subproblems the current cell depends on.</p>
   <div class="panel"><div class="row"><select id="dp-prob">${Object.entries(DP_PROBLEMS).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join('')}</select><span id="dp-inputs" class="row" style="margin:0"></span><button class="btn" id="dp-go">Build table</button></div><div class="muted small" id="dp-desc"></div><div id="dp-p"></div></div>
   <h3>Top-down vs bottom-up</h3>
   ${table(['', 'Memoization (top-down)', 'Tabulation (bottom-up)'], [['Style', 'recursive + cache', 'iterative loops over a table'], ['Computes', 'only states actually needed', 'every state'], ['Risk', 'recursion depth limits', 'must figure out fill order'], ['Space optimisation', 'harder', 'easy — often keep only the last row']])}
   <h3>Recognise the pattern</h3>
-  ${cards([['1D linear', 'Climbing stairs, house robber, decode ways — dp[i] from dp[i-1], dp[i-2].', '🪜'], ['Knapsack', '0/1 knapsack, partition equal subset sum, target sum.', '🎒'], ['Unbounded knapsack', 'Coin change, rod cutting.', '🪙'], ['Two strings (grid)', 'LCS, edit distance, distinct subsequences.', '🔤'], ['Intervals', 'Burst balloons, matrix-chain multiplication, palindromic substrings.', '📏'], ['LIS', 'Longest increasing subsequence — O(n²) DP or O(n log n) with patience sorting.', '📈'], ['Grid paths', 'Unique paths, min path sum.', '🧭'], ['Trees / bitmask / digits', 'DP on trees, TSP with bitmasks, digit DP.', '🌳']])}
+  ${cards([['1D linear', 'Climbing stairs, house robber, decode ways — dp[i] from dp[i-1], dp[i-2].'], ['Knapsack', '0/1 knapsack, partition equal subset sum, target sum.'], ['Unbounded knapsack', 'Coin change, rod cutting.'], ['Two strings (grid)', 'LCS, edit distance, distinct subsequences.'], ['Intervals', 'Burst balloons, matrix-chain multiplication, palindromic substrings.'], ['LIS', 'Longest increasing subsequence — O(n²) DP or O(n log n) with patience sorting.'], ['Grid paths', 'Unique paths, min path sum.'], ['Trees / bitmask / digits', 'DP on trees, TSP with bitmasks, digit DP.']])}
   ${callout('<b>Signals that it\'s DP:</b> “count the number of ways”, “minimum/maximum cost”, “is it possible to…”, choices at each step that affect later choices, and a brute-force recursion that repeats work.', 'tip')}`,
   mount(root) {
     const p = new Player($('#dp-p', root), { render: () => {}, height: 220 });

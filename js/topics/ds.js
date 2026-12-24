@@ -2,7 +2,7 @@ import { $, $$, el, Player, animate, tabs, codeBlock, callout, cards, table, arr
 
 // ============================================================ Arrays / dynamic arrays
 const arrays = {
-  id: 'arrays', section: 'ds', group: 'Linear', title: 'Arrays & Dynamic Arrays', icon: '📦', level: 'Beginner',
+  id: 'arrays', section: 'ds', group: 'Linear', title: 'Arrays & Dynamic Arrays', level: 'Beginner',
   tags: ['contiguous', 'amortized', 'resize', 'vector', 'list'],
   summary: 'Contiguous memory, O(1) indexing, and how ArrayList grows by doubling.',
   tldr: 'An array stores elements in <b>contiguous</b> memory, so element <i>i</i> lives at <code>base + i × size</code> → O(1) access. A <b>dynamic array</b> (Python list, Java ArrayList, C++ vector) doubles its capacity when full, making <code>append</code> O(1) <i>amortized</i>.',
@@ -13,7 +13,7 @@ const arrays = {
   ${table(['Operation', 'Cost', 'Why'], [['a[i] read/write', '<span class="cx g">O(1)</span>', 'address arithmetic'], ['append / push', '<span class="cx g">O(1)*</span>', '*amortized; occasional O(n) resize'], ['insert / delete at front or middle', '<span class="cx r">O(n)</span>', 'every later element must shift'], ['search (unsorted)', '<span class="cx y">O(n)</span>', 'scan everything'], ['search (sorted)', '<span class="cx g">O(log n)</span>', 'binary search']])}
   ${callout('<b>Why arrays are fast in practice:</b> contiguous memory is cache-friendly. The CPU loads 64-byte cache lines, so scanning an array touches far fewer slow memory fetches than chasing linked-list pointers.', 'tip')}
   <h3>Common array patterns</h3>
-  ${cards([['Two pointers', 'pair sums, reversing, partitioning', '👉👈'], ['Sliding window', 'best subarray of size k, longest unique substring', '🪟'], ['Prefix sums', 'O(1) range-sum queries', '➕'], ['In-place swaps', 'Dutch national flag, cyclic sort', '🔁'], ['Matrix (2D arrays)', 'row-major layout: a[r][c] = base + r·cols + c', '🔢']])}`,
+  ${cards([['Two pointers', 'pair sums, reversing, partitioning'], ['Sliding window', 'best subarray of size k, longest unique substring'], ['Prefix sums', 'O(1) range-sum queries'], ['In-place swaps', 'Dutch national flag, cyclic sort'], ['Matrix (2D arrays)', 'row-major layout: a[r][c] = base + r·cols + c']])}`,
   mount(root) {
     let cap = 2, data = [], copies = 0, pushes = 0, busy = false;
     const viz = $('#da-viz', root);
@@ -80,11 +80,11 @@ function revFrames(vals) {
     prev = curr; snap(next, 'Advance <b>prev = curr</b>.', 7);
     curr = next; snap(null, 'Advance <b>curr = next</b>.', 8);
   }
-  snap(null, '🎉 curr is null — <b>prev</b> is the new head. O(n) time, O(1) space.', 9);
+  snap(null, 'curr is null — <b>prev</b> is the new head. O(n) time, O(1) space.', 9);
   return F;
 }
 const linkedList = {
-  id: 'linked-list', section: 'ds', group: 'Linear', title: 'Linked List', icon: '🔗', level: 'Beginner',
+  id: 'linked-list', section: 'ds', group: 'Linear', title: 'Linked List', level: 'Beginner',
   tags: ['singly', 'doubly', 'pointers', 'reverse', 'nodes'],
   summary: 'Nodes chained by pointers. Insert/delete anywhere in O(1) once you\'re there.',
   tldr: 'A linked list is a chain of <b>nodes</b>; each node holds a value and a pointer to the <b>next</b> node (and to the <b>previous</b> one in a doubly linked list). No contiguous memory, so no O(1) indexing — but splicing nodes in or out is O(1).',
@@ -96,7 +96,7 @@ const linkedList = {
   <div id="ll-rev"></div>
   ${table(['Operation', 'Singly', 'Doubly', 'Array'], [['Access i-th', '<span class="cx r">O(n)</span>', '<span class="cx r">O(n)</span>', '<span class="cx g">O(1)</span>'], ['Insert/delete at head', '<span class="cx g">O(1)</span>', '<span class="cx g">O(1)</span>', '<span class="cx r">O(n)</span>'], ['Insert at tail (with tail ptr)', '<span class="cx g">O(1)</span>', '<span class="cx g">O(1)</span>', '<span class="cx g">O(1)*</span>'], ['Delete given node', '<span class="cx y">O(n)</span> (need prev)', '<span class="cx g">O(1)</span>', '<span class="cx r">O(n)</span>'], ['Search', '<span class="cx y">O(n)</span>', '<span class="cx y">O(n)</span>', '<span class="cx y">O(n)</span>']])}
   <h3>Must-know linked-list techniques</h3>
-  ${cards([['Dummy head', 'A sentinel node before head removes edge cases when the head changes.', '🎭'], ['Fast & slow pointers', 'Find the middle, detect a cycle (Floyd), find the k-th from end.', '🐢🐇'], ['Reverse in place', 'prev/curr/next dance — also used to check palindromes.', '🔄'], ['Merge two sorted lists', 'Building block of merge sort on lists.', '🔀'], ['Real uses', 'LRU caches (doubly + hashmap), undo history, OS free-lists, music playlists.', '🎵']])}`,
+  ${cards([['Dummy head', 'A sentinel node before head removes edge cases when the head changes.'], ['Fast & slow pointers', 'Find the middle, detect a cycle (Floyd), find the k-th from end.', 'slow, fast'], ['Reverse in place', 'prev/curr/next dance — also used to check palindromes.'], ['Merge two sorted lists', 'Building block of merge sort on lists.'], ['Real uses', 'LRU caches (doubly + hashmap), undo history, OS free-lists, music playlists.']])}`,
   mount(root) {
     let vals = [3, 8, 15, 4, 23], busy = false;
     const viz = $('#ll-viz', root), msg = $('#ll-msg', root), dbl = $('#ll-dbl', root);
@@ -121,8 +121,8 @@ const linkedList = {
       }
       if (op === 'mid') {
         const F = []; let s = 0, f = 0;
-        while (f + 2 <= vals.length - 1 || f + 1 === vals.length - 1) { F.push({ vals, cls: { [s]: 'active', [f]: 'cmp' }, tags: s === f ? { [s]: '🐢🐇' } : { [s]: '🐢 slow', [f]: '🐇 fast' }, msg: 'slow moves 1, fast moves 2' }); s++; f = Math.min(f + 2, vals.length - 1); if (f === vals.length - 1) break; }
-        F.push({ vals, cls: { [s]: 'done' }, tags: { [s]: 'middle', [f]: '🐇' }, msg: `fast reached the end → slow is at the <b>middle</b> (${vals[s]}). One pass!` });
+        while (f + 2 <= vals.length - 1 || f + 1 === vals.length - 1) { F.push({ vals, cls: { [s]: 'active', [f]: 'cmp' }, tags: s === f ? { [s]: 'slow, fast' } : { [s]: 'slow', [f]: 'fast' }, msg: 'slow moves 1, fast moves 2' }); s++; f = Math.min(f + 2, vals.length - 1); if (f === vals.length - 1) break; }
+        F.push({ vals, cls: { [s]: 'done' }, tags: { [s]: 'middle', [f]: 'fast' }, msg: `fast reached the end → slow is at the <b>middle</b> (${vals[s]}). One pass!` });
         await run(F);
       }
     });
@@ -167,30 +167,30 @@ function parenFrames(s) {
     if ('([{'.includes(c)) { st.push(c); F.push({ chars, i, st: [...st], top: 'active', msg: `'${c}' is an opener → <b>push</b>`, line: [4, 5] }); }
     else if (')]}'.includes(c)) {
       if (st.length && st[st.length - 1] === pairs[c]) { F.push({ chars, i, st: [...st], top: 'done', msg: `'${c}' matches top '${pairs[c]}' → <b>pop</b>`, line: [6, 7] }); st.pop(); F.push({ chars, i, st: [...st], msg: 'popped', line: 7 }); }
-      else { F.push({ chars, i, st: [...st], top: 'bad', bad: true, msg: `❌ '${c}' doesn't match ${st.length ? `top '${st[st.length - 1]}'` : 'an empty stack'} → <b>invalid</b>`, line: [6, 8] }); return F; }
+      else { F.push({ chars, i, st: [...st], top: 'bad', bad: true, msg: `✗ '${c}' doesn't match ${st.length ? `top '${st[st.length - 1]}'` : 'an empty stack'} → <b>invalid</b>`, line: [6, 8] }); return F; }
     } else F.push({ chars, i, st: [...st], msg: `'${c}' ignored` });
   }
-  F.push({ chars, i: chars.length, st: [...st], bad: st.length > 0, msg: st.length ? `❌ Leftover openers on the stack → <b>invalid</b>` : '✅ Stack empty at the end → <b>valid</b>!', line: 9 });
+  F.push({ chars, i: chars.length, st: [...st], bad: st.length > 0, msg: st.length ? `✗ Leftover openers on the stack → <b>invalid</b>` : '✓ Stack empty at the end → <b>valid</b>!', line: 9 });
   return F;
 }
 const stack = {
-  id: 'stack', section: 'ds', group: 'Stacks & Queues', title: 'Stack (LIFO)', icon: '🥞', level: 'Beginner',
+  id: 'stack', section: 'ds', group: 'Stacks & Queues', title: 'Stack (LIFO)', level: 'Beginner',
   tags: ['LIFO', 'push', 'pop', 'parentheses', 'undo'],
   summary: 'Last in, first out — undo buttons, call stacks, bracket matching.',
   tldr: 'A stack only lets you touch the <b>top</b>: <code>push</code> adds, <code>pop</code> removes the most recently added item. Last-In-First-Out. Every operation is O(1).',
   html: `<h3>Push & pop</h3>
-  <div class="panel"><div class="row"><input id="st-v" value="🍕" style="width:70px"><button class="btn primary" id="st-push">push</button><button class="btn" id="st-pop">pop</button><button class="btn" id="st-peek">peek</button></div>
+  <div class="panel"><div class="row"><input id="st-v" value="C" style="width:70px"><button class="btn primary" id="st-push">push</button><button class="btn" id="st-pop">pop</button><button class="btn" id="st-peek">peek</button></div>
   <div class="viz-box"><div id="st-viz"></div><div class="viz-msg" id="st-msg"></div></div></div>
   <h3>Exercise: valid parentheses</h3>
   <p>Type any bracket string and step through the classic algorithm.</p>
   <div class="row"><input id="pp-in" value="{[()()]}(" style="width:220px;font-family:var(--mono)"><button class="btn" id="pp-go">Check</button></div>
   <div id="pp-p"></div>
   <h3>Where stacks show up</h3>
-  ${cards([['Function calls', 'The call stack stores return addresses and local variables.', '📞'], ['Undo / redo', 'Each edit is pushed; undo pops it (redo is a second stack).', '↩️'], ['Browser back button', 'Visited pages are pushed; back pops.', '🔙'], ['DFS', 'Iterative depth-first search uses an explicit stack.', '🌲'], ['Expression evaluation', 'Shunting-yard, postfix evaluation, compilers.', '🧮'], ['Monotonic stack', 'Next greater element in O(n) — see next topics!', '📉']])}`,
+  ${cards([['Function calls', 'The call stack stores return addresses and local variables.'], ['Undo / redo', 'Each edit is pushed; undo pops it (redo is a second stack).'], ['Browser back button', 'Visited pages are pushed; back pops.'], ['DFS', 'Iterative depth-first search uses an explicit stack.'], ['Expression evaluation', 'Shunting-yard, postfix evaluation, compilers.'], ['Monotonic stack', 'Next greater element in O(n) — see next topics!']])}`,
   mount(root) {
-    const items = ['📘', '📗']; const viz = $('#st-viz', root), msg = $('#st-msg', root);
+    const items = ['A', 'B']; const viz = $('#st-viz', root), msg = $('#st-msg', root);
     const draw = (cls = {}) => { viz.innerHTML = stackHTML(items, { cls }); };
-    $('#st-push', root).addEventListener('click', () => { if (items.length >= 8) return (msg.innerHTML = 'Stack overflow! (capacity 8 for this demo) 💥'); items.push($('#st-v', root).value || '?'); draw({ [items.length - 1]: 'active' }); msg.innerHTML = 'push → O(1)'; });
+    $('#st-push', root).addEventListener('click', () => { if (items.length >= 8) return (msg.innerHTML = 'Stack overflow! (capacity 8 for this demo)'); items.push($('#st-v', root).value || '?'); draw({ [items.length - 1]: 'active' }); msg.innerHTML = 'push → O(1)'; });
     $('#st-pop', root).addEventListener('click', () => { if (!items.length) return (msg.innerHTML = 'Stack underflow — nothing to pop!'); const x = items.pop(); draw(); msg.innerHTML = `pop → <b>${esc(x)}</b>`; });
     $('#st-peek', root).addEventListener('click', () => { if (!items.length) return; draw({ [items.length - 1]: 'done' }); msg.innerHTML = `peek → <b>${esc(items[items.length - 1])}</b> (not removed)`; });
     draw();
@@ -211,7 +211,7 @@ const stack = {
 
 // ============================================================ Queue / Deque
 const queue = {
-  id: 'queue', section: 'ds', group: 'Stacks & Queues', title: 'Queue, Deque & Circular Buffer', icon: '🚶', level: 'Beginner',
+  id: 'queue', section: 'ds', group: 'Stacks & Queues', title: 'Queue, Deque & Circular Buffer', level: 'Beginner',
   tags: ['FIFO', 'deque', 'ring buffer', 'BFS'],
   summary: 'First in, first out — plus double-ended queues and ring buffers.',
   tldr: 'A <b>queue</b> is First-In-First-Out: enqueue at the back, dequeue from the front, like a line at a café. A <b>deque</b> allows both ends. A <b>circular buffer</b> implements a fixed-size queue in an array by wrapping indices around.',
@@ -221,7 +221,7 @@ const queue = {
   <h3>Circular buffer — how queues live in arrays</h3>
   <p>Naively dequeuing from an array's front costs O(n) shifting. Instead keep <code>head</code> and <code>tail</code> indices that <b>wrap around</b> with <code>% capacity</code>.</p>
   <div class="panel"><div class="row"><button class="btn primary" data-c="enq">enqueue</button><button class="btn" data-c="deq">dequeue</button><span class="muted small">capacity 8</span></div><div class="viz-box" id="cb-viz"></div></div>
-  ${cards([['BFS', 'Explore a graph level by level.', '🌊'], ['Task scheduling', 'Print queues, CPU run queues, job queues.', '🖨️'], ['Message queues', 'Kafka / RabbitMQ / SQS decouple services.', '📨'], ['Rate limiting & buffering', 'Ring buffers in audio, networking, logging.', '🎧'], ['Sliding window max', 'Monotonic deque — next topic but one.', '🪟']])}
+  ${cards([['BFS', 'Explore a graph level by level.'], ['Task scheduling', 'Print queues, CPU run queues, job queues.'], ['Message queues', 'Kafka / RabbitMQ / SQS decouple services.'], ['Rate limiting & buffering', 'Ring buffers in audio, networking, logging.'], ['Sliding window max', 'Monotonic deque — next topic but one.']])}
   ${callout('In Python use <code>collections.deque</code> — <code>list.pop(0)</code> is O(n)! In Java use <code>ArrayDeque</code>.', 'warn')}`,
   mount(root) {
     let dq = [5, 9, 2], n = 10;
@@ -282,19 +282,19 @@ function ngeFrames(a) {
   return F;
 }
 const monoStack = {
-  id: 'mono-stack', section: 'ds', group: 'Stacks & Queues', title: 'Monotonic Stack', icon: '📉', level: 'Intermediate',
+  id: 'mono-stack', section: 'ds', group: 'Stacks & Queues', title: 'Monotonic Stack', level: 'Intermediate',
   tags: ['next greater element', 'daily temperatures', 'histogram', 'O(n)'],
   summary: 'A stack kept sorted — answers “next greater/smaller element” in O(n).',
   tldr: 'A <b>monotonic stack</b> keeps its elements in increasing or decreasing order. When a new element would break the order, you pop — and <b>each pop is an answer</b> (“I am the next greater element for you”). Brute force is O(n²); this is O(n).',
   html: `<h3>Next Greater Element — watch it</h3>
-  <div class="row"><input id="ms-in" value="2 1 5 3 4 8 6" style="width:240px;font-family:var(--mono)"><button class="btn" id="ms-go">Run</button><button class="btn ghost" id="ms-rand">🎲</button></div>
+  <div class="row"><input id="ms-in" value="2 1 5 3 4 8 6" style="width:240px;font-family:var(--mono)"><button class="btn" id="ms-go">Run</button><button class="btn ghost" id="ms-rand">Random</button></div>
   <div id="ms-p"></div>
-  <h3>🎮 Your turn: be the algorithm</h3>
+  <h3>Your turn: be the algorithm</h3>
   <p>At each step decide: should the stack <b>pop</b> its top, or should we <b>push</b> the current element and move on? (Decreasing stack, finding next greater.)</p>
   <div class="panel" id="ms-game"></div>
   <h3>Which flavour do I need?</h3>
   ${table(['Want', 'Stack order (bottom→top)', 'Pop while'], [['Next greater element', 'decreasing', 'top < current'], ['Next smaller element', 'increasing', 'top > current'], ['Previous greater', 'decreasing', 'answer = top after popping'], ['Previous smaller', 'increasing', 'answer = top after popping']])}
-  ${cards([['Daily Temperatures', 'Days until a warmer day = distance to next greater.', '🌡️'], ['Largest Rectangle in Histogram', 'Previous & next smaller bar bound each rectangle.', '📊'], ['Stock Span', 'How many consecutive days was price ≤ today?', '📈'], ['Trapping Rain Water', 'Stack-based solution pops “valleys”.', '💧'], ['Remove K Digits', 'Greedy: pop larger digits to make the smallest number.', '🔢'], ['Sum of Subarray Minimums', 'Contribution of each element via prev/next smaller.', '➗']])}`,
+  ${cards([['Daily Temperatures', 'Days until a warmer day = distance to next greater.'], ['Largest Rectangle in Histogram', 'Previous & next smaller bar bound each rectangle.'], ['Stock Span', 'How many consecutive days was price ≤ today?'], ['Trapping Rain Water', 'Stack-based solution pops “valleys”.'], ['Remove K Digits', 'Greedy: pop larger digits to make the smallest number.'], ['Sum of Subarray Minimums', 'Contribution of each element via prev/next smaller.']])}`,
   mount(root) {
     const p = new Player($('#ms-p', root), {
       code: `res = [-1] * n\nst = []                  # indices\nfor i in range(n):\n    while st and a[st[-1]] < a[i]:\n        j = st.pop()\n        res[j] = a[i]\n    st.append(i)\nreturn res`,
@@ -315,17 +315,17 @@ const monoStack = {
     const drawG = (fb) => {
       const done = i >= a.length;
       g.innerHTML = `<div class="flex-center">${arrHTML(a, { cls: Object.fromEntries(a.map((_, j) => [j, j === i ? 'active' : j < i ? 'dim' : ''])), ptrs: { cur: i } })}${stackHTML(st.map((j) => a[j]))}</div>
-      <div class="row center">${done ? `<b>🎉 Finished! ${score} correct, ${mistakes} mistakes.</b> <button class="btn primary" id="g-new">Play again</button>` : `<button class="btn bad" data-g="pop">Pop top</button><button class="btn good" data-g="push">Push ${a[i]}</button>`}</div>
+      <div class="row center">${done ? `<b>Finished! ${score} correct, ${mistakes} mistakes.</b> <button class="btn primary" id="g-new">Play again</button>` : `<button class="btn bad" data-g="pop">Pop top</button><button class="btn good" data-g="push">Push ${a[i]}</button>`}</div>
       <div class="viz-msg">${fb}</div>`;
     };
     g.addEventListener('click', (e) => {
       if (e.target.id === 'g-new') return newGame();
       const m = e.target.dataset.g; if (!m) return;
       const exp = expected();
-      if (m !== exp) { mistakes++; return drawG(`❌ Not quite: ${exp === 'pop' ? `top ${a[st[st.length - 1]]} < ${a[i]}, so it must be popped (${a[i]} is its next greater).` : st.length ? `top ${a[st[st.length - 1]]} ≥ ${a[i]}, so stop popping and push.` : 'stack is empty — push.'}`); }
+      if (m !== exp) { mistakes++; return drawG(`✗ Not quite: ${exp === 'pop' ? `top ${a[st[st.length - 1]]} < ${a[i]}, so it must be popped (${a[i]} is its next greater).` : st.length ? `top ${a[st[st.length - 1]]} ≥ ${a[i]}, so stop popping and push.` : 'stack is empty — push.'}`); }
       score++;
-      if (m === 'pop') { const j = st.pop(); drawG(`✅ Popped ${a[j]} — its next greater is <b>${a[i]}</b>.`); }
-      else { st.push(i); i++; drawG(`✅ Pushed.`); }
+      if (m === 'pop') { const j = st.pop(); drawG(`✓ Popped ${a[j]} — its next greater is <b>${a[i]}</b>.`); }
+      else { st.push(i); i++; drawG(`✓ Pushed.`); }
     });
     newGame();
   },
@@ -350,7 +350,7 @@ function swmFrames(a, k) {
   return F;
 }
 const monoQueue = {
-  id: 'mono-queue', section: 'ds', group: 'Stacks & Queues', title: 'Monotonic Queue', icon: '🪟', level: 'Advanced',
+  id: 'mono-queue', section: 'ds', group: 'Stacks & Queues', title: 'Monotonic Queue', level: 'Advanced',
   tags: ['sliding window maximum', 'deque', 'O(n)'],
   summary: 'A deque kept sorted — sliding window max/min in O(n).',
   tldr: 'A <b>monotonic deque</b> stores indices whose values are decreasing. The front is always the max of the current window. Old indices fall off the front; dominated values are removed from the back.',
@@ -358,7 +358,7 @@ const monoQueue = {
   <div class="row"><input id="mq-in" value="1 3 -1 -3 5 3 6 7" style="width:240px;font-family:var(--mono)"><label>k = <input type="number" id="mq-k" value="3" min="1" max="6"></label><button class="btn" id="mq-go">Run</button></div>
   <div id="mq-p"></div>
   ${callout('<b>Key insight:</b> if a newer element is bigger than an older one, the older one is useless — it will leave the window first and can never be the maximum. So we throw it away. That keeps the deque decreasing.', 'tip')}
-  ${cards([['Sliding Window Maximum', 'LeetCode 239 — the canonical use.', '🪟'], ['Shortest subarray with sum ≥ K', 'Monotonic deque over prefix sums (handles negatives).', '➕'], ['Jump game VI / constrained subsequence sum', 'DP where dp[i] needs max of last k dp values.', '🦘']])}`,
+  ${cards([['Sliding Window Maximum', 'LeetCode 239 — the canonical use.'], ['Shortest subarray with sum ≥ K', 'Monotonic deque over prefix sums (handles negatives).'], ['Jump game VI / constrained subsequence sum', 'DP where dp[i] needs max of last k dp values.']])}`,
   mount(root) {
     const p = new Player($('#mq-p', root), {
       code: `dq, out = deque(), []\nfor i, x in enumerate(a):\n    # x enters window\n    if dq and dq[0] <= i - k:\n        dq.popleft()\n    while dq and a[dq[-1]] <= x:\n        dq.pop()\n    dq.append(i)\n    if i >= k - 1:\n        out.append(a[dq[0]])`,
@@ -376,7 +376,7 @@ const monoQueue = {
 
 // ============================================================ Hash map
 const hashMap = {
-  id: 'hash-map', section: 'ds', group: 'Hashing', title: 'Hash Map / Hash Table', icon: '#️⃣', level: 'Beginner',
+  id: 'hash-map', section: 'ds', group: 'Hashing', title: 'Hash Map / Hash Table', level: 'Beginner',
   tags: ['hashing', 'collisions', 'chaining', 'open addressing', 'load factor', 'dictionary'],
   summary: 'O(1) average lookups via hashing; collisions, chaining, probing and resizing.',
   tldr: 'A hash map turns a key into an array index with a <b>hash function</b>: <code>index = hash(key) % capacity</code>. Lookups, inserts and deletes are O(1) on average. Two keys landing in the same bucket is a <b>collision</b>, handled by <b>chaining</b> or <b>open addressing</b>.',
@@ -388,7 +388,7 @@ const hashMap = {
   ${table(['', 'Separate chaining', 'Open addressing (linear probing)'], [['Idea', 'each bucket holds a list', 'on collision, try the next slot'], ['Deletes', 'easy', 'need tombstones'], ['Cache-friendly', 'less (pointers)', 'yes (one array)'], ['Used by', 'Java HashMap (+ trees when chains get long)', 'Python dict, Rust HashMap (SwissTable)']])}
   ${callout('<b>Worst case is O(n)</b> when every key collides (bad hash or adversarial input). Good hash functions + resizing at a load factor (~0.75) keep chains short.', 'warn')}
   <h3>Patterns</h3>
-  ${cards([['Two Sum', 'Store value → index; look up target − x in O(1).', '🎯'], ['Frequency counting', 'Counter(words), anagram grouping.', '🔢'], ['Dedup / seen-set', 'Detect duplicates or cycles.', '👀'], ['Prefix sum + map', 'Count subarrays summing to k.', '➕'], ['Caching / memoization', 'Map arguments → results.', '⚡']])}`,
+  ${cards([['Two Sum', 'Store value → index; look up target − x in O(1).'], ['Frequency counting', 'Counter(words), anagram grouping.'], ['Dedup / seen-set', 'Detect duplicates or cycles.'], ['Prefix sum + map', 'Count subarrays summing to k.'], ['Caching / memoization', 'Map arguments → results.']])}`,
   mount(root) {
     let cap = 8, mode = 'chain', table = [], count = 0, busy = false;
     const hashStr = (k) => { let h = 0; for (const c of String(k)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
@@ -397,7 +397,7 @@ const hashMap = {
     const draw = (hi = {}) => {
       viz.innerHTML = `<div style="display:grid;gap:5px">${table.map((b, i) => `<div style="display:flex;align-items:center;gap:8px"><span class="mono muted" style="width:28px;text-align:right">${i}</span>
         <div class="cell ${hi[i] || ''}" style="min-width:26px;height:30px"></div>
-        ${mode === 'chain' ? b.map((e) => `<span class="ll-arrow">→</span><span class="badge-pill ${hi[i + ':' + e.k] || ''}" style="font-family:var(--mono)">${esc(e.k)}: ${esc(e.v)}</span>`).join('') : b ? `<span class="badge-pill ${hi[i + ':' + b.k] || ''}" style="font-family:var(--mono);${b.tomb ? 'opacity:.35;text-decoration:line-through' : ''}">${b.tomb ? '🪦 tombstone' : `${esc(b.k)}: ${esc(b.v)}`}</span>` : ''}</div>`).join('')}</div>`;
+        ${mode === 'chain' ? b.map((e) => `<span class="ll-arrow">→</span><span class="badge-pill ${hi[i + ':' + e.k] || ''}" style="font-family:var(--mono)">${esc(e.k)}: ${esc(e.v)}</span>`).join('') : b ? `<span class="badge-pill ${hi[i + ':' + b.k] || ''}" style="font-family:var(--mono);${b.tomb ? 'opacity:.35;text-decoration:line-through' : ''}">${b.tomb ? 'tombstone' : `${esc(b.k)}: ${esc(b.v)}`}</span>` : ''}</div>`).join('')}</div>`;
       const lf = count / cap; if (!$('#hm-stats', root)) return;
       $('#hm-stats', root).innerHTML = `<div class="stat"><b>${count}</b><span>entries</span></div><div class="stat"><b>${cap}</b><span>buckets</span></div><div class="stat"><b style="color:${lf > 0.75 ? 'var(--bad)' : 'var(--good)'}">${lf.toFixed(2)}</b><span>load factor</span></div>`;
     };

@@ -3,39 +3,39 @@ import { $, $$, Player, tabs, codeBlock, callout, cards, table, arrHTML, barsHTM
 // ============================================================ Sorting generators
 function rec(F, a, cls, msg, st) { F.push({ arr: [...a], cls: { ...cls }, msg, c: st.c, s: st.s }); }
 const SORTS = {
-  bubble: { name: 'Bubble sort', best: 'O(n)', avg: 'O(n²)', worst: 'O(n²)', space: 'O(1)', stable: '✅', gen(a) {
+  bubble: { name: 'Bubble sort', best: 'O(n)', avg: 'O(n²)', worst: 'O(n²)', space: 'O(1)', stable: '✓', gen(a) {
     const F = [], st = { c: 0, s: 0 }, n = a.length, done = {};
     for (let i = 0; i < n; i++) { let sw = false;
       for (let j = 0; j < n - i - 1; j++) { st.c++; rec(F, a, { ...done, [j]: 'cmp', [j + 1]: 'cmp' }, `Compare ${a[j]} and ${a[j + 1]}`, st);
         if (a[j] > a[j + 1]) { [a[j], a[j + 1]] = [a[j + 1], a[j]]; st.s++; sw = true; rec(F, a, { ...done, [j]: 'swap', [j + 1]: 'swap' }, 'Swap — the bigger one bubbles right', st); } }
       done[n - i - 1] = 'done'; if (!sw) { for (let k = 0; k < n; k++) done[k] = 'done'; rec(F, a, done, 'No swaps in a full pass → already sorted, stop early', st); break; } }
     return F; } },
-  selection: { name: 'Selection sort', best: 'O(n²)', avg: 'O(n²)', worst: 'O(n²)', space: 'O(1)', stable: '❌', gen(a) {
+  selection: { name: 'Selection sort', best: 'O(n²)', avg: 'O(n²)', worst: 'O(n²)', space: 'O(1)', stable: '✗', gen(a) {
     const F = [], st = { c: 0, s: 0 }, n = a.length, done = {};
     for (let i = 0; i < n; i++) { let m = i;
       for (let j = i + 1; j < n; j++) { st.c++; rec(F, a, { ...done, [m]: 'active', [j]: 'cmp' }, `Smallest so far: ${a[m]}. Check ${a[j]}`, st); if (a[j] < a[m]) m = j; }
       [a[i], a[m]] = [a[m], a[i]]; st.s++; done[i] = 'done'; rec(F, a, { ...done, [i]: 'swap' }, `Put minimum ${a[i]} at position ${i}`, st); }
     return F; } },
-  insertion: { name: 'Insertion sort', best: 'O(n)', avg: 'O(n²)', worst: 'O(n²)', space: 'O(1)', stable: '✅', gen(a) {
+  insertion: { name: 'Insertion sort', best: 'O(n)', avg: 'O(n²)', worst: 'O(n²)', space: 'O(1)', stable: '✓', gen(a) {
     const F = [], st = { c: 0, s: 0 }, n = a.length;
     for (let i = 1; i < n; i++) { let j = i; rec(F, a, { [i]: 'active' }, `Insert ${a[i]} into the sorted prefix`, st);
       while (j > 0) { st.c++; rec(F, a, { [j]: 'active', [j - 1]: 'cmp' }, `${a[j - 1]} > ${a[j]}?`, st); if (a[j - 1] <= a[j]) break; [a[j], a[j - 1]] = [a[j - 1], a[j]]; st.s++; j--; rec(F, a, { [j]: 'swap', [j + 1]: 'swap' }, 'Shift left', st); } }
     rec(F, a, Object.fromEntries(a.map((_, i) => [i, 'done'])), 'Sorted!', st); return F; } },
-  merge: { name: 'Merge sort', best: 'O(n log n)', avg: 'O(n log n)', worst: 'O(n log n)', space: 'O(n)', stable: '✅', gen(a) {
+  merge: { name: 'Merge sort', best: 'O(n log n)', avg: 'O(n log n)', worst: 'O(n log n)', space: 'O(n)', stable: '✓', gen(a) {
     const F = [], st = { c: 0, s: 0 };
     const ms = (l, r) => { if (r - l < 1) return; const m = (l + r) >> 1; ms(l, m); ms(m + 1, r);
       const L = a.slice(l, m + 1), R = a.slice(m + 1, r + 1); let i = 0, j = 0, k = l;
       const span = {}; for (let x = l; x <= r; x++) span[x] = 'dim'; rec(F, a, Object.fromEntries(Object.keys(span).map((x) => [x, 'cmp'])), `Merge [${l}..${m}] and [${m + 1}..${r}]`, st);
       while (i < L.length || j < R.length) { if (j >= R.length || (i < L.length && L[i] <= R[j])) a[k++] = L[i++]; else a[k++] = R[j++]; st.c++; st.s++; rec(F, a, { [k - 1]: 'active' }, `Write ${a[k - 1]} to position ${k - 1}`, st); } };
     ms(0, a.length - 1); rec(F, a, Object.fromEntries(a.map((_, i) => [i, 'done'])), 'Sorted! Divide → conquer → merge.', st); return F; } },
-  quick: { name: 'Quick sort', best: 'O(n log n)', avg: 'O(n log n)', worst: 'O(n²)', space: 'O(log n)', stable: '❌', gen(a) {
+  quick: { name: 'Quick sort', best: 'O(n log n)', avg: 'O(n log n)', worst: 'O(n²)', space: 'O(log n)', stable: '✗', gen(a) {
     const F = [], st = { c: 0, s: 0 }, done = {};
     const qs = (lo, hi) => { if (lo > hi) return; if (lo === hi) { done[lo] = 'done'; return; }
       const p = a[hi]; let i = lo; rec(F, a, { ...done, [hi]: 'pivot' }, `Pivot = ${p} (last element). Partition [${lo}..${hi}]`, st);
       for (let j = lo; j < hi; j++) { st.c++; rec(F, a, { ...done, [hi]: 'pivot', [j]: 'cmp', [i]: 'active' }, `${a[j]} < ${p}?`, st); if (a[j] < p) { [a[i], a[j]] = [a[j], a[i]]; st.s++; rec(F, a, { ...done, [hi]: 'pivot', [i]: 'swap', [j]: 'swap' }, 'Yes → move it to the left side', st); i++; } }
       [a[i], a[hi]] = [a[hi], a[i]]; st.s++; done[i] = 'done'; rec(F, a, { ...done }, `Pivot ${p} lands at its final index ${i}`, st); qs(lo, i - 1); qs(i + 1, hi); };
     qs(0, a.length - 1); rec(F, a, Object.fromEntries(a.map((_, i) => [i, 'done'])), 'Sorted!', st); return F; } },
-  heap: { name: 'Heap sort', best: 'O(n log n)', avg: 'O(n log n)', worst: 'O(n log n)', space: 'O(1)', stable: '❌', gen(a) {
+  heap: { name: 'Heap sort', best: 'O(n log n)', avg: 'O(n log n)', worst: 'O(n log n)', space: 'O(1)', stable: '✗', gen(a) {
     const F = [], st = { c: 0, s: 0 }, n = a.length, done = {};
     const sift = (i, m) => { while (true) { const l = 2 * i + 1, r = l + 1; let b = i; if (l < m) { st.c++; if (a[l] > a[b]) b = l; } if (r < m) { st.c++; if (a[r] > a[b]) b = r; } if (b === i) return; [a[i], a[b]] = [a[b], a[i]]; st.s++; rec(F, a, { ...done, [i]: 'swap', [b]: 'swap' }, 'Sift down', st); i = b; } };
     for (let i = (n >> 1) - 1; i >= 0; i--) sift(i, n); rec(F, a, {}, 'Built a max-heap', st);
@@ -43,17 +43,17 @@ const SORTS = {
     rec(F, a, Object.fromEntries(a.map((_, i) => [i, 'done'])), 'Sorted!', st); return F; } },
 };
 const sorting = {
-  id: 'sorting', section: 'algo', group: 'Sorting & Searching', title: 'Sorting Algorithms', icon: '📊', level: 'Beginner',
+  id: 'sorting', section: 'algo', group: 'Sorting & Searching', title: 'Sorting Algorithms', level: 'Beginner',
   tags: ['bubble', 'insertion', 'selection', 'merge sort', 'quick sort', 'heap sort', 'stable'],
   summary: 'Six classic sorts animated — plus a race to see who wins.',
   tldr: 'Simple sorts (bubble, selection, insertion) are O(n²) and easy to reason about. Divide-and-conquer sorts (merge, quick) and heap sort reach <b>O(n log n)</b> — the best possible for comparison-based sorting.',
   html: `<div id="so-tabs"></div>
   ${table(['Algorithm', 'Best', 'Average', 'Worst', 'Space', 'Stable'], Object.values(SORTS).map((s) => [s.name, s.best, s.avg, s.worst, s.space, s.stable]))}
-  ${cards([['Stable?', 'Equal keys keep their original order. Matters when sorting by multiple fields.', '⚖️'], ['Insertion sort shines', 'on tiny or nearly-sorted arrays — real libraries use it for small chunks.', '✨'], ['Quick sort', 'is usually fastest in practice (cache-friendly) but needs a good pivot (random / median-of-3).', '⚡'], ['Merge sort', 'guarantees O(n log n), is stable, and sorts linked lists & external files.', '🧷'], ['Timsort', 'Python & Java\'s object sort: merge + insertion, exploits existing runs.', '🐍'], ['Non-comparison sorts', 'Counting / radix / bucket sort beat n log n when keys are small integers.', '🔢']])}`,
+  ${cards([['Stable?', 'Equal keys keep their original order. Matters when sorting by multiple fields.'], ['Insertion sort shines', 'on tiny or nearly-sorted arrays — real libraries use it for small chunks.'], ['Quick sort', 'is usually fastest in practice (cache-friendly) but needs a good pivot (random / median-of-3).'], ['Merge sort', 'guarantees O(n log n), is stable, and sorts linked lists & external files.'], ['Timsort', 'Python & Java\'s object sort: merge + insertion, exploits existing runs.'], ['Non-comparison sorts', 'Counting / radix / bucket sort beat n log n when keys are small integers.']])}`,
   mount(root) {
     tabs($('#so-tabs', root), [
-      { label: '▶ Visualise', mount: (h) => {
-        h.innerHTML = `<div class="row"><select id="so-alg">${Object.entries(SORTS).map(([k, s]) => `<option value="${k}">${s.name}</option>`).join('')}</select><label>size <input type="range" id="so-n" min="5" max="40" value="16"></label><button class="btn" id="so-new">🎲 new array</button><button class="btn ghost small" id="so-nearly">nearly sorted</button><button class="btn ghost small" id="so-rev">reversed</button><span class="spacer"></span><span class="badge-pill" id="so-stats"></span></div><div id="so-p"></div>`;
+      { label: 'Visualise', mount: (h) => {
+        h.innerHTML = `<div class="row"><select id="so-alg">${Object.entries(SORTS).map(([k, s]) => `<option value="${k}">${s.name}</option>`).join('')}</select><label>size <input type="range" id="so-n" min="5" max="40" value="16"></label><button class="btn" id="so-new">new array</button><button class="btn ghost small" id="so-nearly">nearly sorted</button><button class="btn ghost small" id="so-rev">reversed</button><span class="spacer"></span><span class="badge-pill" id="so-stats"></span></div><div id="so-p"></div>`;
         let base = randArr(16, 5, 99);
         const p = new Player($('#so-p', h), { render: (s, f) => { s.innerHTML = barsHTML(f.arr, f.cls); $('#so-stats', h).textContent = `comparisons ${f.c} · writes/swaps ${f.s}`; }, speed: 7, height: 260 });
         const go = () => p.load(SORTS[$('#so-alg', h).value].gen([...base]));
@@ -64,7 +64,7 @@ const sorting = {
         $('#so-rev', h).addEventListener('click', () => { base = randArr(+$('#so-n', h).value, 5, 99).sort((x, y) => y - x); go(); });
         go();
       } },
-      { label: '🏁 Race!', mount: (h) => {
+      { label: 'Race!', mount: (h) => {
         h.innerHTML = `<div class="row"><button class="btn primary" id="rc-go">Start race</button><label>size <input type="range" id="rc-n" min="10" max="60" value="30"></label><span class="muted small">Each tick, every algorithm performs one step (a comparison or a write).</span></div><div class="split3" id="rc-grid"></div>`;
         let stop = null;
         const go = () => {
@@ -77,7 +77,7 @@ const sorting = {
               if (r.i >= r.F.length) return; const f = r.F[r.i++];
               $(`#rc-${r.k}`, h).innerHTML = barsHTML(f.arr, f.cls, { showVal: false }).replace('height: 230px', '').replace('class="bars"', 'class="bars" style="height:140px"');
               const s = $(`#rc-${r.k}-s`, h); s.textContent = `${r.i} steps`;
-              if (r.i === r.F.length) { place++; s.textContent = `${['🥇', '🥈', '🥉'][place - 1] || '#' + place} ${r.i} steps`; s.className = 'badge-pill ' + (place === 1 ? 'good' : place > 3 ? 'bad' : 'warn'); }
+              if (r.i === r.F.length) { place++; s.textContent = `${'#' + place} ${r.i} steps`; s.className = 'badge-pill ' + (place === 1 ? 'good' : place > 3 ? 'bad' : 'warn'); }
             });
           }, h);
         };
@@ -117,7 +117,7 @@ function bsFrames(a, t) {
   while (lo <= hi) {
     const mid = (lo + hi) >> 1; const cls = {}; a.forEach((_, i) => { if (i < lo || i > hi) cls[i] = 'dim'; }); cls[mid] = 'cmp';
     F.push({ a, cls, ptrs: { lo, hi, mid }, msg: `mid = (${lo} + ${hi}) // 2 = ${mid} → a[mid] = <b>${a[mid]}</b>`, line: [3, 4] });
-    if (a[mid] === t) { F.push({ a, cls: { ...cls, [mid]: 'found' }, ptrs: { mid }, msg: `🎯 Found ${t} at index ${mid} after ${F.length} steps`, line: 5 }); return F; }
+    if (a[mid] === t) { F.push({ a, cls: { ...cls, [mid]: 'found' }, ptrs: { mid }, msg: `Found ${t} at index ${mid} after ${F.length} steps`, line: 5 }); return F; }
     if (a[mid] < t) { F.push({ a, cls, ptrs: { lo, hi, mid }, msg: `${a[mid]} < ${t} → discard the left half: lo = ${mid + 1}`, line: [6, 7] }); lo = mid + 1; }
     else { F.push({ a, cls, ptrs: { lo, hi, mid }, msg: `${a[mid]} > ${t} → discard the right half: hi = ${mid - 1}`, line: [8, 9] }); hi = mid - 1; }
   }
@@ -125,19 +125,19 @@ function bsFrames(a, t) {
   return F;
 }
 const binarySearch = {
-  id: 'binary-search', section: 'algo', group: 'Sorting & Searching', title: 'Binary Search', icon: '🎯', level: 'Beginner',
+  id: 'binary-search', section: 'algo', group: 'Sorting & Searching', title: 'Binary Search', level: 'Beginner',
   tags: ['divide and conquer', 'log n', 'lower bound', 'search on answer'],
   summary: 'Halve the search space each step — 1 billion items in 30 comparisons.',
   tldr: 'On <b>sorted</b> data, compare with the middle element and throw away the half that can\'t contain the target. Each step halves the space → <b>O(log n)</b>. The idea generalises: binary search works on any <b>monotonic</b> yes/no question.',
   html: `<h3>Step through it</h3>
-  <div class="row"><label>target <input type="number" id="bs-t" value="37"></label><button class="btn" id="bs-go">Search</button><button class="btn ghost" id="bs-new">🎲 new array</button></div>
+  <div class="row"><label>target <input type="number" id="bs-t" value="37"></label><button class="btn" id="bs-go">Search</button><button class="btn ghost" id="bs-new">new array</button></div>
   <div id="bs-p"></div>
-  <h3>🎮 Game: beat binary search</h3>
+  <h3>Game: beat binary search</h3>
   <p>I'm thinking of a number between 1 and 100. Each guess tells you higher or lower. Binary search guarantees at most <b>7</b> guesses (⌈log₂100⌉). Can you match it?</p>
   <div class="panel" id="bs-game"></div>
   <h3>Binary search on the answer</h3>
   <p>Many “minimise the maximum” problems hide a binary search: <i>“Can we ship all packages within D days with capacity C?”</i> is <b>monotonic</b> in C — if C works, every bigger C works. So binary search over C and test feasibility in O(n). Total O(n log range).</p>
-  ${cards([['Lower / upper bound', 'First index ≥ x / > x. Python: bisect_left / bisect_right.', '📍'], ['Rotated sorted array', 'One half is always sorted — decide which side to keep.', '🔄'], ['Peak element', 'Move toward the bigger neighbour.', '⛰️'], ['Koko eating bananas / ship packages', 'Binary search on the answer.', '🍌'], ['sqrt(x)', 'Largest m with m·m ≤ x.', '√'], ['Git bisect', 'Find the commit that introduced a bug.', '🐛']])}
+  ${cards([['Lower / upper bound', 'First index ≥ x / > x. Python: bisect_left / bisect_right.'], ['Rotated sorted array', 'One half is always sorted — decide which side to keep.'], ['Peak element', 'Move toward the bigger neighbour.'], ['Koko eating bananas / ship packages', 'Binary search on the answer.'], ['sqrt(x)', 'Largest m with m·m ≤ x.', '√'], ['Git bisect', 'Find the commit that introduced a bug.']])}
   ${callout('<b>Off-by-one survival kit:</b> pick one template and stick to it. With <code>while lo &lt;= hi</code> use <code>hi = mid - 1</code>; with <code>while lo &lt; hi</code> use <code>hi = mid</code>. In languages with fixed-width ints compute <code>mid = lo + (hi - lo) / 2</code> to avoid overflow.', 'warn')}`,
   mount(root) {
     let a = randArr(15, 1, 99).sort((x, y) => x - y); a = [...new Set(a)];
@@ -159,9 +159,9 @@ const binarySearch = {
       if (e.target.id === 'gh') { $('#gg', g).value = (lo + hi) >> 1; return; }
       if (e.target.id !== 'gb') return;
       const x = +$('#gg', g).value; if (!x) return; tries++; hist.push(x);
-      if (x === secret) return dg(`🎉 Got it in <b>${tries}</b> guesses! ${tries <= 7 ? 'As good as binary search 💪' : 'Binary search would need at most 7 — always guess the middle!'}`);
+      if (x === secret) return dg(`Got it in <b>${tries}</b> guesses! ${tries <= 7 ? 'As good as binary search' : 'Binary search would need at most 7 — always guess the middle!'}`);
       if (x < secret) lo = Math.max(lo, x + 1); else hi = Math.min(hi, x - 1);
-      dg(`${x} is too ${x < secret ? 'low ⬆️' : 'high ⬇️'} (guess ${tries})`);
+      dg(`${x} is too ${x < secret ? 'low ↑' : 'high ↓'} (guess ${tries})`);
     });
     g.addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#gb', g)?.click(); });
     ng();
@@ -178,7 +178,7 @@ function tpFrames(a, t) {
   while (l < r) {
     const s = a[l] + a[r];
     F.push({ a, ptrs: { L: l, R: r }, cls: { [l]: 'active', [r]: 'active' }, msg: `a[L] + a[R] = ${a[l]} + ${a[r]} = <b>${s}</b>`, line: 3 });
-    if (s === t) { F.push({ a, ptrs: { L: l, R: r }, cls: { [l]: 'found', [r]: 'found' }, msg: `🎯 ${s} = ${t}. Found the pair in ${F.length} steps — O(n)!`, line: 4 }); return F; }
+    if (s === t) { F.push({ a, ptrs: { L: l, R: r }, cls: { [l]: 'found', [r]: 'found' }, msg: `${s} = ${t}. Found the pair in ${F.length} steps — O(n)!`, line: 4 }); return F; }
     if (s < t) { F.push({ a, ptrs: { L: l, R: r }, cls: { [l]: 'cmp' }, msg: `${s} < ${t} → need bigger → move L right`, line: [5, 6] }); l++; }
     else { F.push({ a, ptrs: { L: l, R: r }, cls: { [r]: 'cmp' }, msg: `${s} > ${t} → need smaller → move R left`, line: [7, 8] }); r--; }
   }
@@ -189,21 +189,21 @@ function cycleFrames(tail, cyc) {
   const n = tail + cyc, next = (i) => (i + 1 < n ? i + 1 : tail);
   const F = []; let s = 0, f = 0;
   const snap = (msg, cls = {}) => F.push({ s, f, msg, cls, n, tail });
-  snap('Both start at head. 🐢 moves 1 step, 🐇 moves 2 steps.');
-  do { s = next(s); f = next(next(f)); snap(`🐢 at ${s}, 🐇 at ${f}`); } while (s !== f);
+  snap('Both start at head. The slow pointer moves 1 step, the fast one moves 2 steps.');
+  do { s = next(s); f = next(next(f)); snap(`slow at ${s}, fast at ${f}`); } while (s !== f);
   snap(`They meet at node ${s} → <b>there is a cycle</b>!`, { [s]: 'bad' });
-  s = 0; snap('Phase 2: reset 🐢 to head. Now both move 1 step at a time.', {});
-  while (s !== f) { s = next(s); f = next(f); snap(`🐢 at ${s}, 🐇 at ${f}`); }
+  s = 0; snap('Phase 2: reset slow to head. Now both move 1 step at a time.', {});
+  while (s !== f) { s = next(s); f = next(f); snap(`slow at ${s}, fast at ${f}`); }
   snap(`They meet at node ${s} — the <b>start of the cycle</b>. (Math: distance head→start = distance meet→start.)`, { [s]: 'path' });
   return F;
 }
 const twoPointers = {
-  id: 'two-pointers', section: 'algo', group: 'Array Techniques', title: 'Two Pointers & Fast/Slow', icon: '👉', level: 'Beginner',
+  id: 'two-pointers', section: 'algo', group: 'Array Techniques', title: 'Two Pointers & Fast/Slow', level: 'Beginner',
   tags: ['pair sum', 'Floyd cycle', 'tortoise and hare', 'partition'],
   summary: 'Two indices walking toward each other (or at different speeds) replace nested loops.',
   tldr: 'Instead of checking every pair (O(n²)), keep <b>two pointers</b> and move one of them based on what you see — O(n). Variants: <b>opposite ends</b> (sorted pair sum, palindromes), <b>same direction</b> (remove duplicates, partition), and <b>fast/slow</b> (cycle detection, middle of list).',
   html: `<div id="tp-tabs"></div>
-  ${cards([['Two Sum II (sorted)', 'Opposite ends, move based on the sum.', '➕'], ['Container With Most Water', 'Move the shorter wall inward.', '🪣'], ['3Sum', 'Fix one, two-pointer the rest: O(n²).', '🔺'], ['Remove duplicates in place', 'Slow = write index, fast = read index.', '🧹'], ['Valid palindrome', 'Compare from both ends.', '🪞'], ['Linked-list cycle / middle', 'Floyd\'s tortoise & hare.', '🐢🐇']])}`,
+  ${cards([['Two Sum II (sorted)', 'Opposite ends, move based on the sum.'], ['Container With Most Water', 'Move the shorter wall inward.'], ['3Sum', 'Fix one, two-pointer the rest: O(n²).'], ['Remove duplicates in place', 'Slow = write index, fast = read index.'], ['Valid palindrome', 'Compare from both ends.'], ['Linked-list cycle / middle', 'Floyd\'s tortoise & hare.']])}`,
   mount(root) {
     tabs($('#tp-tabs', root), [
       { label: '↔ Pair sum (sorted)', mount: (h) => {
@@ -212,7 +212,7 @@ const twoPointers = {
         const go = () => p.load(tpFrames(parseNums($('#tp-a', h).value).sort((x, y) => x - y).slice(0, 14), +$('#tp-t', h).value));
         $('#tp-go', h).addEventListener('click', go); go();
       } },
-      { label: '🐢🐇 Cycle detection (Floyd)', mount: (h) => {
+      { label: 'Cycle detection (Floyd)', mount: (h) => {
         h.innerHTML = `<div class="row"><label>tail length <input type="number" id="cy-t" value="3" min="1" max="6"></label><label>cycle length <input type="number" id="cy-c" value="6" min="2" max="9"></label><button class="btn" id="cy-go">Run</button></div><div id="cy-p"></div>`;
         const p = new Player($('#cy-p', h), { render: (s, f) => {
           const nodes = [], edges = []; const R = 80, cx = 70 + f.tail * 70 + R;
@@ -222,7 +222,7 @@ const twoPointers = {
             edges.push({ u: i, v: i + 1 < f.n ? i + 1 : f.tail });
           }
           const nodeCls = { ...f.cls }; const badges = {};
-          badges[f.s] = f.s === f.f ? '🐢🐇' : '🐢'; if (f.s !== f.f) badges[f.f] = '🐇';
+          badges[f.s] = f.s === f.f ? 'slow, fast' : 'slow'; if (f.s !== f.f) badges[f.f] = 'fast';
           if (!nodeCls[f.s]) nodeCls[f.s] = 'active'; if (!nodeCls[f.f]) nodeCls[f.f] = 'frontier';
           s.innerHTML = graphSVG({ nodes, edges, directed: true, nodeCls, badges, w: cx + R + 50, h: 260, r: 17 });
         }, height: 280 });
@@ -259,7 +259,7 @@ function longestFrames(s) {
   return F;
 }
 const slidingWindow = {
-  id: 'sliding-window', section: 'algo', group: 'Array Techniques', title: 'Sliding Window', icon: '🪟', level: 'Intermediate',
+  id: 'sliding-window', section: 'algo', group: 'Array Techniques', title: 'Sliding Window', level: 'Intermediate',
   tags: ['fixed window', 'variable window', 'substring', 'subarray'],
   summary: 'Reuse work between overlapping subarrays — expand right, shrink left.',
   tldr: 'For problems about <b>contiguous</b> subarrays or substrings, keep a window [L, R]. Expand R to include new elements; shrink L when the window breaks a rule. Each element enters and leaves once → <b>O(n)</b>.',
@@ -276,11 +276,11 @@ const slidingWindow = {
             L += 1
         best = max(best, R - L + 1)
     return best`, 'python')}
-  ${cards([['Max sum subarray of size k', 'Fixed window.', '📏'], ['Longest substring without repeats', 'Variable window + last-seen map.', '🔤'], ['Minimum window substring', 'Shrink while all required chars are covered.', '🔍'], ['Longest repeating char replacement', 'Window valid if len − maxFreq ≤ k.', '🔁'], ['Fruits into baskets', 'At most 2 distinct values.', '🍎'], ['Subarrays with product < k', 'Count R − L + 1 at each R.', '✖️']])}
+  ${cards([['Max sum subarray of size k', 'Fixed window.'], ['Longest substring without repeats', 'Variable window + last-seen map.'], ['Minimum window substring', 'Shrink while all required chars are covered.'], ['Longest repeating char replacement', 'Window valid if len − maxFreq ≤ k.'], ['Fruits into baskets', 'At most 2 distinct values.'], ['Subarrays with product < k', 'Count R − L + 1 at each R.']])}
   ${callout('Sliding windows need the “shrinking keeps it valid” property. With <b>negative numbers</b> in sum problems that breaks — use <b>prefix sums + hash map</b> instead.', 'warn')}`,
   mount(root) {
     tabs($('#sw-tabs', root), [
-      { label: '📏 Fixed size: max sum of k', mount: (h) => {
+      { label: 'Fixed size: max sum of k', mount: (h) => {
         h.innerHTML = `<div class="row"><input id="fw-a" value="2 1 5 1 3 2 9 1 4" style="width:240px;font-family:var(--mono)"><label>k <input type="number" id="fw-k" value="3" min="1"></label><button class="btn" id="fw-go">Run</button></div><div id="fw-p"></div>`;
         const p = new Player($('#fw-p', h), { code: `s = best = 0\nfor i, x in enumerate(a):\n    s += x\n    if i >= k:\n        s -= a[i - k]\n    if i >= k - 1:\n        best = max(best, s)`, render: (s, f) => { s.innerHTML = arrHTML(f.a, { cls: f.cls, win: f.win }); }, height: 120 });
         const go = () => { const a = parseNums($('#fw-a', h).value).slice(0, 14); p.load(fixedFrames(a, clamp(+$('#fw-k', h).value, 1, a.length))); };
@@ -299,7 +299,7 @@ const slidingWindow = {
 
 // ============================================================ Prefix sums
 const prefixSum = {
-  id: 'prefix-sum', section: 'algo', group: 'Array Techniques', title: 'Prefix Sums', icon: '➕', level: 'Beginner',
+  id: 'prefix-sum', section: 'algo', group: 'Array Techniques', title: 'Prefix Sums', level: 'Beginner',
   tags: ['range sum', 'cumulative', 'subarray sum equals k', '2D prefix', 'difference array'],
   summary: 'Precompute running totals once; answer any range-sum in O(1).',
   tldr: 'Build <code>P[i] = a[0] + … + a[i-1]</code> once in O(n). Then the sum of any range <code>a[l..r] = P[r+1] − P[l]</code> in <b>O(1)</b>. Pair it with a hash map to count subarrays with a given sum.',
@@ -315,7 +315,7 @@ const prefixSum = {
         count += seen.get(run - k, 0)
         seen[run] = seen.get(run, 0) + 1
     return count`, 'python')}
-  ${cards([['2D prefix sums', 'Sum of any sub-rectangle in O(1) with inclusion–exclusion.', '🔲'], ['Difference array', 'Add v to a range [l, r] in O(1): d[l] += v, d[r+1] −= v, then prefix-sum.', '📐'], ['Product except self', 'Prefix products × suffix products.', '✖️'], ['Fenwick / segment tree', 'Prefix sums that also support updates in O(log n).', '🌲']])}`,
+  ${cards([['2D prefix sums', 'Sum of any sub-rectangle in O(1) with inclusion–exclusion.'], ['Difference array', 'Add v to a range [l, r] in O(1): d[l] += v, d[r+1] −= v, then prefix-sum.'], ['Product except self', 'Prefix products × suffix products.'], ['Fenwick / segment tree', 'Prefix sums that also support updates in O(log n).']])}`,
   mount(root) {
     let a, P, sel = [];
     const viz = $('#ps-viz', root);
@@ -345,7 +345,7 @@ function kadaneFrames(a) {
   return F;
 }
 const kadane = {
-  id: 'kadane', section: 'algo', group: 'Array Techniques', title: "Kadane's Algorithm", icon: '🏔️', level: 'Intermediate',
+  id: 'kadane', section: 'algo', group: 'Array Techniques', title: "Kadane's Algorithm", level: 'Intermediate',
   tags: ['maximum subarray', 'dynamic programming', 'greedy'],
   summary: 'Maximum subarray sum in one pass: extend the run or start fresh.',
   tldr: 'At each element ask: “Is it better to <b>extend</b> the best subarray ending at the previous element, or <b>start fresh</b> here?” <code>cur = max(x, cur + x)</code>. A tiny DP that runs in O(n), O(1) space.',
