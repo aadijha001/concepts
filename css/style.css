@@ -738,3 +738,8 @@ svg.nm { width: 100%; max-width: 380px; } .nm .zone.hi { fill: var(--good-soft);
 .t-body select { max-width: 100%; }
 @media (max-width: 720px) { .t-body .join-top { grid-template-columns: minmax(0, 1fr); } .t-body .venn { max-width: 100%; } .t-body .rel, .t-body .rel-t { max-width: calc(100vw - 48px); } .topbar .btn.icon { justify-content: center; } }
 @media (max-width: 720px) { .t-body label:has(> select) { display: flex; flex-wrap: wrap; min-width: 0; max-width: 100%; } .t-body label > select { min-width: 0; width: 100%; } }
+
+/* second layer: uses and revision sheet */
+.uses { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; } .use { border: 1px solid var(--border); border-top: 3px solid var(--accent2); border-radius: 12px; background: var(--panel); padding: 14px 16px; } .use h4 { margin: 0 0 6px; font-size: .98rem; } .use p { margin: 0; line-height: 1.6; font-size: .93rem; color: var(--muted); }
+.rev { margin: 0; padding: 16px 20px 16px 38px; border: 1px dashed var(--accent); border-radius: 14px; background: color-mix(in srgb, var(--accent) 7%, var(--panel)); } .rev li { margin: 7px 0; line-height: 1.6; }
+.use code, .rev code { font-family: var(--mono); font-size: .88em; background: var(--panel3); padding: 1px 5px; border-radius: 5px; }

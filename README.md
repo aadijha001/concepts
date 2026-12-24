@@ -48,6 +48,7 @@ Then open http://localhost:5173.
 - `js/sound.js`, `js/voice.js`, `js/audio-ui.js` — sound effects, speech, and their controls
 - `js/figs.js` — declarative figures (box diagrams, trees, arrays, grids, timelines, plots, sequence charts) whose parts can be highlighted
 - `js/deep.js` + `js/deep/*.js` — per-topic deep dives: walkthrough figure, intuition, mechanics, worked example, mistakes, practice questions
+- `js/more/*.js` — second layer per topic: advanced theory, a harder example, real-world uses, more questions, revision sheet
 - `js/kit.js` — state diagrams, tapes, truth tables, timing diagrams, relation tables for the subjects
 - `js/app.js` — router, sidebar, search (press `/`), progress tracking (localStorage), theme
 - `js/topics/*.js` — one file per area; each topic is a plain object (`html`, `mount`, `quiz`, `code`…)
